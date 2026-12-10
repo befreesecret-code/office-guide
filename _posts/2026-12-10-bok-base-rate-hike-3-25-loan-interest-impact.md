@@ -104,5 +104,3 @@ auto_news: true
 - [미디어펜, 코픽스 10월 3.62%…주담대 변동금리 부담 커진다](https://www.mediapen.com/news/view/1137769)
 - [머니투데이, 주담대 금리 15년 만에 최고인데…한은 또 인상](https://www.mt.co.kr/finance/2026/11/26/2026112615315475729)
 - [정책브리핑, 2026년 11월 소비자물가동향](https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791854&pWise=sub&pWiseSub=C3)
-
-<p class="news-note">이 글은 2026년 12월 10일 기준으로 공개된 자료를 바탕으로 AI(Claude)가 정리했어요. 중요한 결정 전에는 관련 기관의 최신 공지를 꼭 확인해 주세요.</p>

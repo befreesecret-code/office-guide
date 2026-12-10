@@ -291,11 +291,7 @@ def save(post, cat, now):
     ]
     body = post["body"].strip()
     sources = "\n".join(f"- [{md_link_text(s['title'])}]({s['url'].strip()})" for s in post["sources"])
-    tail = (
-        "\n\n## 참고한 자료\n\n" + sources +
-        f"\n\n<p class=\"news-note\">이 글은 {now:%Y년 %m월 %d일} 기준으로 공개된 자료를 바탕으로 AI(Claude)가 정리했어요. "
-        "중요한 결정 전에는 관련 기관의 최신 공지를 꼭 확인해 주세요.</p>\n"
-    )
+    tail = "\n\n## 참고한 자료\n\n" + sources + "\n"
     content = "\n".join(fm) + body + tail
     if os.environ.get("NEWS_DRY_RUN"):
         log("----- (시험) 만들어질 파일: " + path)

@@ -91,7 +91,7 @@
 - `.github/workflows/daily-news.yml` 이 한국 시간 매일 06:37 에 `.github/scripts/write_news.py` 를 실행 → `_posts/` 에 글 1개를 커밋·푸시.
   카테고리는 날짜에 따라 economy(경제)→finance(재테크)→work(직장생활)→policy(정책·제도) 순서로 돈다.
 - 클로드 API(`claude-opus-5-5`, 웹 검색) 두 번: ① 취재·초안 ② 편집장 검토(JSON) → 프로그램이 길이·주소·출처(검색에서 본 주소인지) 점검, 떨어지면 한 번 더.
-  글 끝에 "참고한 자료"와 AI 작성 안내(`<p class="news-note">`)가 붙는다. front matter 에 `auto_news: true`.
+  글 끝에 "참고한 자료"가 붙는다. AI 작성 안내 문구는 사용자 요청으로 뺐다(2026-12). front matter 에 `auto_news: true`.
 - API 키는 깃허브 저장소 Secrets 의 `ANTHROPIC_API_KEY` (사용자가 넣음). 끄기: Actions > 매일 뉴스 글 쓰기 > Disable workflow.
 - `.github/` 는 점(.)으로 시작해 Jekyll 이 사이트에 넣지 않는다.
 
