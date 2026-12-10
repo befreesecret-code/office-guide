@@ -39,9 +39,9 @@ TRUSTED_HOSTS = {
     "kdic.or.kr", "kcredit.or.kr", "work24.go.kr", "hometax.go.kr", "oecd.org", "imf.org", "worldbank.org",
 }
 
-# 요금 (100만 토큰당 달러) — 사용량 기록용
-PRICE_IN, PRICE_OUT, PRICE_SEARCH = 4.0, 20.0, 0.01
-COST = {"in": 0, "out": 0, "search": 0}
+# 요금 (100만 토큰당 달러) — 사용량 기록용. 캐시에 써 두기는 1.25배, 캐시에서 다시 읽기는 0.20달러.
+PRICE_IN, PRICE_WRITE, PRICE_READ, PRICE_OUT, PRICE_SEARCH = 4.0, 5.0, 0.20, 20.0, 0.01
+COST = {"in": 0, "write": 0, "read": 0, "out": 0, "search": 0}
 
 # 카테고리: 날마다 돌아가며 하나씩 (경제 → 재테크 → 직장생활 → 정책·제도)
 CATEGORIES = [
@@ -196,8 +196,17 @@ def recent_news_titles(limit=60):
 
 def stream_final(client, **kwargs):
     """오래 걸리는 요청은 스트리밍으로 받아 완성된 응답 하나로 돌려줘요."""
-    with client.beta.messages.stream(**kwargs) as stream:
-        return stream.get_final_message()
+    try:
+        with client.beta.messages.stream(**kwargs) as stream:
+            return stream.get_final_message()
+    except anthropic.BadRequestError as e:
+        # 캐시 설정을 받아 주지 않으면 캐시 없이 한 번 더 (비용만 늘고 글은 같아요)
+        if "cache_control" not in kwargs or "cache" not in str(e).lower():
+            raise
+        log("캐시 없이 다시 요청해요: " + str(e)[:200])
+        kwargs.pop("cache_control")
+        with client.beta.messages.stream(**kwargs) as stream:
+            return stream.get_final_message()
 
 
 def check_stop(resp, step):
@@ -240,15 +249,19 @@ def collect_urls(blocks, urls):
 
 def add_usage(resp):
     u = resp.usage
-    COST["in"] += (u.input_tokens or 0) + (getattr(u, "cache_creation_input_tokens", 0) or 0) + (getattr(u, "cache_read_input_tokens", 0) or 0)
+    COST["in"] += u.input_tokens or 0
+    COST["write"] += getattr(u, "cache_creation_input_tokens", 0) or 0
+    COST["read"] += getattr(u, "cache_read_input_tokens", 0) or 0
     COST["out"] += u.output_tokens or 0
     stu = getattr(u, "server_tool_use", None)
     COST["search"] += (getattr(stu, "web_search_requests", 0) or 0) if stu else 0
 
 
 def cost_text():
-    usd = COST["in"] / 1e6 * PRICE_IN + COST["out"] / 1e6 * PRICE_OUT + COST["search"] * PRICE_SEARCH
-    return f"입력 {COST['in']:,} / 출력 {COST['out']:,} 토큰, 검색 {COST['search']}번, 약 ${usd:.2f}"
+    usd = (COST["in"] * PRICE_IN + COST["write"] * PRICE_WRITE + COST["read"] * PRICE_READ + COST["out"] * PRICE_OUT) / 1e6 \
+        + COST["search"] * PRICE_SEARCH
+    return (f"입력 {COST['in']:,} (캐시 쓰기 {COST['write']:,} · 읽기 {COST['read']:,}) / 출력 {COST['out']:,} 토큰, "
+            f"검색 {COST['search']}번, 약 ${usd:.2f}")
 
 
 def run_with_tools(client, step, system, prompt, tools, urls):
@@ -264,6 +277,8 @@ def run_with_tools(client, step, system, prompt, tools, urls):
             system=system,
             messages=messages,
             tools=tools,
+            # 검색 결과를 읽을 때마다 앞의 내용 전체를 다시 읽어요. 캐시에 두면 다시 읽는 값이 1/20 이에요.
+            cache_control={"type": "ephemeral"},
             output_config={"effort": "high"},
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
