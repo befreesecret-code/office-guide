@@ -45,6 +45,47 @@
   function siteLink(path) { return CFG.baseurl + path; }
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
+  /* ── 움직임(모션) 도우미 ── */
+  var reduceMotion = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var EASE = 'cubic-bezier(.22, 1, .36, 1)';
+  var keys = new WeakMap(), keyN = 0;
+  function keyOf(o) { if (!keys.has(o)) keys.set(o, 'k' + (++keyN)); return keys.get(o); }
+  function canAnimate() { return !reduceMotion && !!Element.prototype.animate; }
+  /* 목록 순서가 바뀌면 줄이 새 자리로 미끄러져 가요 (data-flip 이름표로 같은 줄을 찾아요).
+     묶음 안의 줄은 묶음 기준 위치만 따져서, 묶음이 통째로 움직일 때 두 번 움직이지 않게 해요. */
+  function flip(container, draw) {
+    function group(el) { var a = el.parentElement && el.parentElement.closest('[data-flip]'); return a && container.contains(a) ? a : null; }
+    function pos(el) { var g = group(el), t = el.getBoundingClientRect().top; return g ? t - g.getBoundingClientRect().top : t; }
+    var before = new Map();
+    if (container && canAnimate()) $$('[data-flip]', container).forEach(function (el) { before.set(el.getAttribute('data-flip'), pos(el)); });
+    draw();
+    if (!before.size) return;
+    $$('[data-flip]', container).forEach(function (el) {
+      var k = el.getAttribute('data-flip');
+      if (before.has(k)) {
+        var dy = before.get(k) - pos(el);
+        if (Math.abs(dy) > 1) el.animate([{ transform: 'translateY(' + dy + 'px)' }, { transform: 'none' }], { duration: 520, easing: EASE });
+      } else {
+        var g = group(el);
+        if (g && !before.has(g.getAttribute('data-flip'))) return;
+        el.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 460, easing: EASE });
+      }
+    });
+  }
+  function softIn(el, dx) {
+    if (el && canAnimate()) el.animate([{ opacity: 0, transform: 'translateX(' + (dx || 8) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: EASE });
+  }
+  /* 숫자가 0부터 부드럽게 올라가요 */
+  function countUp(el, to) {
+    if (!canAnimate() || !to) { el.textContent = to; return; }
+    var t0 = performance.now(), d = 800;
+    (function f(t) {
+      var p = Math.min(1, Math.max(0, (t - t0) / d));
+      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(f);
+    })(t0);
+  }
+
   function AppError(message, status, raw) { this.message = message; this.status = status; this.raw = raw; }
   AppError.prototype = Object.create(Error.prototype);
 
@@ -307,19 +348,27 @@
   }
 
   /* ── 사이트 반영 상태 지켜보기 ── */
-  var deployTimer = null;
+  var deployTimer = null, deployKick = null;
+  function hideSoft(el, after) {
+    if (!el || el.hidden) return;
+    el.classList.add('out');
+    clearTimeout(el._hideT);
+    el._hideT = setTimeout(function () { el.hidden = true; el.classList.remove('out'); if (after) after(); }, reduceMotion ? 0 : 260);
+  }
   function setDeploy(kind, text, extra) {
     var el = $('#deploy');
     if (!el) return;
+    clearTimeout(el._hideT);
     el.hidden = false;
     el.className = 'deploy' + (kind === 'ok' ? ' ok' : kind === 'err' ? ' err' : '');
     el.innerHTML = (kind === 'wait' ? '<div class="spinner sm"></div>' : '') + '<span>' + text + '</span>' + (extra || '') +
       '<button class="x" type="button" aria-label="닫기" data-close-deploy>×</button>';
-    $('[data-close-deploy]', el).onclick = function () { el.hidden = true; clearInterval(deployTimer); };
+    $('[data-close-deploy]', el).onclick = function () { clearInterval(deployTimer); clearTimeout(deployKick); hideSoft(el); };
   }
   function watchDeploy(sha) {
     var started = Date.now();
     clearInterval(deployTimer);
+    clearTimeout(deployKick);
     setDeploy('wait', '저장 완료! 사이트에 반영하는 중이에요…');
     async function tick() {
       var secs = Math.round((Date.now() - started) / 1000);
@@ -351,7 +400,7 @@
       setDeploy('wait', '저장 완료! 사이트에 반영하는 중이에요… (' + secs + '초)');
     }
     deployTimer = setInterval(tick, 5000);
-    setTimeout(tick, 1500);
+    deployKick = setTimeout(tick, 1500);
   }
 
   function toast(msg, isErr) {
@@ -359,9 +408,11 @@
     if (!el) { alert(msg); return; }
     el.textContent = msg;
     el.className = 'toast' + (isErr ? ' err' : '');
+    clearTimeout(el._hideT);
+    el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
     el.hidden = false;
     clearTimeout(toast.t);
-    toast.t = setTimeout(function () { el.hidden = true; }, isErr ? 6000 : 2600);
+    toast.t = setTimeout(function () { hideSoft(el); }, isErr ? 6000 : 2600);
   }
   async function busy(btn, label, fn) {
     var old = btn ? btn.innerHTML : '';
@@ -432,7 +483,7 @@
       '<div class="shell">' +
       '<aside class="nav">' +
       '<a class="nav-brand" href="#/"><span class="nav-title">' + esc(state.settings.title || CFG.siteTitle) + '</span><span class="nav-sub">ADMIN</span></a>' +
-      '<nav class="nav-links">' + NAV.map(function (n) {
+      '<nav class="nav-links"><span class="nav-ind" id="nav-ind" aria-hidden="true"></span>' + NAV.map(function (n) {
         return n[0] === 'sep' ? '<div class="nav-sep"></div>' : '<a href="#' + n[0] + '" data-nav="' + n[0] + '">' + n[1] + '</a>';
       }).join('') + '</nav>' +
       '<div class="nav-foot"><a href="' + esc(siteLink('/')) + '" target="_blank">내 사이트 보기 ↗</a>' +
@@ -440,6 +491,11 @@
       '</aside>' +
       '<main class="view" id="view"></main></div>' +
       '<div class="deploy" id="deploy" hidden></div><div class="toast" id="toast" hidden></div>';
+    /* 글꼴이 늦게 들어오거나 화면 크기가 바뀌면 선택 표시도 따라가요 */
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(function () { moveNav(); });
+      $$('.nav-links, .nav-links a').forEach(function (e) { ro.observe(e); });
+    }
     $('#logout').onclick = function () {
       if (state.dirty && !confirm('저장하지 않은 내용이 있어요. 그래도 로그아웃할까요?')) return;
       setDirty(false);
@@ -448,6 +504,22 @@
       viewLogin();
     };
   }
+
+  var navPlaced = false;
+  function moveNav() {
+    var ind = $('#nav-ind'), a = $('.nav-links a.on');
+    if (!ind) return;
+    if (!a) { ind.style.opacity = '0'; return; }
+    ind.classList.toggle('instant', !navPlaced);
+    ind.style.opacity = '1';
+    var box = ind.parentNode, r = a.getBoundingClientRect(), pr = box.getBoundingClientRect();
+    ind.style.setProperty('--y', (r.top - pr.top - box.clientTop + box.scrollTop) + 'px');
+    ind.style.setProperty('--h', r.height + 'px');
+    ind.style.setProperty('--x', (r.left - pr.left - box.clientLeft + box.scrollLeft) + 'px');
+    ind.style.setProperty('--w', r.width + 'px');
+    if (!navPlaced) { void ind.offsetWidth; navPlaced = true; requestAnimationFrame(function () { ind.classList.remove('instant'); }); }
+  }
+  window.addEventListener('resize', debounce(function () { navPlaced = false; moveNav(); }, 120));
 
   var ROUTES = {
     '/': viewDashboard,
@@ -478,16 +550,25 @@
     currentHash = '#' + hash;
     var parts = hash.split('?');
     var path = parts[0], q = new URLSearchParams(parts[1] || '');
-    $$('[data-nav]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-nav') === path); });
+    var navKeys = NAV.filter(function (n) { return n[0] !== 'sep'; }).map(function (n) { return n[0]; });
+    var activeNav = navKeys.indexOf(path) !== -1 ? path : navKeys.filter(function (k) { return k !== '/' && path.indexOf(k + '/') === 0; }).sort(function (a, b) { return b.length - a.length; })[0];
+    $$('[data-nav]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-nav') === activeNav); });
+    moveNav();
     window.onkeydown = null;
     state.flushDraft = null;
     var view = $('#view');
     view.onclick = view.oninput = view.onchange = null;
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter');
+    clearTimeout(route.t);
+    var myHash = currentHash;
     var fn = ROUTES[path];
-    if (!fn) { view.innerHTML = '<div class="empty-box">없는 화면이에요. <a href="#/">대시보드로</a></div>'; return; }
-    try { await fn(view, q); }
-    catch (e) { console.error(e); view.innerHTML = '<p class="alert alert-error">' + esc(e.message || String(e)) + '</p>'; }
+    if (!fn) view.innerHTML = '<div class="empty-box">없는 화면이에요. <a href="#/">대시보드로</a></div>';
+    else {
+      try { await fn(view, q); }
+      catch (e) { console.error(e); view.innerHTML = '<p class="alert alert-error">' + esc(e.message || String(e)) + '</p>'; }
+    }
+    if (currentHash === myHash) route.t = setTimeout(function () { view.classList.remove('enter'); }, 900);
   }
   function go(hash) { setDirty(false); location.hash = hash; }
 
@@ -502,6 +583,7 @@
       return;
     }
     state.ready = true;
+    navPlaced = false;
     renderShell();
     currentHash = null;
     route();
@@ -555,6 +637,7 @@
       '<a class="btn btn-sm" href="#/settings">사이트 설정</a><a class="btn btn-sm" href="#/seo">검색·광고</a></div></div>' +
       '</div></div>';
     function stat(n, label) { return '<div class="stat"><div class="stat-num">' + n + '</div><div class="stat-label">' + label + '</div></div>'; }
+    $$('.stat-num', view).forEach(function (el) { countUp(el, Number(el.textContent) || 0); });
     try {
       var b = await gh.req('GET', repo('/pages/builds/latest'));
       var el = $('#dash-deploy');
@@ -1083,11 +1166,16 @@
       var c = m.categories[sel.c];
       return savedCat.has(m.id + '/' + c.id) ? countPosts(m.id, c.id) : 0;
     }
+    var panelKey = null;
     function renderTree() {
-      $('#tree').innerHTML = draft.map(function (m, mi) {
+      var tree = $('#tree');
+      flip(tree, function () { tree.innerHTML = treeHtml(); });
+    }
+    function treeHtml() {
+      return draft.map(function (m, mi) {
         var mainSel = sel && sel.m === mi && sel.c == null;
-        return '<div class="tree-main">' +
-          '<div class="tree-row tree-row-main' + (mainSel ? ' sel' : '') + (m.visible ? '' : ' is-hidden') + '" data-pick="' + mi + '">' +
+        return '<div class="tree-main" data-flip="g' + keyOf(m) + '">' +
+          '<div class="tree-row tree-row-main' + (mainSel ? ' sel' : '') + (m.visible ? '' : ' is-hidden') + '" data-pick="' + mi + '" data-flip="' + keyOf(m) + '">' +
           '<span class="tree-name">' + esc(m.name || '(이름 없음)') + '</span>' + (m.visible ? '' : '<span class="badge">숨김</span>') +
           '<span class="tree-count" title="글 수">' + (savedMain.has(m.id) ? countPosts(m.id) : '새') + '</span>' +
           '<span class="tree-tools"><button type="button" data-move="up" data-m="' + mi + '" title="위로"' + (mi === 0 ? ' disabled' : '') + '>▲</button>' +
@@ -1095,18 +1183,21 @@
           m.categories.map(function (c, ci) {
             var cSel = sel && sel.m === mi && sel.c === ci;
             var key = m.id + '/' + c.id;
-            return '<div class="tree-row tree-row-cat' + (cSel ? ' sel' : '') + (c.visible ? '' : ' is-hidden') + '" data-pick="' + mi + ':' + ci + '">' +
+            return '<div class="tree-row tree-row-cat' + (cSel ? ' sel' : '') + (c.visible ? '' : ' is-hidden') + '" data-pick="' + mi + ':' + ci + '" data-flip="' + keyOf(c) + '">' +
               '<span class="tree-name">' + esc(c.name || '(이름 없음)') + '</span>' + (c.visible ? '' : '<span class="badge">숨김</span>') +
               '<span class="tree-count">' + (savedCat.has(key) ? countPosts(m.id, c.id) : '새') + '</span>' +
               '<span class="tree-tools"><button type="button" data-move="up" data-m="' + mi + '" data-c="' + ci + '"' + (ci === 0 ? ' disabled' : '') + '>▲</button>' +
               '<button type="button" data-move="down" data-m="' + mi + '" data-c="' + ci + '"' + (ci === m.categories.length - 1 ? ' disabled' : '') + '>▼</button></span></div>';
           }).join('') +
-          '<button class="tree-add" type="button" data-add-cat="' + mi + '">＋ 카테고리 추가</button></div>';
-      }).join('') + '<button class="tree-add tree-add-main" type="button" id="add-main">＋ 메인 메뉴 추가</button>';
+          '<button class="tree-add" type="button" data-add-cat="' + mi + '" data-flip="' + keyOf(m) + '-add">＋ 카테고리 추가</button></div>';
+      }).join('') + '<button class="tree-add tree-add-main" type="button" id="add-main" data-flip="add-main">＋ 메인 메뉴 추가</button>';
     }
     function renderPanel() {
       var it = item();
       var panel = $('#panel');
+      var k = it ? keyOf(it) : null;
+      if (k !== panelKey && panelKey !== null) softIn(panel, 10);
+      panelKey = k;
       if (!it) { panel.innerHTML = '<p class="muted">왼쪽에서 메뉴를 고르거나 새로 추가하세요.</p>'; return; }
       var isMain = sel.c == null, m = draft[sel.m], saved = isSaved(), n = postsOf();
       var url = CFG.siteUrl + '/' + m.id + '/' + (isMain ? '' : it.id + '/');
@@ -1255,11 +1346,11 @@
     var pages = state.pages.slice().sort(function (a, b) { return (a.fm.order || 99) - (b.fm.order || 99); });
     view.innerHTML = pageHead('고정 페이지', '소개, 개인정보처리방침, 문의하기처럼 메뉴와 상관없는 페이지예요. 애드센스 심사에 꼭 필요해요.',
       '<a class="btn btn-primary" href="#/pages/new">＋ 새 페이지</a>') +
-      (pages.length ? '<table class="table"><thead><tr><th>제목</th><th>주소</th><th>바닥글</th><th></th></tr></thead><tbody>' +
+      (pages.length ? '<table class="table"><thead><tr><th>제목</th><th class="hide-m">주소</th><th>바닥글</th><th></th></tr></thead><tbody>' +
         pages.map(function (p) {
           var link = normPermalink(p.fm.permalink);
           return '<tr><td class="t-title"><a href="#/pages/edit?path=' + encodeURIComponent(p.path) + '">' + esc(p.fm.title || p.path) + '</a></td>' +
-            '<td>' + esc(link) + '</td><td>' + (p.fm.footer ? '<span class="badge badge-ok">보임 · ' + esc(p.fm.order || '') + '번째</span>' : '<span class="badge">숨김</span>') + '</td>' +
+            '<td class="hide-m">' + esc(link) + '</td><td>' + (p.fm.footer ? '<span class="badge badge-ok">보임 · ' + esc(p.fm.order || '') + '번째</span>' : '<span class="badge">숨김</span>') + '</td>' +
             '<td class="t-actions"><a class="btn btn-sm" href="' + esc(siteLink(link)) + '" target="_blank">보기</a><a class="btn btn-sm" href="#/pages/edit?path=' + encodeURIComponent(p.path) + '">수정</a></td></tr>';
         }).join('') + '</tbody></table>' : '<div class="empty-box">페이지가 없어요.</div>');
   }

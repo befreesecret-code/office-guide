@@ -4,6 +4,8 @@
   --ok: #1d7a46; --warn: #b26a00; --err: #c0262d; --blue: #1f5fd1;
   --sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --serif: "Noto Serif KR", "Batang", serif;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --ease-soft: cubic-bezier(.25, .1, .25, 1);
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -71,10 +73,12 @@ ul, ol { margin: 0; padding: 0; }
 .nav-brand { display: block; padding: 26px 24px 22px; border-bottom: 1px solid var(--ink); text-decoration: none; }
 .nav-title { display: block; font-family: var(--serif); font-size: 19px; font-weight: 700; color: var(--ink); }
 .nav-sub { display: block; margin-top: 4px; font-size: 10.5px; letter-spacing: .3em; color: var(--mute); }
-.nav-links { flex: 1; overflow-y: auto; padding: 12px 0; }
-.nav-links a { display: block; padding: 10px 24px; font-size: 14.5px; color: #555; text-decoration: none; border-left: 2px solid transparent; }
-.nav-links a:hover { color: var(--ink); background: #fafaf8; }
-.nav-links a.on { color: var(--ink); font-weight: 700; border-left-color: var(--ink); background: #f6f6f3; }
+.nav-links { position: relative; flex: 1; overflow-y: auto; padding: 12px 0; }
+.nav-links a { position: relative; z-index: 1; display: block; padding: 10px 24px; font-size: 14.5px; color: #555; text-decoration: none; }
+.nav-links a:hover { color: var(--ink); }
+.nav-links a.on { color: var(--ink); font-weight: 700; }
+.nav-ind { position: absolute; left: 0; top: 0; width: 100%; height: var(--h, 0); transform: translateY(var(--y, 0)); background: #f3f3ef; border-left: 2px solid var(--ink); opacity: 0; pointer-events: none; transition: transform .55s var(--ease), height .55s var(--ease), opacity .3s var(--ease-soft); }
+.nav-ind.instant { transition: none; }
 .nav-links .nav-sep { height: 1px; margin: 10px 24px; background: var(--line); }
 .nav-foot { padding: 16px 24px 22px; border-top: 1px solid var(--line); display: grid; gap: 10px; font-size: 13.5px; }
 .nav-foot a { text-decoration: none; font-weight: 600; }
@@ -137,7 +141,7 @@ ul, ol { margin: 0; padding: 0; }
 /* ── 메뉴 관리 ── */
 .menu-editor { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 22px; align-items: start; }
 .tree { background: #fff; border: 1px solid var(--line); padding: 10px; }
-.tree-main { padding: 4px 0 8px; }
+.tree-main { position: relative; padding: 4px 0 8px; background: #fff; }
 .tree-main + .tree-main { border-top: 1px solid #eee; padding-top: 10px; }
 .tree-row { display: flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 10px; cursor: pointer; border: 1px solid transparent; }
 .tree-row:hover { background: #f8f8f5; }
@@ -221,19 +225,19 @@ ul, ol { margin: 0; padding: 0; }
 
 /* ── 좁은 화면 ── */
 @media (max-width: 1180px) {
-  .editor { grid-template-columns: 1fr; }
+  .editor { grid-template-columns: minmax(0, 1fr); }
   .side-panel { position: static; }
-  .menu-editor { grid-template-columns: 1fr; }
+  .menu-editor { grid-template-columns: minmax(0, 1fr); }
   .panel { position: static; }
-  .dash { grid-template-columns: 1fr; }
+  .dash { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 860px) {
-  .shell { grid-template-columns: 1fr; background: none; }
+  .shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; background: none; }
   .nav { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--ink); }
   .nav-brand { padding: 16px 18px; border-bottom: 0; }
-  .nav-links { display: flex; overflow-x: auto; padding: 0 8px; }
-  .nav-links a { flex: none; padding: 10px 10px; border-left: 0; border-bottom: 2px solid transparent; }
-  .nav-links a.on { border-bottom-color: var(--ink); background: none; }
+  .nav-links { display: flex; flex: none; overflow-x: auto; padding: 0 8px; }
+  .nav-links a { flex: none; padding: 10px 10px; }
+  .nav-ind { width: var(--w, 0); height: 2px; border-left: 0; background: var(--ink); transform: translate(var(--x, 0), calc(var(--y, 0px) + var(--h, 0px) - 2px)); transition: transform .55s var(--ease), width .55s var(--ease), opacity .3s var(--ease-soft); }
   .nav-links .nav-sep { display: none; }
   .nav-foot { display: none; }
   .view { padding: 22px 16px 60px; }
@@ -241,4 +245,60 @@ ul, ol { margin: 0; padding: 0; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .table .hide-m { display: none; }
   .login-card { padding: 32px 22px; }
+}
+
+/* ══════════════════════════════════════════
+   움직임(모션) — 부드럽고 차분하게
+   ══════════════════════════════════════════ */
+@keyframes a-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes a-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes a-drop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes a-toast-in { from { opacity: 0; transform: translate(-50%, -14px) scale(.97); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes a-toast-out { from { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, -10px) scale(.98); } }
+@keyframes a-up-in { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes a-up-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(10px) scale(.98); } }
+
+/* 버튼·입력칸: 색과 테두리가 스르르 바뀌고, 누르면 살짝 눌려요 */
+.btn, .tree-tools button, .md-tools button, .tabs button, .tree-add, .nav-foot a, .btn-link, .deploy .x {
+  transition: background-color .3s var(--ease-soft), border-color .3s var(--ease-soft), color .3s var(--ease-soft), opacity .3s var(--ease-soft), transform .35s var(--ease), box-shadow .3s var(--ease-soft);
+}
+.btn:active:not(:disabled), .tree-tools button:active:not(:disabled), .md-tools button:active, .tree-add-main:active, .deploy .x:active { transform: scale(.96); transition-duration: .12s; }
+.btn-primary:hover:not(:disabled) { box-shadow: 0 6px 18px rgba(0, 0, 0, .14); }
+.input, .select, .textarea { transition: border-color .3s var(--ease-soft), box-shadow .3s var(--ease-soft), background-color .3s var(--ease-soft); }
+.nav-links a { transition: color .3s var(--ease-soft); }
+.nav-brand .nav-title { transition: opacity .3s var(--ease-soft); }
+.nav-brand:hover .nav-title { opacity: .7; }
+.table td { transition: background-color .25s var(--ease-soft); }
+.tree-row { transition: background-color .25s var(--ease-soft), border-color .3s var(--ease-soft); }
+.tree-row .tree-name { transition: color .3s var(--ease-soft); }
+.stat, .card, .mini-list a, .checklist .mark { transition: border-color .3s var(--ease-soft), background-color .3s var(--ease-soft), box-shadow .35s var(--ease-soft); }
+.stat:hover { border-color: #cfcfcf; box-shadow: 0 6px 20px rgba(0, 0, 0, .05); }
+
+/* 처음 들어올 때 */
+.login-card { animation: a-up-in .8s var(--ease) both; }
+.shell { animation: a-fade .5s var(--ease-soft) both; }
+
+/* 화면이 바뀔 때: 내용이 위로 살짝 떠오르며 차례로 나타나요 */
+.view.enter > * { animation: a-rise .6s var(--ease) both; }
+.view.enter > :nth-child(2) { animation-delay: .06s; }
+.view.enter > :nth-child(3) { animation-delay: .12s; }
+.view.enter > :nth-child(n+4) { animation-delay: .18s; }
+.view.enter .stats > * { animation: a-rise .6s var(--ease) both; }
+.view.enter .stats > :nth-child(2) { animation-delay: .1s; }
+.view.enter .stats > :nth-child(3) { animation-delay: .15s; }
+.view.enter .stats > :nth-child(4) { animation-delay: .2s; }
+
+/* 작은 상자들 */
+.bulk:not([hidden]), .draft-banner, #dirty-dot:not([hidden]) { animation: a-drop .4s var(--ease) both; }
+#write-pane, #preview-pane { animation: a-fade .4s var(--ease-soft) both; }
+.toast { animation: a-toast-in .5s var(--ease) both; }
+.toast.out { animation: a-toast-out .26s var(--ease-soft) both; }
+.deploy { animation: a-up-in .55s var(--ease) both; transition: background-color .5s var(--ease-soft); }
+.deploy.out { animation: a-up-out .26s var(--ease-soft) both; }
+.cover-preview { transition: opacity .35s var(--ease-soft); }
+details.howto[open] summary ~ * { animation: a-drop .4s var(--ease) both; }
+
+/* 움직임 줄이기를 켠 분께는 움직임 없이 보여 줘요 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
 }

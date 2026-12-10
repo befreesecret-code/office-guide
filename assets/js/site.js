@@ -1,4 +1,27 @@
-/* 직장인 생활백서 — 사이트 공통 스크립트 (검색) */
+/* 직장인 생활백서 — 사이트 공통 스크립트 (스크롤 모션, 검색) */
+
+/* 화면 아래쪽에 있는 목록·카드는 스크롤해서 보일 때 차례로 떠올라요 */
+(function () {
+  'use strict';
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var targets = document.querySelectorAll('.list > li, .menu-card, .related, .notice, .contact-box');
+  if (!targets.length) return;
+  var io = new IntersectionObserver(function (entries) {
+    var k = 0;
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.style.transitionDelay = (k++ * 70) + 'ms';
+      e.target.classList.add('rv-in');
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -6% 0px' });
+  var fold = window.innerHeight;
+  Array.prototype.forEach.call(targets, function (el) {
+    if (el.getBoundingClientRect().top > fold) { el.classList.add('rv'); io.observe(el); }
+  });
+})();
+
 (function () {
   'use strict';
 
@@ -36,11 +59,11 @@
       }).filter(Boolean).sort(function (a, b) { return b.score - a.score; });
 
       status.textContent = '"' + q + '" 검색 결과 ' + hits.length + '개';
-      results.innerHTML = hits.map(function (h) {
+      results.innerHTML = hits.map(function (h, i) {
         var p = h.p;
-        return '<li><a class="item" href="' + esc(p.url) + '"><div class="item-txt">' +
+        return '<li class="rise" style="--i:' + Math.min(i, 12) + '"><a class="item" href="' + esc(p.url) + '"><div class="item-txt">' +
           '<span class="item-tag">' + esc(p.where) + '</span>' +
-          '<h3 class="item-title">' + esc(p.title) + '</h3>' +
+          '<h3 class="item-title"><span>' + esc(p.title) + '</span></h3>' +
           (p.desc ? '<p class="item-desc">' + esc(p.desc) + '</p>' : '') +
           '<span class="item-date">' + esc(p.date) + '</span></div></a></li>';
       }).join('');

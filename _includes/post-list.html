@@ -11,7 +11,7 @@
     <a class="item" href="{{ post.url | relative_url }}">
       <div class="item-txt">
         <span class="item-tag">{% if include.show_main %}{{ pl_main.name }} · {% endif %}{{ pl_cat.name | default: pl_main.name }}</span>
-        <h3 class="item-title">{{ post.title }}</h3>
+        <h3 class="item-title"><span>{{ post.title }}</span></h3>
         {%- if post.description %}
         <p class="item-desc">{{ post.description }}</p>
         {%- endif %}

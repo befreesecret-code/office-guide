@@ -16,6 +16,12 @@
           "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
   --serif: "Noto Serif KR", "Nanum Myeongjo", "Batang", serif;
   --wide: 1240px;
+  /* 움직임: 맥처럼 처음엔 빠르게, 끝은 아주 부드럽게 멈추는 곡선 */
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --ease-soft: cubic-bezier(.25, .1, .25, 1);
+  --t-fast: .2s;
+  --t: .35s;
+  --t-slow: .6s;
 }
 
 * { box-sizing: border-box; }
@@ -58,11 +64,11 @@ button, input, select, textarea { font: inherit; }
 }
 .gnb::-webkit-scrollbar { display: none; }
 .gnb a {
-  flex: none; padding: 15px 0 14px; margin-bottom: -1px;
-  font-size: 15px; font-weight: 500; color: var(--sub); border-bottom: 2px solid transparent;
+  position: relative; flex: none; padding: 15px 0 14px; margin-bottom: -1px;
+  font-size: 15px; font-weight: 500; color: var(--sub);
 }
 .gnb a:hover { color: var(--ink); }
-.gnb a.on { color: var(--ink); font-weight: 700; border-bottom-color: var(--ink); }
+.gnb a.on { color: var(--ink); font-weight: 700; }
 
 /* ── 왼쪽 메뉴 + 본문 2단 ─────────────────── */
 .wrap {
@@ -71,11 +77,12 @@ button, input, select, textarea { font: inherit; }
 }
 .side { align-self: start; position: sticky; top: 24px; }
 .side-label { padding: 6px 0 12px; border-bottom: 1px solid var(--ink); font-size: 12px; letter-spacing: .2em; color: #888; font-weight: 600; }
-.lnb a { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 0; border-bottom: 1px solid #ececec; font-size: 15px; color: #555; }
+.lnb a { position: relative; display: flex; align-items: center; padding: 14px 0; border-bottom: 1px solid #ececec; font-size: 15px; color: #555; }
 .lnb a:hover { color: var(--ink); }
-.lnb em { font-style: normal; font-size: 12.5px; color: #aaa; }
+.lnb span { display: inline-block; }
+.lnb em { margin-left: auto; padding-left: 10px; font-style: normal; font-size: 12.5px; color: #aaa; }
 .lnb .on a { color: var(--ink); font-weight: 700; }
-.lnb .on span::before { content: "—"; margin-right: 8px; }
+.lnb-mark { flex: none; width: 14px; height: 1.5px; margin-right: 9px; background: var(--ink); }
 .side-box { margin-top: 48px; }
 .side-box-title { padding-bottom: 12px; border-bottom: 1px solid var(--ink); font-size: 12px; letter-spacing: .2em; color: #888; font-weight: 600; }
 .side-box li { display: flex; gap: 12px; padding: 13px 0; border-bottom: 1px solid #ececec; font-size: 14px; color: #333; line-height: 1.5; }
@@ -95,7 +102,7 @@ button, input, select, textarea { font: inherit; }
 .item-txt { min-width: 0; }
 .item-tag { display: block; font-size: 11px; letter-spacing: .16em; color: var(--mute); }
 .item-title { margin-top: 8px; font-family: var(--serif); font-size: 23px; font-weight: 600; line-height: 1.45; letter-spacing: -0.02em; color: var(--ink); }
-.item:hover .item-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+
 .item-desc { margin-top: 8px; font-size: 15px; line-height: 1.7; color: var(--sub); }
 .item-date { display: block; margin-top: 12px; font-size: 12px; letter-spacing: .04em; color: #aaa; }
 .item-thumb {
@@ -172,7 +179,7 @@ button, input, select, textarea { font: inherit; }
 .menu-card { padding: 28px 0 32px; border-bottom: 1px solid #ececec; }
 .menu-card-head { display: flex; align-items: baseline; justify-content: space-between; }
 .menu-card-name { font-family: var(--serif); font-size: 24px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
-.menu-card-head:hover .menu-card-name { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+
 .menu-card-count { font-size: 12.5px; color: #aaa; }
 .menu-card-desc { margin-top: 6px; font-size: 14px; color: var(--sub); }
 .menu-card-cats { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; }
@@ -215,9 +222,8 @@ button, input, select, textarea { font: inherit; }
   .lnb { display: flex; gap: 22px; margin: 0; border: 0; overflow-x: auto; scrollbar-width: none; }
   .lnb::-webkit-scrollbar { display: none; }
   .lnb li { flex: none; }
-  .lnb a { padding: 13px 0 12px; border: 0; border-bottom: 2px solid transparent; font-size: 14px; }
-  .lnb .on a { border-bottom-color: var(--ink); }
-  .lnb .on span::before { content: none; }
+  .lnb a { padding: 13px 0 12px; border: 0; font-size: 14px; }
+  .lnb-mark { position: absolute; left: 0; right: 0; bottom: 0; width: auto; height: 2px; margin: 0; }
   .lnb em { font-size: 11.5px; }
 
   .main { padding-top: 28px; }
@@ -248,4 +254,90 @@ button, input, select, textarea { font: inherit; }
   .menu-card { padding: 22px 0 24px; }
   .menu-card-name { font-size: 21px; }
   .ft-in { padding: 32px 20px 40px; }
+}
+
+/* ═════════════════════════════════════════════
+   움직임 (모션)
+   - 페이지를 옮길 때: 머리글은 그대로, 본문만 살짝 떠오르며 바뀌어요.
+   - 선택된 메뉴 밑줄·왼쪽 메뉴 표시가 다음 메뉴로 미끄러져 가요.
+   - "움직임 줄이기"를 켠 컴퓨터·휴대폰에서는 움직임을 꺼요.
+   ═════════════════════════════════════════════ */
+html { scroll-behavior: smooth; }
+a, button, .item-thumb, .item-thumb img, .lnb span, .lnb em, .menu-card, input {
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--t) var(--ease), background-color var(--t) var(--ease), border-color var(--t) var(--ease),
+              opacity var(--t) var(--ease), transform var(--t) var(--ease), box-shadow var(--t) var(--ease);
+}
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* 페이지 이동 (크롬·엣지·사파리 최신 버전) */
+@view-transition { navigation: auto; }
+.hd { view-transition-name: hd; }
+.gnb-bar { view-transition-name: gnb-bar; }
+.lnb-mark { view-transition-name: lnb-mark; }
+::view-transition-group(*) { animation-duration: .55s; animation-timing-function: var(--ease); }
+::view-transition-old(root) { animation: .18s var(--ease-soft) both vt-out; }
+::view-transition-new(root) { animation: .55s var(--ease) .1s both vt-in; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(16px); } }
+
+/* 처음 들어왔을 때 (또는 위 기능이 없는 브라우저) 본문이 살짝 떠오르며 나타나기 */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+html:not(.vt) .main, html:not(.vt) .intro-in, html:not(.vt) .home, html:not(.vt) .page-wrap { animation: rise .7s var(--ease) both; }
+html:not(.vt) .home { animation-delay: .08s; }
+html:not(.vt) .side { animation: fade .7s var(--ease-soft) both; }
+.rise { animation: rise .6s var(--ease) both; animation-delay: calc(var(--i, 0) * 45ms); }
+
+/* 스크롤하면 아래쪽 목록이 차례로 떠오르기 */
+.rv { opacity: 0; transform: translateY(22px); }
+.rv.rv-in { opacity: 1; transform: none; transition: opacity .8s var(--ease), transform .8s var(--ease); }
+
+/* 위쪽 메뉴: 선택 막대 + 마우스를 올리면 가운데서 밑줄이 퍼짐 */
+.gnb-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--ink); }
+.gnb a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--ink);
+  transform: scaleX(0); opacity: 0; transition: transform var(--t) var(--ease), opacity var(--t) var(--ease);
+}
+.gnb a:not(.on):hover::after { transform: scaleX(1); opacity: .25; }
+
+/* 왼쪽 메뉴: 마우스를 올리면 글자가 살짝 오른쪽으로 */
+.lnb a:hover span { transform: translateX(4px); }
+.lnb a:hover em { color: var(--ink); }
+
+/* 글 목록: 제목 밑줄이 왼쪽부터 그어지고, 그림이 살짝 커짐 */
+.item-title span, .menu-card-name {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding-bottom: 3px; transition: background-size .6s var(--ease);
+}
+.item:hover .item-title span, .menu-card-head:hover .menu-card-name { background-size: 100% 1px; }
+.item:hover .item-thumb { background: #ecebe6; }
+.item:hover .item-thumb img { transform: scale(1.04); }
+.item-thumb img { transition-duration: .8s; }
+.item:active { opacity: .7; }
+
+/* 홈 메뉴 카드: 숫자·카테고리 링크 */
+.menu-card-head:hover .menu-card-count { color: var(--ink); }
+.menu-card-cats a, .ft-links a, .side-box a, .crumb a, .article-body a, .ft-admin {
+  text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px;
+  transition: color var(--t) var(--ease), text-decoration-color var(--t) var(--ease);
+}
+.menu-card-cats a:hover, .ft-links a:hover, .side-box a:hover, .crumb a:hover, .ft-admin:hover { text-decoration-color: currentColor; }
+.article-body a { text-decoration-color: #bbb; }
+.article-body a:hover { text-decoration-color: var(--ink); }
+
+/* 버튼: 누르면 살짝 눌리는 느낌 */
+.admin-chip:active, .btn:active, .search-form button:active { transform: scale(.96); }
+.btn:hover, .search-form button:hover { opacity: .85; }
+.util-link:hover { opacity: .55; }
+.search-form input { outline: none; }
+.search-form input:focus { outline: none; box-shadow: 0 0 0 1px var(--ink); }
+.logo:hover .logo-name { opacity: .7; }
+.logo-name { transition: opacity var(--t) var(--ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+  .rv { opacity: 1; transform: none; }
 }

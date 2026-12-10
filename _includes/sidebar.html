@@ -8,7 +8,7 @@
   <p class="side-label">카테고리</p>
   <ul class="lnb">
     <li{% if include.cat == nil or include.cat == "" %} class="on"{% endif %}>
-      <a href="{{ sb_main_path | relative_url }}"><span>전체보기</span><em>{{ sb_posts }}</em></a>
+      <a href="{{ sb_main_path | relative_url }}">{% if include.cat == nil or include.cat == "" %}<i class="lnb-mark" aria-hidden="true"></i>{% endif %}<span data-vt="-all">전체보기</span><em>{{ sb_posts }}</em></a>
     </li>
     {%- for c in sb_main.categories %}
     {%- if c.visible %}
@@ -18,7 +18,7 @@
     {%- endfor %}
     {%- capture c_path %}/{{ sb_main.id }}/{{ c.id }}/{% endcapture %}
     <li{% if include.cat == c.id %} class="on"{% endif %}>
-      <a href="{{ c_path | relative_url }}"><span>{{ c.name }}</span><em>{{ c_count }}</em></a>
+      <a href="{{ c_path | relative_url }}">{% if include.cat == c.id %}<i class="lnb-mark" aria-hidden="true"></i>{% endif %}<span data-vt="{{ c.id }}">{{ c.name }}</span><em>{{ c_count }}</em></a>
     </li>
     {%- endif %}
     {%- endfor %}

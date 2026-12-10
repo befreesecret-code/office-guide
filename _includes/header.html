@@ -19,7 +19,7 @@
       {%- for m in site.data.menu %}
       {%- if m.visible %}
       {%- capture m_path %}/{{ m.id }}/{% endcapture %}
-      <a href="{{ m_path | relative_url }}"{% if active_main == m.id %} class="on" aria-current="page"{% endif %}>{{ m.name }}</a>
+      <a href="{{ m_path | relative_url }}"{% if active_main == m.id %} class="on" aria-current="page"{% endif %}>{{ m.name }}{% if active_main == m.id %}<i class="gnb-bar" aria-hidden="true"></i>{% endif %}</a>
       {%- endif %}
       {%- endfor %}
     </nav>
