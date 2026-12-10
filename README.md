@@ -1,6 +1,6 @@
 # 직장인 생활백서
 
-회계·엑셀·급여·노무·문서작성까지, 직장인이 꼭 알아야 할 실무 정보를 쉽게 정리하는 사이트예요.
+경리·회계 실무와 직장인 소식을 쉽게 정리하는 사이트예요.
 
 - 사이트 주소(테스트): https://befreesecret-code.github.io/office-guide/
 - 관리자 화면: https://befreesecret-code.github.io/office-guide/admin/
