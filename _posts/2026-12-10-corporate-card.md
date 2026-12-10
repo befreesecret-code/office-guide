@@ -94,4 +94,4 @@ ERP 프로그램이나 엑셀로 법인카드 사용분에 대한 회계처리�
 
 </div>
 
-<img src="/assets/uploads/ebook/corporate-card-1.png" alt="법인카드 업무와 회계처리 설명 그림 1" width="2800" height="1196" loading="lazy">
+<img src="/assets/uploads/ebook/corporate-card-1.png?v=2" alt="법인카드 업무와 회계처리 설명 그림 1" width="2800" height="1196" loading="lazy">

@@ -7,7 +7,7 @@ thumb_text: "건설업"
 ---
 건설업에서 일반 회사의 회계처리와 가장 큰 차이점을 보이는 것이 현장별 관리입니다. 건설업은 여러 현장에 대해 계약을 맺고 공사를 진행하게 됩니다. 회사에서 발생하는 수익, 비용, 입금, 지출 처리는 모두 현장별로 정리가 되어야 하며 현장별 손익계산서를 산출하는 것이 일반적인 건설업 회계 처리입니다.
 
-<img src="/assets/uploads/ebook/construction-site-accounting-1.png" alt="건설업 현장별 손익관리 설명 그림 1" width="2800" height="1076" loading="lazy">
+<img src="/assets/uploads/ebook/construction-site-accounting-1.png?v=2" alt="건설업 현장별 손익관리 설명 그림 1" width="2800" height="1076" loading="lazy">
 
 ## 전표관리
 

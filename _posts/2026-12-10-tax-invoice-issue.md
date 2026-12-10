@@ -13,7 +13,7 @@ thumb_text: "세금계산서"
 
 ### 세금계산서 발행구조
 
-<img src="/assets/uploads/ebook/tax-invoice-issue-1.png" alt="세금계산서의 개념과 발행 방법·발행 시기 설명 그림 1" width="2800" height="1626" loading="lazy">
+<img src="/assets/uploads/ebook/tax-invoice-issue-1.png?v=2" alt="세금계산서의 개념과 발행 방법·발행 시기 설명 그림 1" width="2800" height="1626" loading="lazy">
 
 ### 세금계산서 발행이유
 

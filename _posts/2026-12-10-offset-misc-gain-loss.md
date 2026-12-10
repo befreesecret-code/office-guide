@@ -9,7 +9,7 @@ thumb_text: "상계"
 
 업무를 하다 보면 상계처리해야 하는 경우가 발생합니다 상계처리는 우리 회사 와 상대 회사가 서로 외상매출금(채권) 과 외상매입금(채무)를 동시에 가지고 있는 경우 그 외상매출금과 외상매입금을 서로 소멸시키는 것을 뜻합니다 예를 들어 A 회사와 B 회사는 서로 물건을 팔기도 하고 사 오기도 하는 회사입니다
 
-<img src="/assets/uploads/ebook/offset-misc-gain-loss-1.png" alt="상계처리와 잡이익·잡손실 처리 설명 그림 1" width="2800" height="1314" loading="lazy">
+<img src="/assets/uploads/ebook/offset-misc-gain-loss-1.png?v=2" alt="상계처리와 잡이익·잡손실 처리 설명 그림 1" width="2800" height="1314" loading="lazy">
 
 이때 A 회사는 B 회사에 우리가 받을 돈이 100만 원 있으니 내가 지급해야 하는 60만 원은 그 100만 원에서 차감하는 걸로 합시다 라고 했다고 가정하면 이때 상계처리에 대한 회계 처리를 해야 합니다 A 회사 입장에서 회계 처리를 해보면
 
