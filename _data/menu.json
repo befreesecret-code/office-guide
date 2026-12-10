@@ -2,37 +2,67 @@
   {
     "id": "accounting",
     "name": "회계",
-    "desc": "회계 기초부터 세금계산서, 결산까지",
+    "desc": "경리·회계 실무: 회계 기초부터 세금계산서, 부가세, 결산, 계정과목까지",
     "visible": true,
     "categories": [
       {
         "id": "basics",
         "name": "회계 기초",
-        "desc": "처음 배우는 회계 용어와 원리",
+        "desc": "자산·부채·자본·수익·비용, 분개·계정·전표 등 회계의 기본 개념",
+        "visible": true
+      },
+      {
+        "id": "sales",
+        "name": "매출·매입",
+        "desc": "매출·매입 업무와 외상 대금, 상계·대손 처리",
+        "visible": true
+      },
+      {
+        "id": "bank",
+        "name": "통장·카드·어음",
+        "desc": "회사 통장, 법인카드, 어음 업무와 회계처리",
         "visible": true
       },
       {
         "id": "tax-invoice",
-        "name": "세금계산서",
-        "desc": "발행·수정·보관 방법",
+        "name": "세금계산서·증빙",
+        "desc": "사업자 유형, 세금계산서 발행·수정, 적격증빙 관리",
+        "visible": true
+      },
+      {
+        "id": "payroll",
+        "name": "급여·원천세",
+        "desc": "원천징수, 퇴직금, 4대보험과 원천세 신고",
         "visible": true
       },
       {
         "id": "vat",
-        "name": "부가가치세",
-        "desc": "신고 기간과 계산 방법",
-        "visible": true
-      },
-      {
-        "id": "journal",
-        "name": "전표·분개",
-        "desc": "거래를 장부에 적는 방법",
+        "name": "부가세 신고",
+        "desc": "부가가치세의 원리와 신고·납부 방법",
         "visible": true
       },
       {
         "id": "closing",
         "name": "결산",
-        "desc": "월말·연말 결산 순서",
+        "desc": "결산 절차와 시산표, 수정분개, 결산보고서",
+        "visible": true
+      },
+      {
+        "id": "accounts",
+        "name": "계정과목 사전",
+        "desc": "자산·부채·자본·수익·비용 계정 100개의 뜻과 분개 예시",
+        "visible": true
+      },
+      {
+        "id": "industry",
+        "name": "업종별 회계",
+        "desc": "재고관리, 건설업 현장 회계, 수입 회계, 비영리 회계",
+        "visible": true
+      },
+      {
+        "id": "reports",
+        "name": "보고서·실무 정보",
+        "desc": "필수 회계 보고서와 법인차량·급여명세서 등 실무 정보",
         "visible": true
       }
     ]

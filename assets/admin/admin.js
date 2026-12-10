@@ -1069,7 +1069,7 @@
       '<div class="md-tools">' +
       '<button type="button" data-md="h2" title="큰 소제목">소제목</button><button type="button" data-md="h3" title="작은 소제목">작은 제목</button><span class="sep"></span>' +
       '<button type="button" data-md="bold" title="굵게"><b>굵게</b></button><button type="button" data-md="ul">• 목록</button><button type="button" data-md="ol">1. 목록</button>' +
-      '<button type="button" data-md="quote">❝ 강조 상자</button><button type="button" data-md="table">표</button><span class="sep"></span>' +
+      '<button type="button" data-md="quote">❝ 강조 상자</button><button type="button" data-md="table">표</button><button type="button" data-md="tbox" title="제목이 붙은 표 상자">표 상자</button><button type="button" data-md="je" title="회계 분개표 (계정·차변·대변·적요)">분개표</button><span class="sep"></span>' +
       '<button type="button" data-md="link">링크</button><button type="button" data-md="image">사진 넣기</button><button type="button" data-md="hr">구분선</button>' +
       '</div>' +
       '<textarea class="body-input" id="e-body" spellcheck="false" placeholder="여기에 글을 써요.\n\n## 소제목은 이렇게\n\n**굵은 글씨**는 별 두 개로 감싸요.\n\n- 목록은 빼기(-)로 시작해요">' + esc(body) + '</textarea>' +
@@ -1117,7 +1117,7 @@
     function previewHtml() {
       var t = document.createElement('template');   /* template 안에서 주소를 먼저 고쳐요 (고치기 전 주소로 그림을 받지 않게) */
       t.innerHTML = '<h1 class="serif" style="font-size:30px;margin:0 0 24px;color:#111">' + esc(elTitle.value || '(제목 없음)') + '</h1>' +
-        (window.marked ? window.marked.parse(elBody.value || '') : '<pre>' + esc(elBody.value) + '</pre>');
+        (window.marked ? window.marked.parse((elBody.value || '').replace(/^(#{1,6}[ \t].*?)[ \t]*\{#[\w-]+\}[ \t]*$/gm, '$1')) : '<pre>' + esc(elBody.value) + '</pre>');
       $$('img', t.content).forEach(function (img) {
         var src = img.getAttribute('src') || '';
         if (pendingImages.has(src)) img.setAttribute('src', pendingImages.get(src).url);
@@ -1193,6 +1193,8 @@
       else if (t === 'ol') prefixLines('', true);
       else if (t === 'quote') prefixLines('> ');
       else if (t === 'table') insertBlock('| 항목 | 내용 |\n|---|---|\n| 예시 | 설명 |\n| 예시 | 설명 |');
+      else if (t === 'tbox') insertBlock('<div class="tbox" markdown="1">\n\n<p class="tbox-title">표 제목</p>\n\n| 항목 | 내용 |\n|:--|:--|\n| 예시 | 설명 |\n| 예시 | 설명 |\n\n</div>');
+      else if (t === 'je') insertBlock('<div class="je" markdown="1">\n\n**Q.** 거래 내용을 적어 주세요\n\n| 계정 | 차변금액 | 대변금액 | 적요 |\n|:--|--:|--:|:--|\n| 계정 이름 | 10,000 |   |   |\n| 계정 이름 |   | 10,000 |   |\n\n- 설명을 적어 주세요\n\n</div>');
       else if (t === 'hr') insertBlock('---');
       else if (t === 'link') {
         var url = prompt('연결할 주소를 넣어 주세요 (예: https://www.moel.go.kr)', 'https://');

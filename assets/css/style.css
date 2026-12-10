@@ -165,6 +165,30 @@ button, input, select, textarea { font: inherit; }
 .article-body blockquote { margin: 1.6em 0; padding: 20px 24px; background: #f7f7f4; border-left: 2px solid var(--ink); color: #333; }
 .article-body blockquote p:last-child { margin-bottom: 0; }
 .article-body code { padding: 2px 6px; background: var(--soft); font-size: .9em; }
+.article-body h4 { margin: 1.6em 0 .5em; font-size: 17px; font-weight: 700; color: var(--ink); }
+/* 표 상자 (제목 + 표) · 분개표 — 글쓰기의 "표 상자"·"분개표" 단추가 넣는 모양 */
+.article-body .tbox, .article-body .je { margin: 1.6em 0 1.9em; overflow-x: auto; }
+.article-body .tbox table, .article-body .je table { margin: 0; }
+.article-body .tbox-title { margin: 0 0 .5em; font-size: 15.5px; font-weight: 700; color: var(--ink); }
+.article-body .tbox-title::before { content: ""; display: inline-block; width: 3px; height: .95em; margin-right: 8px; vertical-align: -0.1em; background: var(--ink); }
+.article-body .nohead thead { display: none; }
+.article-body .nohead td:first-child { width: 24%; min-width: 6.5em; font-weight: 700; color: var(--ink); background: #fafaf8; }
+.article-body .tbox th, .article-body .tbox td { vertical-align: top; }
+.article-body .je { padding: 18px 20px 6px; background: #fbfbf9; border: 1px solid var(--line); }
+.article-body .je > p:first-child { margin-bottom: .7em; font-weight: 500; color: var(--ink); }
+.article-body .je table { font-variant-numeric: tabular-nums; background: #fff; }
+.article-body .je th:nth-child(1), .article-body .je td:nth-child(1) { width: 30%; }
+.article-body .je th:nth-child(2), .article-body .je th:nth-child(3) { width: 20%; }
+.article-body .je td:nth-child(2), .article-body .je td:nth-child(3) { white-space: nowrap; }
+.article-body .je ul { margin: .9em 0 .8em; font-size: 15px; line-height: 1.75; color: #444; }
+.article-body .je li { margin: .2em 0; }
+.article-body .cap { margin: 1.6em 0 .6em; text-align: center; font-size: 14px; color: #777; }
+.article-body p:has(> img) + .cap { margin: -1.2em 0 1.6em; }
+.article-body .cap + .tbox, .article-body .cap + .je { margin-top: .4em; }
+.article-body th strong { box-shadow: none; }
+.article-body .qline { margin: 1.4em 0 .5em; font-weight: 700; color: var(--ink); }
+.article-body .acc-kind { margin: -.4em 0 1em; font-size: 13.5px; font-weight: 600; letter-spacing: .02em; color: #8a6a3a; }
+.article-body h2 + .acc-kind { margin-top: -.3em; }
 .notice { margin-top: 48px; padding: 18px 22px; background: var(--soft); font-size: 13.5px; line-height: 1.75; color: var(--sub); }
 .related { margin-top: 72px; }
 .related-title { padding-bottom: 14px; border-bottom: 1px solid var(--ink); font-size: 12px; letter-spacing: .2em; color: var(--mute); font-weight: 600; }
@@ -271,6 +295,9 @@ button, input, select, textarea { font: inherit; }
   .article-body h2 { font-size: 22px; }
   .article-body table { font-size: 14px; }
   .article-body th, .article-body td { padding: 10px 8px; }
+  .article-body .je { padding: 14px 12px 4px; }
+  .article-body .je ul { font-size: 14.5px; }
+  .article-body .nohead td:first-child { width: 30%; min-width: 5.5em; }
 
   .page-wrap { padding: 36px 20px 72px; }
   .intro-in { padding: 44px 20px 40px; }
