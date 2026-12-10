@@ -188,7 +188,7 @@ thumb_text: "매출·매입"
 
 </div>
 
-<img src="/assets/uploads/ebook/sales-purchase-basics-2.png" alt="매출·매입 업무 정리와 거래명세서 설명 그림 2" width="4200" height="2311" loading="lazy">
+<img src="/assets/uploads/ebook/sales-purchase-basics-2.png" alt="매출·매입 업무 정리와 거래명세서 설명 그림 2" width="2800" height="1582" loading="lazy">
 
 위에서 설명드린 매출, 매입에 대한 회계 처리는 실무에서는 보통 세금계산서의 발행과 수령 시점에 기록하게 됩니다 만약 거래처와의 08월 01일에 매출에 대한 거래가 발생하였을 때 거래명세서는 08월 01일에 즉시 발급하였고 세금계산서는 08월 31일에 발행하였다고 한다면 우리 회사 상품 매출과 부가세 금액이 인식되는 시점 즉 매출에 대한 분개 처리를 하는 시점은 08월 31일이 됩니다.
 

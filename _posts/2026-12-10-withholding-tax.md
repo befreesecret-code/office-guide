@@ -15,7 +15,7 @@ thumb_text: "원천징수"
 
 연말정산을 통해 개개인별로 총 급여액에서 각종 소득공제 등을 차감하고 정확한 세금을 산정해 납부한 세금에서 더 내야 하는지 덜 내야 하는지를 판단하여 연말정산 처리 합니다.
 
-<img src="/assets/uploads/ebook/withholding-tax-1.png" alt="원천징수의 개념과 처리 방법 설명 그림 1" width="4200" height="2311" loading="lazy">
+<img src="/assets/uploads/ebook/withholding-tax-1.png" alt="원천징수의 개념과 처리 방법 설명 그림 1" width="2800" height="1410" loading="lazy">
 
 이렇게 원천징수를 하는 이유는 근로자 입장에서 복잡하고 번거로운 세금계산을 피할수있게 해주기 위해서이고 국가입장에서 세금을 미리 걷어 재정에 사용하기 위해서입니다.
 
