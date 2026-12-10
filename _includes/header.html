@@ -1,12 +1,26 @@
-<header class="site-header">
-  <div class="container header-inner">
+{%- assign s = site.data.settings -%}
+{%- assign active_main = page.main | default: page.categories[0] -%}
+<header class="hd">
+  <div class="hd-in">
     <a class="logo" href="{{ '/' | relative_url }}">
-      <span class="logo-mark" aria-hidden="true">직</span>{{ site.title }}
+      <span class="logo-name">{{ s.title }}</span>
+      {%- if s.subtitle != "" %}
+      <span class="logo-sub">{{ s.subtitle }}</span>
+      {%- endif %}
     </a>
-    <nav class="nav" aria-label="주제 메뉴">
-      {%- for cat in site.data.categories %}
-      {%- capture cat_path %}/{{ cat.slug }}/{% endcapture %}
-      <a href="{{ cat_path | relative_url }}"{% if page.url contains cat_path %} class="active"{% endif %}>{{ cat.name }}</a>
+    <div class="hd-util">
+      <a class="util-link admin-only" href="{{ '/admin/' | relative_url }}">관리</a>
+      <a class="util-link" href="{{ '/search/' | relative_url }}" aria-label="검색">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>검색</span>
+      </a>
+    </div>
+    <nav class="gnb" aria-label="메인 메뉴">
+      {%- for m in site.data.menu %}
+      {%- if m.visible %}
+      {%- capture m_path %}/{{ m.id }}/{% endcapture %}
+      <a href="{{ m_path | relative_url }}"{% if active_main == m.id %} class="on" aria-current="page"{% endif %}>{{ m.name }}</a>
+      {%- endif %}
       {%- endfor %}
     </nav>
   </div>

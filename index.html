@@ -1,59 +1,62 @@
 ---
 layout: default
+body_class: is-home
 ---
-<section class="hero">
-  <p class="hero-eyebrow">직장인을 위한 생활 정보</p>
-  <h1>월급·연차·퇴직금,<br><em>헷갈리는 직장 생활 정보</em>를<br>쉽게 정리했어요</h1>
-  <p class="hero-desc">어려운 법 조항과 계산은 저희가 풀어 드릴게요. 필요한 정보만 쏙쏙 골라 보세요.</p>
+{%- assign s = site.data.settings -%}
+{%- comment -%} 메뉴에서 숨긴 곳의 글은 홈 화면 목록에서 빼요 {%- endcomment -%}
+{%- assign home_posts = "" | split: "" -%}
+{%- for post in site.posts -%}
+  {%- assign hm = site.data.menu | where: "id", post.categories[0] | first -%}
+  {%- unless hm and hm.visible %}{% continue %}{% endunless -%}
+  {%- assign hc = hm.categories | where: "id", post.categories[1] | first -%}
+  {%- if hc and hc.visible == false %}{% continue %}{% endif -%}
+  {%- assign home_posts = home_posts | push: post -%}
+{%- endfor -%}
+
+<section class="intro">
+  <div class="intro-in">
+    <p class="intro-kicker">{{ s.subtitle | default: "OFFICE LIFE GUIDE" }}</p>
+    <h1 class="intro-title">{{ s.intro_title | escape | newline_to_br }}</h1>
+    <p class="intro-text">{{ s.intro_text }}</p>
+  </div>
 </section>
 
-<section class="section">
-  <div class="section-head">
-    <h2>자주 찾는 계산기</h2>
-  </div>
-  <div class="grid grid-4">
-    {%- for calc in site.data.calculators %}
-    {%- if calc.url %}
-    <a class="card card-calc" href="{{ calc.url | relative_url }}">
-    {%- else %}
-    <div class="card card-calc is-soon">
-    {%- endif %}
-      <span class="card-icon" aria-hidden="true">{{ calc.icon }}</span>
-      <strong class="card-title">{{ calc.name }}</strong>
-      <span class="card-desc">{{ calc.desc }}</span>
-      {%- unless calc.url %}
-      <span class="badge">준비 중</span>
-      {%- endunless %}
-    {%- if calc.url %}
-    </a>
-    {%- else %}
+<div class="home">
+  <section class="home-sec">
+    <div class="home-head">
+      <h2>최신 글</h2>
     </div>
-    {%- endif %}
-    {%- endfor %}
-  </div>
-</section>
+    {% include post-list.html posts=home_posts limit=6 show_main=true %}
+  </section>
 
-<section class="section">
-  <div class="section-head">
-    <h2>주제별로 보기</h2>
-  </div>
-  <div class="grid grid-4">
-    {%- for cat in site.data.categories %}
-    {%- assign count = site.categories[cat.slug] | size %}
-    {%- capture cat_path %}/{{ cat.slug }}/{% endcapture %}
-    <a class="card card-cat" href="{{ cat_path | relative_url }}">
-      <span class="card-icon" aria-hidden="true">{{ cat.icon }}</span>
-      <strong class="card-title">{{ cat.name }}</strong>
-      <span class="card-desc">{{ cat.desc }}</span>
-      <span class="card-meta">글 {{ count | default: 0 }}개 →</span>
-    </a>
-    {%- endfor %}
-  </div>
-</section>
-
-<section class="section">
-  <div class="section-head">
-    <h2>최신 글</h2>
-  </div>
-  {% include post-list.html posts=site.posts limit=10 %}
-</section>
+  <section class="home-sec">
+    <div class="home-head">
+      <h2>메뉴별로 보기</h2>
+    </div>
+    <div class="menu-grid">
+      {%- for m in site.data.menu %}
+      {%- if m.visible %}
+      {%- capture m_path %}/{{ m.id }}/{% endcapture %}
+      {%- assign m_count = site.categories[m.id] | size %}
+      <div class="menu-card">
+        <a class="menu-card-head" href="{{ m_path | relative_url }}">
+          <span class="menu-card-name">{{ m.name }}</span>
+          <span class="menu-card-count">{{ m_count }}</span>
+        </a>
+        {%- if m.desc != "" %}
+        <p class="menu-card-desc">{{ m.desc }}</p>
+        {%- endif %}
+        <ul class="menu-card-cats">
+          {%- for c in m.categories %}
+          {%- if c.visible %}
+          {%- capture c_path %}/{{ m.id }}/{{ c.id }}/{% endcapture %}
+          <li><a href="{{ c_path | relative_url }}">{{ c.name }}</a></li>
+          {%- endif %}
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endif %}
+      {%- endfor %}
+    </div>
+  </section>
+</div>

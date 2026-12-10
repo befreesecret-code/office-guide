@@ -1,25 +1,31 @@
 {%- comment -%}
-  글 목록 상자
-  사용법: include post-list.html 뒤에 posts=글목록 limit=보여줄개수 를 붙여서 불러요.
+  글 목록. include 할 때 posts=글목록 limit=개수 를 넘겨요.
 {%- endcomment -%}
 {%- assign list = include.posts -%}
 {%- if list and list.size > 0 %}
-<ul class="post-list">
+<ul class="list">
   {%- for post in list limit: include.limit %}
-  {%- assign cat_slug = post.categories | first %}
-  {%- assign cat = site.data.categories | where: "slug", cat_slug | first %}
+  {%- assign pl_main = site.data.menu | where: "id", post.categories[0] | first %}
+  {%- assign pl_cat = pl_main.categories | where: "id", post.categories[1] | first %}
   <li>
-    <a class="post-item" href="{{ post.url | relative_url }}">
-      <span class="post-cat">{{ cat.name }}</span>
-      <strong class="post-title">{{ post.title }}</strong>
-      {%- if post.description %}
-      <span class="post-desc">{{ post.description }}</span>
+    <a class="item" href="{{ post.url | relative_url }}">
+      <div class="item-txt">
+        <span class="item-tag">{% if include.show_main %}{{ pl_main.name }} · {% endif %}{{ pl_cat.name | default: pl_main.name }}</span>
+        <h3 class="item-title">{{ post.title }}</h3>
+        {%- if post.description %}
+        <p class="item-desc">{{ post.description }}</p>
+        {%- endif %}
+        <span class="item-date">{{ post.date | date: "%Y.%m.%d" }}</span>
+      </div>
+      {%- if post.image and post.image != "" %}
+      <div class="item-thumb"><img src="{{ post.image | relative_url }}" alt="" loading="lazy"></div>
+      {%- elsif post.thumb_text and post.thumb_text != "" %}
+      <div class="item-thumb"><span>{{ post.thumb_text }}</span></div>
       {%- endif %}
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
     </a>
   </li>
   {%- endfor %}
 </ul>
 {%- else %}
-<p class="empty">아직 글이 없어요. 곧 알찬 정보로 채워질 예정이에요!</p>
+<p class="empty">아직 글이 없어요. 곧 알찬 정보로 채워질 예정이에요.</p>
 {%- endif %}

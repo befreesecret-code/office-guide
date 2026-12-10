@@ -1,7 +1,21 @@
-<footer class="site-footer">
-  <div class="container">
-    <p class="footer-title">{{ site.title }}</p>
-    <p>{{ site.description }}</p>
-    <p class="copyright">© {{ site.time | date: '%Y' }} {{ site.title }}. All rights reserved.</p>
+{%- assign s = site.data.settings -%}
+{%- assign footer_pages = site.pages | where: "footer", true | sort: "order" -%}
+<footer class="ft">
+  <div class="ft-in">
+    <div class="ft-brand">
+      <p class="ft-name">{{ s.title }}</p>
+      <p class="ft-desc">{{ s.description }}</p>
+    </div>
+    {%- if footer_pages.size > 0 %}
+    <nav class="ft-links" aria-label="사이트 정보">
+      {%- for p in footer_pages %}
+      <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+      {%- endfor %}
+    </nav>
+    {%- endif %}
+    {%- if s.footer_text != "" %}
+    <p class="ft-note">{{ s.footer_text }}</p>
+    {%- endif %}
+    <p class="ft-copy">© {{ site.time | date: '%Y' }} {{ s.title }}. All rights reserved. <a class="ft-admin" href="{{ '/admin/' | relative_url }}">관리자</a></p>
   </div>
 </footer>

@@ -1,0 +1,13 @@
+---
+layout: null
+permalink: /search.json
+sitemap: false
+---
+[
+{%- for post in site.posts -%}
+  {%- assign m = site.data.menu | where: "id", post.categories[0] | first -%}
+  {%- assign c = m.categories | where: "id", post.categories[1] | first -%}
+  {%- capture where_label %}{{ m.name }}{% if c %} · {{ c.name }}{% endif %}{% endcapture -%}
+  {"title":{{ post.title | jsonify }},"url":{{ post.url | relative_url | jsonify }},"desc":{{ post.description | default: "" | jsonify }},"where":{{ where_label | jsonify }},"date":"{{ post.date | date: '%Y.%m.%d' }}","text":{{ post.content | strip_html | strip_newlines | truncate: 600 | jsonify }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]

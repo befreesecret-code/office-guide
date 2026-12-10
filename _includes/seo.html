@@ -1,0 +1,59 @@
+{%- comment -%}
+  검색엔진·SNS 공유용 정보 (제목, 설명, 대표 이미지, 인증 코드)
+{%- endcomment -%}
+{%- assign s = site.data.settings -%}
+{%- assign page_title = page.title -%}
+{%- if page.layout == "section" -%}
+  {%- assign sec_main = site.data.menu | where: "id", page.main | first -%}
+  {%- if page.category -%}
+    {%- assign sec_cat = sec_main.categories | where: "id", page.category | first -%}
+    {%- capture page_title %}{{ sec_cat.name }} - {{ sec_main.name }}{% endcapture -%}
+    {%- assign page_desc = sec_cat.desc -%}
+  {%- else -%}
+    {%- assign page_title = sec_main.name -%}
+    {%- assign page_desc = sec_main.desc -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if page.description %}{% assign page_desc = page.description %}{% endif -%}
+{%- assign page_desc = page_desc | default: s.description | strip_html | strip_newlines | truncate: 160 -%}
+{%- if page.url == "/" or page_title == nil or page_title == "" -%}
+  {%- capture full_title %}{{ s.title }}{% endcapture -%}
+{%- else -%}
+  {%- capture full_title %}{{ page_title }} | {{ s.title }}{% endcapture -%}
+{%- endif %}
+  <title>{{ full_title | strip }}</title>
+  <meta name="description" content="{{ page_desc | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:site_name" content="{{ s.title | escape }}">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ full_title | strip | escape }}">
+  <meta property="og:description" content="{{ page_desc | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  {%- if page.image and page.image != "" %}
+  <meta property="og:image" content="{{ page.image | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {%- else %}
+  <meta name="twitter:card" content="summary">
+  {%- endif %}
+  {%- if s.noindex %}
+  <meta name="robots" content="noindex, nofollow">
+  {%- endif %}
+  {%- if s.google_site_verification != "" %}
+  <meta name="google-site-verification" content="{{ s.google_site_verification | escape }}">
+  {%- endif %}
+  {%- if s.naver_site_verification != "" %}
+  <meta name="naver-site-verification" content="{{ s.naver_site_verification | escape }}">
+  {%- endif %}
+  {%- if page.layout == "post" %}
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"description":{{ page_desc | jsonify }},"datePublished":"{{ page.date | date_to_xmlschema }}","dateModified":"{{ page.last_modified_at | default: page.date | date_to_xmlschema }}","mainEntityOfPage":"{{ page.url | absolute_url }}"{% if page.image and page.image != "" %},"image":"{{ page.image | absolute_url }}"{% endif %},"publisher":{"@type":"Organization","name":{{ s.title | jsonify }}}}
+  </script>
+  {%- endif %}
+  {%- if s.ga_id != "" %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ s.ga_id }}"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ s.ga_id }}');</script>
+  {%- endif %}
+  {%- if s.adsense_client != "" and s.adsense_auto_ads %}
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ s.adsense_client }}" crossorigin="anonymous"></script>
+  {%- endif %}

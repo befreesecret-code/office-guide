@@ -1,0 +1,44 @@
+{%- comment -%}
+  왼쪽 세부 메뉴. include 할 때 main=메인메뉴id cat=카테고리id 를 넘겨요.
+{%- endcomment -%}
+{%- assign sb_main = site.data.menu | where: "id", include.main | first -%}
+{%- assign sb_posts = site.categories[include.main] | size -%}
+{%- capture sb_main_path %}/{{ sb_main.id }}/{% endcapture -%}
+<aside class="side">
+  <div class="side-head">
+    <span class="side-kicker">CATEGORY</span>
+    <p class="side-title">{{ sb_main.name }}</p>
+    {%- if sb_main.desc != "" %}
+    <p class="side-desc">{{ sb_main.desc }}</p>
+    {%- endif %}
+  </div>
+  <ul class="lnb">
+    <li{% if include.cat == nil or include.cat == "" %} class="on"{% endif %}>
+      <a href="{{ sb_main_path | relative_url }}"><span>전체보기</span><em>{{ sb_posts }}</em></a>
+    </li>
+    {%- for c in sb_main.categories %}
+    {%- if c.visible %}
+    {%- assign c_count = 0 -%}
+    {%- for p in site.categories[include.main] -%}
+      {%- if p.categories[1] == c.id %}{% assign c_count = c_count | plus: 1 %}{% endif -%}
+    {%- endfor %}
+    {%- capture c_path %}/{{ sb_main.id }}/{{ c.id }}/{% endcapture %}
+    <li{% if include.cat == c.id %} class="on"{% endif %}>
+      <a href="{{ c_path | relative_url }}"><span>{{ c.name }}</span><em>{{ c_count }}</em></a>
+    </li>
+    {%- endif %}
+    {%- endfor %}
+  </ul>
+  {%- assign sb_popular = site.categories[include.main] | where: "featured", true -%}
+  {%- if sb_popular.size == 0 %}{% assign sb_popular = site.categories[include.main] %}{% endif -%}
+  {%- if sb_popular.size > 0 %}
+  <div class="side-box">
+    <p class="side-box-title">추천 글</p>
+    <ol>
+      {%- for p in sb_popular limit: 3 %}
+      <li><b>{{ forloop.index }}</b><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+      {%- endfor %}
+    </ol>
+  </div>
+  {%- endif %}
+</aside>

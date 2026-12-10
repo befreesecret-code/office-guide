@@ -1,10 +1,10 @@
 # ─────────────────────────────────────────────
-#  사이트 기본 설정
-#  (이 파일을 고치면 사이트 전체에 반영돼요)
+#  기술 설정 (보통은 건드리지 않아요)
+#  사이트 이름·설명·검색 노출 같은 설정은
+#  관리자 화면 > 사이트 설정에서 바꿔요. (_data/settings.json)
+#  메뉴·카테고리는 관리자 화면 > 메뉴 관리에서 바꿔요. (_data/menu.json)
 # ─────────────────────────────────────────────
 
-title: 직장인 생활백서
-description: 월급·연차·퇴직금·세금까지, 직장인이 꼭 알아야 할 정보를 쉽게 정리합니다.
 lang: ko_KR
 timezone: Asia/Seoul
 
@@ -13,20 +13,28 @@ timezone: Asia/Seoul
 url: "https://befreesecret-code.github.io"
 baseurl: "/office-guide"
 
-# 테스트 기간에는 true → 구글 검색에 나오지 않아요.
-# 정식 배포할 때 false 로 바꿔요.
-noindex: true
+# 관리자 화면이 글을 저장할 깃허브 저장소
+admin:
+  owner: befreesecret-code
+  repo: office-guide
+  branch: main
 
-# 글 주소 모양: /카테고리/글이름/
+# 글 주소 모양: /메인메뉴/카테고리/글이름/
 permalink: /:categories/:title/
 
-# 모든 글(_posts)은 자동으로 "글 틀(post)"을 써요
+# 날짜가 미래로 적힌 글도 바로 보여 줘요 (컴퓨터 시계가 조금 빨라도 글이 숨지 않게)
+future: true
+
 defaults:
   - scope:
       path: ""
       type: posts
     values:
       layout: post
+  - scope:
+      path: "pages"
+    values:
+      layout: page
 
 markdown: kramdown
 kramdown:
@@ -34,7 +42,6 @@ kramdown:
   auto_ids: true
 
 plugins:
-  - jekyll-seo-tag
   - jekyll-sitemap
 
 exclude:
@@ -43,3 +50,4 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+  - tests

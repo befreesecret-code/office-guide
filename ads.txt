@@ -1,0 +1,9 @@
+---
+layout: null
+permalink: /ads.txt
+sitemap: false
+---
+{%- assign pub = site.data.settings.adsense_client | remove: "ca-" -%}
+{%- if pub != "" -%}
+google.com, {{ pub }}, DIRECT, f08c47fec0942fa0
+{% endif -%}

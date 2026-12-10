@@ -1,42 +1,49 @@
 ---
 layout: default
 ---
-{%- assign cat_slug = page.categories | first %}
-{%- assign cat = site.data.categories | where: "slug", cat_slug | first %}
-{%- capture cat_path %}/{{ cat_slug }}/{% endcapture %}
-<article class="article">
-  <nav class="breadcrumb" aria-label="현재 위치">
-    <a href="{{ '/' | relative_url }}">홈</a>
-    <span aria-hidden="true">›</span>
-    <a href="{{ cat_path | relative_url }}">{{ cat.name }}</a>
-  </nav>
+{%- assign post_main_id = page.categories[0] -%}
+{%- assign post_cat_id = page.categories[1] -%}
+{%- assign pm = site.data.menu | where: "id", post_main_id | first -%}
+{%- assign pc = pm.categories | where: "id", post_cat_id | first -%}
+{%- capture pm_path %}/{{ post_main_id }}/{% endcapture -%}
+{%- capture pc_path %}/{{ post_main_id }}/{{ post_cat_id }}/{% endcapture -%}
+{%- capture img_fix %}src="{{ site.baseurl }}/assets/{% endcapture -%}
+{%- capture href_fix %}href="{{ site.baseurl }}/{% endcapture -%}
+<div class="wrap">
+  {% include sidebar.html main=post_main_id cat=post_cat_id %}
+  <main class="main">
+    <article class="article">
+      <div class="crumb">
+        <a href="{{ pm_path | relative_url }}">{{ pm.name }}</a>
+        {%- if pc %}<span aria-hidden="true">›</span><a href="{{ pc_path | relative_url }}">{{ pc.name }}</a>{% endif %}
+      </div>
+      <h1 class="article-title">{{ page.title }}</h1>
+      {%- if page.description %}
+      <p class="article-lead">{{ page.description }}</p>
+      {%- endif %}
+      <div class="article-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y. %-m. %-d." }}</time>
+        {%- if page.last_modified_at %}<span>수정 {{ page.last_modified_at | date: "%Y. %-m. %-d." }}</span>{% endif %}
+        <a class="admin-only admin-chip" href="{{ '/admin/' | relative_url }}#/posts/edit?path={{ page.path | uri_escape }}">✎ 이 글 수정</a>
+      </div>
+      {%- if page.image and page.image != "" %}
+      <figure class="article-cover"><img src="{{ page.image | relative_url }}" alt=""></figure>
+      {%- endif %}
+      <div class="article-body">
+        {{ content | replace: 'src="/assets/', img_fix | replace: 'href="/', href_fix }}
+      </div>
+      <aside class="notice">
+        이 글은 작성일 기준 법령과 공식 자료를 바탕으로 정리했어요.
+        법 개정이나 회사 규정에 따라 달라질 수 있으니, 중요한 결정 전에는 관련 기관에 꼭 확인하세요.
+      </aside>
+    </article>
 
-  <header class="article-head">
-    <h1>{{ page.title }}</h1>
-    {%- if page.description %}
-    <p class="article-lead">{{ page.description }}</p>
+    {%- assign related = site.categories[post_main_id] | where_exp: "p", "p.url != page.url" %}
+    {%- if related.size > 0 %}
+    <section class="related">
+      <p class="related-title">{{ pm.name }}의 다른 글</p>
+      {% include post-list.html posts=related limit=4 show_main=false %}
+    </section>
     {%- endif %}
-    <div class="article-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time>
-      {%- if page.last_modified_at %} · 수정 {{ page.last_modified_at | date: "%Y년 %-m월 %-d일" }}{% endif %}
-    </div>
-  </header>
-
-  <div class="article-body">
-    {{ content }}
-  </div>
-
-  <aside class="notice">
-    이 글은 작성일 기준 법령과 공식 자료를 바탕으로 정리했어요.
-    법 개정이나 회사 규정에 따라 달라질 수 있으니, 중요한 결정 전에는
-    고용노동부 고객상담센터(국번 없이 1350) 등 공식 기관에 꼭 확인하세요.
-  </aside>
-
-  {%- assign related = site.categories[cat_slug] | where_exp: "p", "p.url != page.url" %}
-  {%- if related.size > 0 %}
-  <section class="related">
-    <h2>{{ cat.name }} 다른 글</h2>
-    {% include post-list.html posts=related limit=5 %}
-  </section>
-  {%- endif %}
-</article>
+  </main>
+</div>

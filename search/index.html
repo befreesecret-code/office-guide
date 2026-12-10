@@ -1,0 +1,14 @@
+---
+layout: default
+title: 검색
+description: 궁금한 내용을 검색해 보세요.
+---
+<main class="page-wrap search-page" id="search-page" data-index="{{ '/search.json' | relative_url }}">
+  <h1 class="article-title">검색</h1>
+  <form class="search-form" action="" method="get" role="search">
+    <input type="search" name="q" id="search-input" placeholder="예: 연차, VLOOKUP, 세금계산서" autocomplete="off" aria-label="검색어">
+    <button type="submit">검색</button>
+  </form>
+  <p class="search-status" id="search-status"></p>
+  <ul class="list" id="search-results"></ul>
+</main>
