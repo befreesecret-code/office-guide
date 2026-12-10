@@ -262,6 +262,9 @@ ul, ol { margin: 0; padding: 0; }
 .preview .je { padding: 16px 18px 4px; background: #fbfbf9; border: 1px solid var(--line); }
 .preview .je > p:first-child { margin-bottom: .7em; color: var(--ink); }
 .preview .je table { font-variant-numeric: tabular-nums; background: #fff; }
+.preview .je tbody tr:last-child td { background: #fafaf8; }
+.preview .je tbody tr:nth-last-child(2) td { border-bottom-color: var(--ink); }
+.preview .je tbody tr:last-child strong { box-shadow: none; }
 .preview .je ul { margin: .8em 0; font-size: 14.5px; line-height: 1.75; color: #444; }
 .preview .cap { margin: 1.4em 0 .6em; text-align: center; font-size: 13.5px; color: #777; }
 .preview p:has(> img) + .cap { margin: -1em 0 1.4em; }

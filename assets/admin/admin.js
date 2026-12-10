@@ -1194,7 +1194,7 @@
       else if (t === 'quote') prefixLines('> ');
       else if (t === 'table') insertBlock('| 항목 | 내용 |\n|---|---|\n| 예시 | 설명 |\n| 예시 | 설명 |');
       else if (t === 'tbox') insertBlock('<div class="tbox" markdown="1">\n\n<p class="tbox-title">표 제목</p>\n\n| 항목 | 내용 |\n|:--|:--|\n| 예시 | 설명 |\n| 예시 | 설명 |\n\n</div>');
-      else if (t === 'je') insertBlock('<div class="je" markdown="1">\n\n**Q.** 거래 내용을 적어 주세요\n\n| 계정 | 차변금액 | 대변금액 | 적요 |\n|:--|--:|--:|:--|\n| 계정 이름 | 10,000 |   |   |\n| 계정 이름 |   | 10,000 |   |\n\n- 설명을 적어 주세요\n\n</div>');
+      else if (t === 'je') insertBlock('<div class="je" markdown="1">\n\n**Q.** 거래 내용을 적어 주세요\n\n| 계정 | 차변금액 | 대변금액 | 적요 |\n|:--|--:|--:|--:|\n| 계정 이름 | 10,000 |   |   |\n| 계정 이름 |   | 10,000 |   |\n| **합계** | **10,000** | **10,000** |   |\n\n- 계정 이름은 자산계정. 자산의 증가는 차변에 기록\n- 계정 이름은 자산계정. 자산의 감소는 대변에 기록\n\n</div>');
       else if (t === 'hr') insertBlock('---');
       else if (t === 'link') {
         var url = prompt('연결할 주소를 넣어 주세요 (예: https://www.moel.go.kr)', 'https://');
