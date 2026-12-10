@@ -176,12 +176,17 @@ button, input, select, textarea { font: inherit; }
 .article-body .tbox th, .article-body .tbox td { vertical-align: top; }
 .article-body .je { padding: 18px 20px 6px; background: #fbfbf9; border: 1px solid var(--line); }
 .article-body .je > p:first-child { margin-bottom: .7em; font-weight: 500; color: var(--ink); }
-.article-body .je table { font-variant-numeric: tabular-nums; background: #fff; }
-.article-body .je th:nth-child(1), .article-body .je td:nth-child(1) { width: 30%; }
-.article-body .je th:nth-child(2), .article-body .je th:nth-child(3) { width: 20%; }
+/* 분개표: 장부 모양 (칸막이 세로선, 제목 가운데, 합계 줄 아래 두 줄 선) */
+.article-body .je table { font-variant-numeric: tabular-nums; background: #fff; border: 1px solid #dcdcdc; border-top: 2px solid var(--ink); }
+.article-body .je th, .article-body .je td { border-left: 1px solid #e6e6e6; }
+.article-body .je th:first-child, .article-body .je td:first-child { border-left: 0; }
+.article-body .je thead th { text-align: center !important; }
+.article-body .je th:nth-child(1), .article-body .je td:nth-child(1) { width: 28%; }
+.article-body .je th:nth-child(n+2), .article-body .je td:nth-child(n+2) { width: 24%; }
 .article-body .je td:nth-child(2), .article-body .je td:nth-child(3) { white-space: nowrap; }
+.article-body .je td:nth-child(4) { font-size: 13.5px; color: #777; word-break: keep-all; }
 /* 분개표 맨 아래 합계 줄 */
-.article-body .je tbody tr:last-child td { background: #fafaf8; }
+.article-body .je tbody tr:last-child td { background: #fafaf8; border-bottom: 3px double var(--ink); }
 .article-body .je tbody tr:nth-last-child(2) td { border-bottom-color: var(--ink); }
 .article-body .je tbody tr:last-child strong { box-shadow: none; }
 .article-body .je ul { margin: .9em 0 .8em; font-size: 15px; line-height: 1.75; color: #444; }
@@ -301,6 +306,11 @@ button, input, select, textarea { font: inherit; }
   .article-body table { font-size: 14px; }
   .article-body th, .article-body td { padding: 10px 8px; }
   .article-body .je { padding: 14px 12px 4px; }
+  .article-body .je table { font-size: 13px; }
+  .article-body .je th, .article-body .je td { padding: 9px 6px; }
+  .article-body .je th:nth-child(1), .article-body .je td:nth-child(1) { width: 25%; }
+  .article-body .je th:nth-child(n+2), .article-body .je td:nth-child(n+2) { width: 25%; }
+  .article-body .je td:nth-child(4) { font-size: 12px; }
   .article-body .je ul { font-size: 14.5px; }
   .article-body .nohead td:first-child { width: 30%; min-width: 5.5em; }
 

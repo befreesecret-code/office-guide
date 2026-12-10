@@ -261,8 +261,15 @@ ul, ol { margin: 0; padding: 0; }
 .preview .tbox td { vertical-align: top; }
 .preview .je { padding: 16px 18px 4px; background: #fbfbf9; border: 1px solid var(--line); }
 .preview .je > p:first-child { margin-bottom: .7em; color: var(--ink); }
-.preview .je table { font-variant-numeric: tabular-nums; background: #fff; }
-.preview .je tbody tr:last-child td { background: #fafaf8; }
+.preview .je table { font-variant-numeric: tabular-nums; background: #fff; border: 1px solid #dcdcdc; border-top: 2px solid var(--ink); }
+.preview .je th, .preview .je td { border-left: 1px solid #e6e6e6; }
+.preview .je th:first-child, .preview .je td:first-child { border-left: 0; }
+.preview .je thead th { text-align: center !important; }
+.preview .je th:nth-child(1), .preview .je td:nth-child(1) { width: 28%; }
+.preview .je th:nth-child(n+2), .preview .je td:nth-child(n+2) { width: 24%; }
+.preview .je td:nth-child(2), .preview .je td:nth-child(3) { white-space: nowrap; }
+.preview .je td:nth-child(4) { font-size: 13px; color: #777; word-break: keep-all; }
+.preview .je tbody tr:last-child td { background: #fafaf8; border-bottom: 3px double var(--ink); }
 .preview .je tbody tr:nth-last-child(2) td { border-bottom-color: var(--ink); }
 .preview .je tbody tr:last-child strong { box-shadow: none; }
 .preview .je ul { margin: .8em 0; font-size: 14.5px; line-height: 1.75; color: #444; }
