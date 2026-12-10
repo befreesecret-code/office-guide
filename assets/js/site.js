@@ -63,7 +63,7 @@
         var p = h.p;
         return '<li class="rise" style="--i:' + Math.min(i, 12) + '"><a class="item" href="' + esc(p.url) + '"><div class="item-txt">' +
           '<span class="item-tag">' + esc(p.where) + '</span>' +
-          '<h3 class="item-title"><span>' + esc(p.title) + '</span></h3>' +
+          '<h2 class="item-title"><span>' + esc(p.title) + '</span></h2>' +
           (p.desc ? '<p class="item-desc">' + esc(p.desc) + '</p>' : '') +
           '<span class="item-date">' + esc(p.date) + '</span></div></a></li>';
       }).join('');

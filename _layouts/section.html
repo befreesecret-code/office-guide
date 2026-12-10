@@ -25,6 +25,6 @@ layout: default
       <p class="lead">{{ sec_desc }}</p>
       <a class="admin-only admin-chip" href="{{ '/admin/' | relative_url }}#/posts/new?main={{ page.main }}{% if page.category %}&amp;cat={{ page.category }}{% endif %}">＋ 이곳에 글쓰기</a>
     </div>
-    {% include post-list.html posts=sec_posts limit=500 show_main=false %}
+    {% include post-list.html posts=sec_posts limit=500 show_main=false level=2 %}
   </main>
 </div>

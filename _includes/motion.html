@@ -1,0 +1,210 @@
+<script>
+/* ───────────────────────────────────────────────────────────
+   페이지 이동 움직임 — 부드럽지만, 클릭은 절대 막지 않아요.
+   1) 누르는 순간: 위쪽 메뉴 밑줄·왼쪽 메뉴 표시가 바로 새 메뉴로 미끄러지기 시작해요.
+   2) 새 페이지: 앞 페이지에서 움직이던 그 자리부터 이어서 움직이고, 본문은 살짝 떠오르며 나타나요.
+   3) 연결이 느릴 때만 화면 맨 위에 가는 막대가 차오르며 "불러오는 중"을 알려요.
+   4) 지금 보고 있는 메뉴를 또 누르면 새로 불러오지 않고 맨 위로 부드럽게 올라가요.
+   "움직임 줄이기"를 켠 기기에서는 움직이지 않아요.
+   ─────────────────────────────────────────────────────────── */
+(function () {
+  var d = document, h = d.documentElement, B = {{ site.baseurl | jsonify }};
+  try { if (localStorage.getItem('officeGuide.admin.token')) h.classList.add('is-admin'); } catch (e) {}
+  var KEY = 'officeGuide.motion', DUR = 520, EASE = 'cubic-bezier(.22, 1, .36, 1)';
+  var still = !(window.matchMedia && Element.prototype.animate) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var OG = window.OG = { ready: false, q: [] };
+  if (d.prerendering) h.classList.add('pre');
+
+  /* 주소 → ["메인메뉴", "카테고리", ...] */
+  function parts(u) {
+    try {
+      var x = new URL(u, location.href);
+      if (x.origin !== location.origin) return null;
+      var p = x.pathname;
+      if (B && p.indexOf(B) === 0) p = p.slice(B.length);
+      return p.split('/').filter(Boolean);
+    } catch (e) { return null; }
+  }
+  /* 왼쪽 메뉴에서 어느 줄인지: "메인/카테고리" (글이면 그 글의 카테고리) */
+  function key(p) { return p ? p.slice(0, 2).join('/') : ''; }
+  function find(links, want) {
+    for (var i = 0; i < links.length; i++) { var p = parts(links[i].href); if (p && p.join('/') === want) return links[i]; }
+    return null;
+  }
+  /* 메뉴 줄 안에서의 위치 — 가로로 스크롤해도 변하지 않는 좌표 */
+  function at(el, box) {
+    var r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+    return { x: r.left - b.left + box.scrollLeft, y: r.top - b.top + box.scrollTop, w: r.width };
+  }
+  /* 움직임을 뺀 원래 자리 */
+  function layout(el, box) { var t = el.style.transform; el.style.transform = 'none'; var p = at(el, box); el.style.transform = t; return p; }
+  function tf(p, l) { return 'translate(' + (p.x - l.x) + 'px,' + (p.y - l.y) + 'px) scaleX(' + (l.w ? p.w / l.w : 1) + ')'; }
+  /* 처음엔 빠르게, 끝은 아주 천천히 (EASE와 같은 곡선) */
+  function eased(k) { return 1 - Math.pow(1 - k, 5); }
+  function mix(a, b, k) { return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, w: a.w + (b.w - a.w) * k }; }
+  /* 앞 페이지에서 시작한 움직임이 지금 어디쯤인지 */
+  function resume(m) {
+    if (!m) return null;
+    var e = Date.now() - m.t;
+    if (e < 0 || e >= DUR - 30) return null;
+    var k = eased(e / DUR);
+    return { k: k, pos: mix(m.a, m.b, k), left: DUR - e };
+  }
+  function opts(ms, keep) { var o = { duration: Math.max(160, ms || DUR), easing: EASE }; if (keep) o.fill = 'forwards'; return o; }
+  /* 새 페이지에서: from 자리에서 원래 자리로 */
+  function play(el, from, l, ms) { el.animate([{ transform: tf(from, l) }, { transform: 'none' }], opts(ms)); }
+  function nudge(el, dx, ms) { if (el && Math.abs(dx) > .5) el.animate([{ transform: 'translateX(' + dx + 'px)' }, { transform: 'none' }], opts(ms)); }
+  /* 앞 페이지에서: 지금 보이는 자리 → 목표 자리로 (먼저 보이는 자리를 모두 재고, 그다음 움직여요) */
+  function glideAll(items, box) {
+    items.forEach(function (o) { o.v = at(o.el, box); o.el.getAnimations().forEach(function (a) { a.cancel(); }); });
+    items.forEach(function (o) { o.l = layout(o.el, box); });
+    return function (o, to) { o.el.animate([{ transform: tf(o.v, o.l) }, { transform: tf(to, o.l) }], opts(DUR, true)); return { a: o.v, b: to, t: Date.now() }; };
+  }
+  /* 가로로 넘치는 메뉴 줄(휴대폰)에서 선택한 메뉴가 화면 안에 보이게 */
+  function reveal(box, el, smooth) {
+    if (box.scrollWidth <= box.clientWidth + 1) return;
+    var r = at(el, box), L = box.scrollLeft, W = box.clientWidth, pad = 28, to = L;
+    if (r.x - pad < L) to = r.x - pad; else if (r.x + r.w + pad > L + W) to = r.x + r.w + pad - W;
+    if (Math.abs(to - L) > 1) box.scrollTo({ left: to, behavior: smooth && !still ? 'smooth' : 'auto' });
+  }
+  function run(fn) { if (OG.ready) { try { fn(); } catch (e) {} } else OG.q.push(fn); }
+
+  /* ── 새 페이지가 화면에 보이는 순간 (미리 만들어 둔 페이지면 보여 줄 때) ── */
+  function start() {
+    var act = window.navigation && navigation.activation, f;
+    if (act) f = act.from && act.navigationType !== 'reload' ? act.from.url : '';
+    else f = d.referrer;
+    OG.here = parts(location.href) || [];
+    OG.from = f ? parts(f) : null;
+    OG.hand = null;
+    try {
+      var r = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (r && r.to === location.pathname && Date.now() - r.t < 4000) { OG.hand = r; localStorage.removeItem(KEY); }
+    } catch (e) {}
+    if (!still) {
+      h.classList.add('in');
+      if (!OG.from || OG.from[0] !== OG.here[0]) h.classList.add('in-side');
+    }
+    h.classList.remove('pre');
+    OG.ready = true;
+    var q = OG.q; OG.q = [];
+    q.forEach(function (fn) { try { fn(); } catch (e) {} });
+  }
+
+  /* 위쪽 메뉴: 밑줄 막대 이어서 움직이기 + 휴대폰 메뉴 줄 위치 유지 */
+  OG.gnb = function () { run(function () {
+    var nav = d.querySelector('.gnb'); if (!nav) return;
+    var on = nav.querySelector('a.on'), m = OG.hand, H = OG.here, F = OG.from;
+    if (m && m.gs != null) nav.scrollLeft = m.gs;
+    if (on) reveal(nav, on, true);
+    var bar = on && on.querySelector('.gnb-bar');
+    if (still || !bar) return;
+    var l = at(bar, nav), go = resume(m && m.g);
+    if (go) return play(bar, go.pos, l, go.left);
+    if ((m && m.g) || !F || F[0] === H[0]) return;
+    var prev = F[0] ? find(nav.querySelectorAll('a'), F[0]) : null;
+    if (prev) { var p = at(prev, nav); play(bar, { x: p.x, y: l.y, w: p.w }, l); }
+    else play(bar, { x: l.x + l.w / 2, y: l.y, w: 0.01 }, l);
+  }); };
+
+  /* 왼쪽 메뉴: 표시(—)와 글자를 이어서 움직이기 + 휴대폰 메뉴 줄 위치 유지 */
+  OG.lnb = function () { run(function () {
+    var list = d.querySelector('.lnb'); if (!list) return;
+    var onA = list.querySelector('li.on a'), m = OG.hand, H = OG.here, F = OG.from;
+    var sameMain = !!(F && F[0] === H[0]);
+    if (m && m.ls != null && sameMain) list.scrollLeft = m.ls;
+    if (onA) reveal(list, onA, sameMain);
+    var mark = onA && onA.querySelector('.lnb-mark');
+    if (still || !mark || !sameMain || key(F) === key(H)) return;
+    var prevA = find(list.querySelectorAll('a'), key(F));
+    var l = at(mark, list), la = at(onA, list), span = onA.querySelector('span');
+    var shift = span ? at(span, list).x - la.x : 0, go = resume(m && m.l), k = 0, ms = DUR;
+    if (go) { play(mark, go.pos, l, go.left); k = go.k; ms = go.left; }
+    else if (m && m.l) return;
+    else if (prevA) {
+      var pa = at(prevA, list), full = Math.abs(l.w - la.w) < 2;
+      play(mark, { x: pa.x + (l.x - la.x), y: pa.y + (l.y - la.y), w: full ? pa.w : l.w }, l);
+    } else return;
+    if (shift > 2) {
+      nudge(span, -shift * (1 - k), ms);
+      if (prevA && prevA !== onA) nudge(prevA.querySelector('span'), shift * (1 - k), ms);
+    }
+  }); };
+
+  /* ── 링크를 누르는 순간 (앞 페이지) ── */
+  var orig = null;
+  function pressGnb(nav, P) {
+    var bar = nav.querySelector('.gnb-bar'), cur = nav.querySelector('a.on');
+    var target = P[0] ? find(nav.querySelectorAll('a'), P[0]) : null;
+    if (!target || target === cur) return null;
+    if (cur) cur.classList.remove('on');
+    target.classList.add('on');
+    if (!bar) return null;
+    var t = at(target, nav), o = { el: bar }, go = glideAll([o], nav);
+    return go(o, { x: t.x, y: o.l.y, w: t.w });
+  }
+  function pressLnb(list, P) {
+    if (!OG.here || P[0] !== OG.here[0]) return null;
+    var mark = list.querySelector('.lnb-mark'), host = mark && mark.closest('a');
+    var target = find(list.querySelectorAll('a'), key(P)), curLi = list.querySelector('li.on');
+    if (!target || !host || (curLi && curLi === target.parentNode)) return null;
+    if (curLi) curLi.classList.remove('on');
+    target.parentNode.classList.add('on');
+    var mo = { el: mark }, spans = [];
+    Array.prototype.forEach.call(list.querySelectorAll('a'), function (a) { var s = a.querySelector('span'); if (s) spans.push({ el: s, a: a }); });
+    var go = glideAll([mo].concat(spans), list);
+    var lh = at(host, list), t = at(target, list), full = Math.abs(mo.l.w - lh.w) < 2;
+    var hostSpan = spans.filter(function (o) { return o.a === host; })[0];
+    var shift = hostSpan ? hostSpan.l.x - lh.x : 0;
+    spans.forEach(function (o) {
+      var want = shift > 2 ? (o.a === target ? shift : 0) - (o.a === host ? shift : 0) : 0;
+      go(o, { x: o.l.x + want, y: o.l.y, w: o.l.w });
+    });
+    return go(mo, { x: t.x + (mo.l.x - lh.x), y: t.y + (mo.l.y - lh.y), w: full ? t.w : mo.l.w });
+  }
+  function undo() {
+    clearTimeout(OG.wait);
+    h.classList.remove('og-wait');
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    if (!orig) return;
+    d.querySelectorAll('.gnb-bar, .lnb-mark, .lnb span').forEach(function (el) { el.getAnimations().forEach(function (a) { a.cancel(); }); });
+    d.querySelectorAll('.gnb a.on, .lnb li.on').forEach(function (el) { el.classList.remove('on'); });
+    orig.forEach(function (el) { el.classList.add('on'); });
+    orig = null;
+  }
+  d.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+    var u = new URL(a.href, location.href);
+    if (u.origin !== location.origin) return;
+    if (u.pathname === location.pathname && u.search === location.search) {
+      if (u.hash) return;
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+      return;
+    }
+    var P = parts(u.href);
+    if (!P || P[0] === 'admin') return;
+    var nav = d.querySelector('.gnb'), list = d.querySelector('.lnb');
+    var rec = { t: Date.now(), to: u.pathname, gs: nav ? nav.scrollLeft : null, ls: list ? list.scrollLeft : null };
+    if (!still) {
+      if (!orig) orig = Array.prototype.slice.call(d.querySelectorAll('.gnb a.on, .lnb li.on'));
+      try { rec.g = nav ? pressGnb(nav, P) : null; } catch (x) {}
+      try { rec.l = list ? pressLnb(list, P) : null; } catch (x) {}
+    }
+    /* 같은 링크를 연달아 눌러도 움직임이 처음으로 돌아가지 않게 */
+    var last = OG.last;
+    if (last && last.to === rec.to) { rec.g = rec.g || last.g; rec.l = rec.l || last.l; }
+    OG.last = rec;
+    try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (x) {}
+    clearTimeout(OG.wait);
+    OG.wait = setTimeout(function () { h.classList.add('og-wait'); }, 180);
+  });
+  /* 뒤로 가기로 이 페이지가 다시 보이면, 눌렀던 흔적을 원래대로 */
+  addEventListener('pagehide', function () { clearTimeout(OG.wait); h.classList.remove('og-wait'); });
+  addEventListener('pageshow', function (e) { if (e.persisted) undo(); });
+
+  if (d.prerendering) d.addEventListener('prerenderingchange', start, { once: true }); else start();
+})();
+</script>

@@ -13,6 +13,7 @@ body_class: is-home
   {%- assign home_posts = home_posts | push: post -%}
 {%- endfor -%}
 
+<main class="home-main">
 <section class="intro">
   <div class="intro-in">
     <p class="intro-kicker">{{ s.subtitle | default: "OFFICE LIFE GUIDE" }}</p>
@@ -60,3 +61,4 @@ body_class: is-home
     </div>
   </section>
 </div>
+</main>

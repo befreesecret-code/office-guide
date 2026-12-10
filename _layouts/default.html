@@ -3,22 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>try{if(localStorage.getItem('officeGuide.admin.token'))document.documentElement.className+=' is-admin'}catch(e){}
-  /* 페이지 이동 모션: 같은 메뉴 안에서는 왼쪽 메뉴가 그대로 있고 표시만 움직여요 */
-  (function(){var b={{ site.baseurl | jsonify }};
-  function m(u){try{var p=new URL(u,location.href).pathname;if(b&&p.indexOf(b)===0)p=p.slice(b.length);return p.split('/')[1]||''}catch(e){return ''}}
-  function n(on){var s=document.querySelector('.side');if(!s)return;s.style.viewTransitionName=on?'side':'none';
-  s.querySelectorAll('[data-vt]').forEach(function(x){x.style.viewTransitionName=on?'lnb-'+x.getAttribute('data-vt'):'none'})}
-  addEventListener('pageswap',function(e){if(e.viewTransition&&e.activation&&e.activation.entry)n(m(e.activation.entry.url)===m(location.href))});
-  addEventListener('pagereveal',function(e){if(!e.viewTransition)return;document.documentElement.classList.add('vt');
-  var f=window.navigation&&navigation.activation&&navigation.activation.from;n(!!f&&m(f.url)===m(location.href))})})();</script>
+  {%- include motion.html %}
+  {%- comment %} 페이지를 끝까지 읽은 뒤에 한 번에 그려요 (본문이 한 순간 비어 보이는 것 방지) {% endcomment %}
   <link rel="expect" href="#site-end" blocking="render">
   {%- include seo.html %}
+  {%- comment %} 탭 아이콘이 아직 없어서 브라우저가 없는 파일(favicon.ico)을 찾다 오류를 내지 않게 해요 {% endcomment %}
+  <link rel="icon" href="data:,">
+  {%- comment %} 글꼴 서버에 미리 연결: 글꼴 목록(CSS)용 + 글꼴 파일용 {% endcomment %}
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
@@ -26,8 +23,12 @@
   {{ content }}
   {% include footer.html %}
   <script>window.SITE_BASE = {{ site.baseurl | jsonify }};</script>
+  {%- comment %} 빠른 이동: 메뉴 페이지는 미리 받아 두고, 마우스를 올리거나 누르기 시작하면 다음 페이지를 미리 만들어 둬요 (크롬·엣지) {% endcomment %}
   <script type="speculationrules">
-  {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"{{ site.baseurl }}/*"},{"not":{"href_matches":"{{ site.baseurl }}/admin/*"}}]},"eagerness":"moderate"}]}
+  {"prerender":[{"source":"document","where":{"and":[{"href_matches":"{{ site.baseurl }}/*"},{"not":{"href_matches":"{{ site.baseurl }}/admin/*"}},{"not":{"selector_matches":"[aria-current]"}}]},"eagerness":"moderate"}]}
+  </script>
+  <script type="speculationrules">
+  {"prefetch":[{"source":"document","where":{"and":[{"selector_matches":".gnb a, .lnb a"},{"not":{"selector_matches":"[aria-current]"}}]},"eagerness":"immediate"}]}
   </script>
   <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>

@@ -435,7 +435,7 @@
   function viewLogin(errMsg) {
     var tokenUrl = 'https://github.com/settings/personal-access-tokens/new';
     app.innerHTML =
-      '<div class="login"><div class="login-card">' +
+      '<main class="login"><div class="login-card">' +
       '<p class="kicker">ADMIN</p>' +
       '<h1 class="serif">' + esc(CFG.siteTitle) + '<br>관리자 화면</h1>' +
       '<p class="muted">글과 메뉴를 바꾸면 깃허브에 바로 저장돼요. 처음 한 번만 깃허브 <b>토큰</b>(열쇠)을 넣어 주세요.</p>' +
@@ -453,7 +453,7 @@
       '<li>맨 아래 초록 버튼 <b>Generate token</b> → 나온 글자를 복사해서 위 칸에 붙여 넣기</li>' +
       '</ol></details>' +
       '<p class="fine">토큰은 이 컴퓨터의 브라우저에만 저장돼요. 여러 사람이 쓰는 컴퓨터라면 다 쓴 뒤 꼭 로그아웃하세요.</p>' +
-      '</div></div>';
+      '</div></main>';
     $('#login-form').onsubmit = async function (e) {
       e.preventDefault();
       var t = $('#token').value.trim();
@@ -535,6 +535,7 @@
     '/history': viewHistory
   };
   var currentHash = null, skipNextHash = false;
+  var routeSeq = 0;
   async function route() {
     if (!state.ready) return;
     if (skipNextHash) { skipNextHash = false; return; }
@@ -561,14 +562,16 @@
     window.scrollTo({ top: 0, behavior: 'instant' });
     view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter');
     clearTimeout(route.t);
-    var myHash = currentHash;
+    var mySeq = ++routeSeq;
     var fn = ROUTES[path];
-    if (!fn) view.innerHTML = '<div class="empty-box">없는 화면이에요. <a href="#/">대시보드로</a></div>';
-    else {
-      try { await fn(view, q); }
-      catch (e) { console.error(e); view.innerHTML = '<p class="alert alert-error">' + esc(e.message || String(e)) + '</p>'; }
+    /* 등장 효과는 화면을 처음 그린 직후부터 0.9초만 (불러오기를 기다리는 동안 다시 움직이지 않게) */
+    route.t = setTimeout(function () { if (routeSeq === mySeq) view.classList.remove('enter'); }, 900);
+    if (!fn) { view.innerHTML = '<div class="empty-box">없는 화면이에요. <a href="#/">대시보드로</a></div>'; return; }
+    try { await fn(view, q); }
+    catch (e) {
+      console.error(e);
+      if (routeSeq === mySeq) view.innerHTML = '<p class="alert alert-error">' + esc(e.message || String(e)) + '</p>';
     }
-    if (currentHash === myHash) route.t = setTimeout(function () { view.classList.remove('enter'); }, 900);
   }
   function go(hash) { setDirty(false); location.hash = hash; }
 
@@ -638,8 +641,10 @@
       '</div></div>';
     function stat(n, label) { return '<div class="stat"><div class="stat-num">' + n + '</div><div class="stat-label">' + label + '</div></div>'; }
     $$('.stat-num', view).forEach(function (el) { countUp(el, Number(el.textContent) || 0); });
+    var mySeq = routeSeq;
     try {
       var b = await gh.req('GET', repo('/pages/builds/latest'));
+      if (mySeq !== routeSeq) return;
       var el = $('#dash-deploy');
       if (!el) return;
       var when = b.updated_at || b.created_at;
@@ -647,6 +652,7 @@
       el.innerHTML = (b.status === 'building' || b.status === 'queued' ? '<span class="spinner sm"></span> ' : '') +
         esc(map[b.status] || b.status) + (when ? ' <span class="muted">· ' + ago(new Date(when)) + '</span>' : '');
     } catch (e) {
+      if (mySeq !== routeSeq) return;
       var el2 = $('#dash-deploy');
       if (el2) el2.innerHTML = '<span class="muted">반영 상태를 볼 수 없어요. (토큰에 Pages 읽기 권한을 주면 보여요)</span>';
     }
@@ -685,8 +691,8 @@
       view.innerHTML = pageHead('글 관리', '전체 ' + state.posts.length + '개 · 글을 고치거나, 지우거나, 다른 카테고리로 옮길 수 있어요.',
         '<a class="btn btn-primary" href="#/posts/new">＋ 새 글 쓰기</a>') +
         '<div class="toolbar">' +
-        '<select class="select" id="f-loc">' + locFilterOptions() + '</select>' +
-        '<select class="select" id="f-status"><option value="">공개·비공개 모두</option><option value="pub"' + (postFilter.status === 'pub' ? ' selected' : '') + '>공개만</option><option value="priv"' + (postFilter.status === 'priv' ? ' selected' : '') + '>비공개만</option></select>' +
+        '<select class="select" id="f-loc" aria-label="메뉴로 거르기">' + locFilterOptions() + '</select>' +
+        '<select class="select" id="f-status" aria-label="공개 여부로 거르기"><option value="">공개·비공개 모두</option><option value="pub"' + (postFilter.status === 'pub' ? ' selected' : '') + '>공개만</option><option value="priv"' + (postFilter.status === 'priv' ? ' selected' : '') + '>비공개만</option></select>' +
         '<input class="input" id="f-q" placeholder="제목·내용 검색" value="' + esc(postFilter.q) + '">' +
         '</div>' +
         '<div class="bulk" id="bulk" hidden><b id="bulk-n"></b>' +
@@ -696,7 +702,7 @@
         (list.length ? '<table class="table"><thead><tr><th style="width:34px"><input type="checkbox" id="check-all" aria-label="모두 선택"></th><th>제목</th><th class="hide-m">위치</th><th>상태</th><th class="hide-m">날짜</th><th></th></tr></thead><tbody>' +
           list.map(function (p) {
             var loc = locLabel(p);
-            return '<tr><td><input type="checkbox" data-sel="' + esc(p.path) + '"' + (selected.has(p.path) ? ' checked' : '') + '></td>' +
+            return '<tr><td><input type="checkbox" data-sel="' + esc(p.path) + '" aria-label="' + esc(p.fm.title || postSlug(p.path)) + ' 선택"' + (selected.has(p.path) ? ' checked' : '') + '></td>' +
               '<td class="t-title"><a href="#/posts/edit?path=' + encodeURIComponent(p.path) + '">' + esc(p.fm.title || '(제목 없음)') + '</a><small>' + esc(postSlug(p.path)) + '</small></td>' +
               '<td class="hide-m">' + (loc ? esc(loc) : '<span class="badge badge-warn">메뉴에 없음</span>') + '</td>' +
               '<td>' + (isPublished(p) ? '<span class="badge badge-ok">공개</span>' : '<span class="badge">비공개</span>') + (p.fm.featured ? ' <span class="badge badge-dark">추천</span>' : '') + '</td>' +
@@ -1436,7 +1442,9 @@
   async function viewHistory(view) {
     view.innerHTML = pageHead('변경 기록', '관리자 화면이나 Claude가 저장한 내용이 순서대로 남아요. 깃허브에 모두 보관되어 있어 필요하면 되돌릴 수 있어요.') +
       '<div class="card"><div class="boot" style="min-height:120px"><div class="spinner"></div></div></div>';
+    var mySeq = routeSeq;
     var list = await gh.req('GET', repo('/commits?sha=' + encodeURIComponent(CFG.branch) + '&per_page=40'));
+    if (mySeq !== routeSeq) return;
     $('.card', view).innerHTML = '<ul class="history">' + list.map(function (c) {
       var d = new Date(c.commit.author.date);
       return '<li><div><div class="h-msg">' + esc(c.commit.message.split('\n')[0]) + '</div><div class="h-meta">' + esc(ago(d)) + ' · ' + esc(d.toLocaleString('ko-KR')) + '</div></div>' +

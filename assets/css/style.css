@@ -7,7 +7,7 @@
   --ink: #111;           /* 진한 글자·선 */
   --text: #222;          /* 본문 글자 */
   --sub: #666;           /* 보조 글자 */
-  --mute: #999;          /* 흐린 글자 */
+  --mute: #767676;       /* 흐린 글자 (흰 바탕에서도 읽기 쉬운 가장 연한 회색) */
   --line: #e8e8e8;       /* 얇은 선 */
   --soft: #f4f4f1;       /* 연한 바탕 */
   --bg: #fff;
@@ -76,15 +76,15 @@ button, input, select, textarea { font: inherit; }
   width: 100%; max-width: var(--wide); margin: 0 auto; padding: 56px 40px 80px;
 }
 .side { align-self: start; position: sticky; top: 24px; }
-.side-label { padding: 6px 0 12px; border-bottom: 1px solid var(--ink); font-size: 12px; letter-spacing: .2em; color: #888; font-weight: 600; }
+.side-label { padding: 6px 0 12px; border-bottom: 1px solid var(--ink); font-size: 12px; letter-spacing: .2em; color: var(--mute); font-weight: 600; }
 .lnb a { position: relative; display: flex; align-items: center; padding: 14px 0; border-bottom: 1px solid #ececec; font-size: 15px; color: #555; }
 .lnb a:hover { color: var(--ink); }
 .lnb span { display: inline-block; }
-.lnb em { margin-left: auto; padding-left: 10px; font-style: normal; font-size: 12.5px; color: #aaa; }
+.lnb em { margin-left: auto; padding-left: 10px; font-style: normal; font-size: 12.5px; color: var(--mute); }
 .lnb .on a { color: var(--ink); font-weight: 700; }
 .lnb-mark { flex: none; width: 14px; height: 1.5px; margin-right: 9px; background: var(--ink); }
 .side-box { margin-top: 48px; }
-.side-box-title { padding-bottom: 12px; border-bottom: 1px solid var(--ink); font-size: 12px; letter-spacing: .2em; color: #888; font-weight: 600; }
+.side-box-title { padding-bottom: 12px; border-bottom: 1px solid var(--ink); font-size: 12px; letter-spacing: .2em; color: var(--mute); font-weight: 600; }
 .side-box li { display: flex; gap: 12px; padding: 13px 0; border-bottom: 1px solid #ececec; font-size: 14px; color: #333; line-height: 1.5; }
 .side-box b { flex: none; font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--ink); }
 .side-box a:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -104,7 +104,7 @@ button, input, select, textarea { font: inherit; }
 .item-title { margin-top: 8px; font-family: var(--serif); font-size: 23px; font-weight: 600; line-height: 1.45; letter-spacing: -0.02em; color: var(--ink); }
 
 .item-desc { margin-top: 8px; font-size: 15px; line-height: 1.7; color: var(--sub); }
-.item-date { display: block; margin-top: 12px; font-size: 12px; letter-spacing: .04em; color: #aaa; }
+.item-date { display: block; margin-top: 12px; font-size: 12px; letter-spacing: .04em; color: var(--mute); }
 .item-thumb {
   flex: none; display: grid; place-items: center; overflow: hidden;
   width: 176px; height: 118px; background: var(--soft);
@@ -140,7 +140,7 @@ button, input, select, textarea { font: inherit; }
 .article-body code { padding: 2px 6px; background: var(--soft); font-size: .9em; }
 .notice { margin-top: 48px; padding: 18px 22px; background: var(--soft); font-size: 13.5px; line-height: 1.75; color: var(--sub); }
 .related { margin-top: 72px; }
-.related-title { padding-bottom: 14px; border-bottom: 1px solid var(--ink); font-size: 12px; letter-spacing: .2em; color: #888; font-weight: 600; }
+.related-title { padding-bottom: 14px; border-bottom: 1px solid var(--ink); font-size: 12px; letter-spacing: .2em; color: var(--mute); font-weight: 600; }
 .related .item { padding: 22px 0; }
 .related .item-title { font-size: 19px; }
 .related .item-thumb { width: 120px; height: 80px; font-size: 15px; }
@@ -163,6 +163,7 @@ button, input, select, textarea { font: inherit; }
 .btn { display: inline-block; padding: 13px 28px; background: var(--ink); color: #fff; font-weight: 700; font-size: 15px; }
 
 /* ── 홈 화면 ─────────────────────────────── */
+.home-main { flex: 1; display: flex; flex-direction: column; }
 .intro { border-bottom: 1px solid var(--line); }
 .intro-in { max-width: var(--wide); margin: 0 auto; padding: 72px 40px 64px; }
 .intro-kicker { font-size: 11px; letter-spacing: .3em; color: var(--mute); }
@@ -171,7 +172,7 @@ button, input, select, textarea { font: inherit; }
 .home { flex: 1; width: 100%; max-width: var(--wide); margin: 0 auto; padding: 24px 40px 80px; }
 .home-sec { margin-top: 56px; }
 .home-head { padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
-.home-head h2 { font-size: 12px; letter-spacing: .24em; font-weight: 600; color: #888; }
+.home-head h2 { font-size: 12px; letter-spacing: .24em; font-weight: 600; color: var(--mute); }
 .is-home .list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; }
 .is-home .item-title { font-size: 21px; }
 .is-home .item-thumb { width: 132px; height: 96px; font-size: 16px; }
@@ -180,7 +181,7 @@ button, input, select, textarea { font: inherit; }
 .menu-card-head { display: flex; align-items: baseline; justify-content: space-between; }
 .menu-card-name { font-family: var(--serif); font-size: 24px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
 
-.menu-card-count { font-size: 12.5px; color: #aaa; }
+.menu-card-count { font-size: 12.5px; color: var(--mute); }
 .menu-card-desc { margin-top: 6px; font-size: 14px; color: var(--sub); }
 .menu-card-cats { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; }
 .menu-card-cats a { font-size: 14px; color: #444; }
@@ -195,8 +196,8 @@ button, input, select, textarea { font: inherit; }
 .ft-links a { font-weight: 600; color: var(--ink); }
 .ft-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .ft-note { margin-top: 18px; font-size: 12.5px; color: var(--mute); }
-.ft-copy { margin-top: 8px; font-size: 12px; color: #aaa; letter-spacing: .02em; }
-.ft-admin { margin-left: 10px; color: #bbb; }
+.ft-copy { margin-top: 8px; font-size: 12px; color: var(--mute); letter-spacing: .02em; }
+.ft-admin { margin-left: 10px; color: var(--mute); }
 .ft-admin:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ── 태블릿 ──────────────────────────────── */
@@ -262,7 +263,7 @@ button, input, select, textarea { font: inherit; }
    - 선택된 메뉴 밑줄·왼쪽 메뉴 표시가 다음 메뉴로 미끄러져 가요.
    - "움직임 줄이기"를 켠 컴퓨터·휴대폰에서는 움직임을 꺼요.
    ═════════════════════════════════════════════ */
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }  /* 긴 페이지↔짧은 페이지를 오가도 화면이 옆으로 들썩이지 않게 */
 a, button, .item-thumb, .item-thumb img, .lnb span, .lnb em, .menu-card, input {
   -webkit-tap-highlight-color: transparent;
   transition: color var(--t) var(--ease), background-color var(--t) var(--ease), border-color var(--t) var(--ease),
@@ -270,28 +271,39 @@ a, button, .item-thumb, .item-thumb img, .lnb span, .lnb em, .menu-card, input {
 }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-/* 페이지 이동 (크롬·엣지·사파리 최신 버전) */
-@view-transition { navigation: auto; }
-.hd { view-transition-name: hd; }
-.gnb-bar { view-transition-name: gnb-bar; }
-.lnb-mark { view-transition-name: lnb-mark; }
-::view-transition-group(*) { animation-duration: .55s; animation-timing-function: var(--ease); }
-::view-transition-old(root) { animation: .18s var(--ease-soft) both vt-out; }
-::view-transition-new(root) { animation: .55s var(--ease) .1s both vt-in; }
-@keyframes vt-out { to { opacity: 0; transform: translateY(-6px); } }
-@keyframes vt-in { from { opacity: 0; transform: translateY(16px); } }
-
-/* 처음 들어왔을 때 (또는 위 기능이 없는 브라우저) 본문이 살짝 떠오르며 나타나기 */
+/* 페이지 이동: 본문이 살짝 떠오르며 나타나요. 화면을 덮지 않아서 언제든 바로 클릭돼요.
+   (메뉴 밑줄·왼쪽 메뉴 표시의 미끄러짐은 _includes/motion.html 이 맡아요) */
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes enter { from { opacity: .3; transform: translateY(8px); } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-html:not(.vt) .main, html:not(.vt) .intro-in, html:not(.vt) .home, html:not(.vt) .page-wrap { animation: rise .7s var(--ease) both; }
-html:not(.vt) .home { animation-delay: .08s; }
-html:not(.vt) .side { animation: fade .7s var(--ease-soft) both; }
+@keyframes side-in { from { opacity: .3; } }
+html.in .main, html.in .intro-in, html.in .home, html.in .page-wrap { animation: enter .48s var(--ease) both; }
+html.in .home { animation-delay: .05s; }
+html.in-side .side { animation: side-in .45s var(--ease-soft) both; }
+/* 미리 만들어 둔 페이지는 보여 주는 순간부터 움직여요 */
+html.pre .main, html.pre .intro-in, html.pre .home, html.pre .page-wrap, html.pre .gnb-bar, html.pre .lnb-mark { opacity: 0; }
+.gnb-bar, .lnb-mark { transform-origin: 0 50%; will-change: transform; }
 .rise { animation: rise .6s var(--ease) both; animation-delay: calc(var(--i, 0) * 45ms); }
+
+/* 연결이 느릴 때만: 화면 맨 위 가는 막대가 차오르며 기다리는 중임을 알려요 */
+@keyframes wait { from { transform: scaleX(0); } to { transform: scaleX(.92); } }
+html.og-wait body::before {
+  content: ""; position: fixed; left: 0; top: 0; z-index: 100; width: 100%; height: 2px;
+  background: var(--ink); transform-origin: 0 50%; pointer-events: none;
+  animation: wait 8s cubic-bezier(.08, .82, .17, 1) both;
+}
+
+/* 선택된 메뉴가 굵어져도 옆 메뉴가 들썩이지 않게, 굵은 글자 너비만큼 자리를 미리 잡아 둬요 */
+.gnb a::before, .lnb span::before {
+  content: attr(data-label); display: block; height: 0; overflow: hidden; visibility: hidden;
+  font-weight: 700; pointer-events: none; user-select: none;
+}
 
 /* 스크롤하면 아래쪽 목록이 차례로 떠오르기 */
 .rv { opacity: 0; transform: translateY(22px); }
 .rv.rv-in { opacity: 1; transform: none; transition: opacity .8s var(--ease), transform .8s var(--ease); }
+/* 인쇄할 때는 아직 스크롤하지 않은 카드도 모두 보이게 */
+@media print { .rv, html.pre .main, html.pre .intro-in, html.pre .home, html.pre .page-wrap { opacity: 1 !important; transform: none !important; } }
 
 /* 위쪽 메뉴: 선택 막대 + 마우스를 올리면 가운데서 밑줄이 퍼짐 */
 .gnb-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--ink); }
@@ -336,7 +348,6 @@ html:not(.vt) .side { animation: fade .7s var(--ease-soft) both; }
 .logo-name { transition: opacity var(--t) var(--ease); }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
   .rv { opacity: 1; transform: none; }

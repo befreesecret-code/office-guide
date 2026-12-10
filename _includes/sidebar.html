@@ -8,7 +8,7 @@
   <p class="side-label">카테고리</p>
   <ul class="lnb">
     <li{% if include.cat == nil or include.cat == "" %} class="on"{% endif %}>
-      <a href="{{ sb_main_path | relative_url }}">{% if include.cat == nil or include.cat == "" %}<i class="lnb-mark" aria-hidden="true"></i>{% endif %}<span data-vt="-all">전체보기</span><em>{{ sb_posts }}</em></a>
+      <a href="{{ sb_main_path | relative_url }}"{% if page.layout == "section" and page.url == sb_main_path %} aria-current="page"{% endif %}>{% if include.cat == nil or include.cat == "" %}<i class="lnb-mark" aria-hidden="true"></i>{% endif %}<span data-label="전체보기">전체보기</span><em>{{ sb_posts }}</em></a>
     </li>
     {%- for c in sb_main.categories %}
     {%- if c.visible %}
@@ -18,11 +18,12 @@
     {%- endfor %}
     {%- capture c_path %}/{{ sb_main.id }}/{{ c.id }}/{% endcapture %}
     <li{% if include.cat == c.id %} class="on"{% endif %}>
-      <a href="{{ c_path | relative_url }}">{% if include.cat == c.id %}<i class="lnb-mark" aria-hidden="true"></i>{% endif %}<span data-vt="{{ c.id }}">{{ c.name }}</span><em>{{ c_count }}</em></a>
+      <a href="{{ c_path | relative_url }}"{% if page.layout == "section" and page.url == c_path %} aria-current="page"{% endif %}>{% if include.cat == c.id %}<i class="lnb-mark" aria-hidden="true"></i>{% endif %}<span data-label="{{ c.name | escape }}">{{ c.name }}</span><em>{{ c_count }}</em></a>
     </li>
     {%- endif %}
     {%- endfor %}
   </ul>
+  <script>window.OG && OG.lnb();</script>
   {%- assign sb_popular = site.categories[include.main] | where: "featured", true -%}
   {%- if sb_popular.size == 0 %}{% assign sb_popular = site.categories[include.main] %}{% endif -%}
   {%- if sb_popular.size > 0 %}

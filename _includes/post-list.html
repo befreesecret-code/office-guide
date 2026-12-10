@@ -1,7 +1,9 @@
 {%- comment -%}
   글 목록. include 할 때 posts=글목록 limit=개수 를 넘겨요.
+  level=2 : 글 제목을 h2로 (바로 위가 페이지 큰 제목 h1일 때). 없으면 h3.
 {%- endcomment -%}
 {%- assign list = include.posts -%}
+{%- assign hl = include.level | default: 3 -%}
 {%- if list and list.size > 0 %}
 <ul class="list">
   {%- for post in list limit: include.limit %}
@@ -11,7 +13,7 @@
     <a class="item" href="{{ post.url | relative_url }}">
       <div class="item-txt">
         <span class="item-tag">{% if include.show_main %}{{ pl_main.name }} · {% endif %}{{ pl_cat.name | default: pl_main.name }}</span>
-        <h3 class="item-title"><span>{{ post.title }}</span></h3>
+        <h{{ hl }} class="item-title"><span>{{ post.title }}</span></h{{ hl }}>
         {%- if post.description %}
         <p class="item-desc">{{ post.description }}</p>
         {%- endif %}
