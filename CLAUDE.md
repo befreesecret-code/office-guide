@@ -29,14 +29,37 @@
 - `_posts/YYYY-MM-DD-영문이름.md` — 글. front matter: title, description, `categories: ["main","cat"]`, date,
   선택: thumb_text, image, featured, published(false=비공개), last_modified_at. 주소는 `/main/cat/영문이름/`.
 - `pages/*.md` — 고정 페이지(소개·개인정보처리방침·문의). permalink, footer(바닥글 링크), order, show_contact.
-- `_layouts/` default, section(메뉴·카테고리 목록), post, page / `_includes/` header, footer, sidebar, post-list, seo
-- `assets/css/style.css` — 사이트 디자인(1번 모노 에디토리얼). 색은 맨 위 `:root`.
+- `_layouts/` default, section(메뉴·카테고리 목록), post, page / `_includes/` boot, header, footer, sidebar, post-list, seo
+- `assets/css/style.css` — 사이트 디자인(1번 모노 에디토리얼). 색은 맨 위 `:root`. 움직임은 파일 맨 아래 "움직임 (모션)".
 - `admin/index.html` + `assets/admin/admin.js`, `admin.css` — 관리자 화면. 브라우저에서 깃허브 API로
   파일을 읽고 저장(Git Data API로 커밋 1개). 토큰은 사용자 브라우저 localStorage(`officeGuide.admin.token`)에만 있다.
   올린 사진은 `assets/uploads/YYYY/MM/`. 미리보기용 marked는 `assets/admin/vendor/`.
-- `search/` + `search.json` + `assets/js/site.js` — 사이트 내 검색. `ads.txt` — 애드센스 ID 넣으면 자동 생성.
+- `assets/js/site.js` — 페이지 이동(본문만 바꿔 끼우기) + 스크롤 모션 + 검색. `search/` + `search.json` — 검색 화면과 목록.
+  `ads.txt` — 애드센스 ID 넣으면 자동 생성.
 - 링크는 항상 `{{ '/경로/' | relative_url }}` 사용 (baseurl `/office-guide` 때문에).
   글 본문의 `/assets/…`, `/…` 링크는 post·page 레이아웃이 baseurl을 붙여 준다.
+
+## 화면 이동·움직임 (고칠 때 꼭 지킬 것)
+사용자가 "끊긴다, 글자가 틀어진다"고 크게 불편해했던 부분. 아래 구조와 규칙을 깨지 않는다.
+- **첫 화면** `_includes/boot.html`: 글꼴(프리텐다드·Noto Serif KR)이 준비될 때까지 화면을 숨겼다가 한 번에 보여 준다.
+  1초 안에 안 오면 그 화면은 끝까지 기기 기본 글꼴(`html.sys`). 글꼴 서버가 죽어도 화면은 열린다. `<body>` 끝에서 `OG.dom()` 호출.
+- **이동** `assets/js/site.js`: 머리글·바닥글은 그대로 두고 `<div id="page">` 안쪽만 바꾼다(가능하면 `.main` 만).
+  새 내용은 안 보이는 `.og-stage` 에 먼저 놓아 글꼴·그림 크기가 준비된 뒤, 흰 막(`.v-on`) 아래에서 바꿔 끼운다.
+  문제가 생기면(연결 끊김, 사이트가 새로 빌드됨 = `<html data-v>` 가 다름) 보통의 페이지 이동으로 넘어간다.
+  끄는 스위치: `_config.yml` 에 `smooth_nav: false`.
+- **선택 표시**: 위쪽 메뉴 링크마다 `<i class="gnb-bar">`, 왼쪽 메뉴 줄마다 `<i class="lnb-mark">` 가 하나씩 있고 `.on` 인 것만 보인다.
+- **규칙**
+  1. 글자에는 `transform`·`opacity` 움직임을 주지 않는다. 글자 위를 덮는 흰 막(`::after`)과 선만 움직인다.
+  2. 움직이는 것(겹으로 따로 그려지는 것)은 글자보다 **위**에 그린다(`z-index`). 아래에 깔리면 그 위 글자가 흐린 방식으로 그려졌다가 돌아온다(윈도우 ClearType).
+  3. `.side`(따라오는 왼쪽 메뉴)의 `z-index` + `background` + 사방 8px 여유는 지우지 않는다. (2번과 같은 이유)
+  4. `.gnb`·휴대폰 `.lnb` 는 세로로 1px 도 넘치면 안 된다(`overflow-y: hidden`). 넘치면 그 위에서 휠·터치 스크롤이 먹힌다.
+  5. 맨 위로 옮길 때는 `OG.jump(y)` (사이트 기본이 부드러운 스크롤이라 `scrollTo(0,0)` 은 미끄러진다).
+  6. 글 본문 그림에 `width`·`height` 가 없으면 늦게 뜰 때 글이 밀린다. 넣을 수 있으면 넣는다.
+- **확인 방법**: 눈으로 한 장 보는 것으로는 부족하다. 실제 크롬과 같은 방식(Playwright `channel: 'chromium'` + fontconfig `rgba=rgb`)으로
+  화면을 매 프레임 찍어서, 글꼴 서버를 느리게/끊기게 한 상태와 화면 배율 1.1·1.25·1.5 에서도 글자가 한 번도 바뀌지 않는지 본다.
+- 참고: PageSpeed 모바일 점수는 "글꼴을 다 받을 때까지 화면이 안 뜬다"고 가정해 첫 화면 시간을 실제보다 길게 추정한다.
+  실제로는 1초 제한이 있어 느린 4G 에서도 약 1.7초에 뜬다(Lighthouse `--throttling-method=devtools` 로 잰 값).
+- 애드센스·애널리틱스를 켤 때는 "본문만 바꿔 끼우기"와 함께 광고·방문 집계가 제대로 되는지 다시 확인한다. 안 맞으면 `smooth_nav: false`.
 
 ## 글 작성 원칙
 - 정확성 최우선: 근거 법령·공식 기준 명시, 연도 기준 표시. 확실하지 않은 수치는 쓰지 않는다.

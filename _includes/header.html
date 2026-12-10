@@ -19,10 +19,9 @@
       {%- for m in site.data.menu %}
       {%- if m.visible %}
       {%- capture m_path %}/{{ m.id }}/{% endcapture %}
-      <a href="{{ m_path | relative_url }}" data-label="{{ m.name | escape }}"{% if active_main == m.id %} class="on"{% if page.url == m_path %} aria-current="page"{% endif %}{% endif %}>{{ m.name }}{% if active_main == m.id %}<i class="gnb-bar" aria-hidden="true"></i>{% endif %}</a>
+      <a href="{{ m_path | relative_url }}" data-label="{{ m.name | escape }}"{% if active_main == m.id %} class="on"{% if page.url == m_path %} aria-current="page"{% endif %}{% endif %}>{{ m.name }}<i class="gnb-bar" aria-hidden="true"></i></a>
       {%- endif %}
       {%- endfor %}
     </nav>
-    <script>window.OG && OG.gnb();</script>
   </div>
 </header>

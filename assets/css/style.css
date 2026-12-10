@@ -12,9 +12,12 @@
   --soft: #f4f4f1;       /* 연한 바탕 */
   --bg: #fff;
   --mark: #f3efe2;       /* 본문 강조 밑줄 */
-  --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
-          "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
-  --serif: "Noto Serif KR", "Nanum Myeongjo", "Batang", serif;
+  /* 글꼴: 웹 글꼴이 준비되면 웹 글꼴, 아니면 기기 기본 글꼴 (_includes/boot.html 이 정해요) */
+  --sys-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕",
+              "Noto Sans CJK KR", "Noto Sans KR", sans-serif;
+  --sys-serif: "AppleMyungjo", "Batang", "바탕", "Noto Serif CJK KR", "NanumMyeongjo", "나눔명조", serif;
+  --sans: "Pretendard Variable", Pretendard, var(--sys-sans);
+  --serif: "Noto Serif KR", var(--sys-serif);
   --wide: 1240px;
   /* 움직임: 맥처럼 처음엔 빠르게, 끝은 아주 부드럽게 멈추는 곡선 */
   --ease: cubic-bezier(.22, 1, .36, 1);
@@ -23,6 +26,13 @@
   --t: .35s;
   --t-slow: .6s;
 }
+
+/* 웹 글꼴이 1초 안에 오지 않았을 때: 그 화면은 끝까지 기기 기본 글꼴로 (도중에 글자가 바뀌지 않게) */
+html.sys { --sans: var(--sys-sans); --serif: var(--sys-serif); }
+/* 새 페이지를 보여 주기 전에 안 보이는 곳에서 글꼴을 미리 준비하는 자리 (assets/js/site.js) */
+.wf { --sans: "Pretendard Variable", Pretendard, var(--sys-sans); --serif: "Noto Serif KR", var(--sys-serif); font-family: var(--sans); }
+.og-stage { position: absolute; left: 0; top: 0; width: 100%; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+.og-live { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -49,40 +59,57 @@ button, input, select, textarea { font: inherit; }
 .admin-chip:hover { background: var(--ink); color: #fff; }
 
 /* ── 머리글 ───────────────────────────────── */
-.hd { border-bottom: 1px solid var(--ink); }
+.hd { position: relative; }
+/* 머리글 아래 검은 줄. 메뉴 줄 맨 아래 1px 위에 겹쳐 그려요.
+   (예전엔 메뉴가 줄 밖으로 1px 삐져나와 있어서, 메뉴 위에서 휠을 굴리면 화면 대신 메뉴 줄이 1px 움직였어요) */
+.hd::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--ink); pointer-events: none; }
 .hd-in { position: relative; max-width: var(--wide); margin: 0 auto; padding: 30px 40px 0; text-align: center; }
 .logo { display: inline-flex; flex-direction: column; align-items: center; }
 .logo-name { font-family: var(--serif); font-weight: 700; font-size: 30px; letter-spacing: -0.03em; color: var(--ink); line-height: 1.25; }
 .logo-sub { margin-top: 8px; font-size: 10.5px; letter-spacing: .38em; color: var(--mute); padding-left: .38em; }
 .hd-util { position: absolute; top: 38px; right: 40px; display: flex; align-items: center; gap: 18px; }
 .util-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink); }
-.util-link:hover { opacity: .6; }
+.util-link:hover { color: var(--sub); }
 .gnb {
   display: flex; justify-content: center; gap: 48px;
   margin-top: 24px; border-top: 1px solid var(--line);
-  overflow-x: auto; scrollbar-width: none;
+  overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
 }
 .gnb::-webkit-scrollbar { display: none; }
 .gnb a {
-  position: relative; flex: none; padding: 15px 0 14px; margin-bottom: -1px;
+  position: relative; flex: none; padding: 15px 0 14px;
   font-size: 15px; font-weight: 500; color: var(--sub);
 }
 .gnb a:hover { color: var(--ink); }
 .gnb a.on { color: var(--ink); font-weight: 700; }
+/* 선택 막대: 메뉴마다 하나씩 있고, 선택된 메뉴(.on)의 막대만 보여요 */
+.gnb-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: 2px; background: var(--ink); opacity: 0; transform-origin: 0 50%; pointer-events: none; }
+.gnb a.on .gnb-bar { opacity: 1; }
+
+/* ── 페이지마다 바뀌는 부분 (위쪽 메뉴와 바닥글 사이) ── */
+#page { flex: 1 0 auto; display: flex; flex-direction: column; min-width: 0; }
+#page:focus { outline: none; }
 
 /* ── 왼쪽 메뉴 + 본문 2단 ─────────────────── */
 .wrap {
   flex: 1; display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 80px;
   width: 100%; max-width: var(--wide); margin: 0 auto; padding: 56px 40px 80px;
 }
-.side { align-self: start; position: sticky; top: 24px; }
+/* 화면을 따라오는 왼쪽 메뉴는 브라우저가 따로 한 겹으로 그려요.
+   · z-index: 본문·바닥글보다 "위"에 그리게 해서, 본문 글자가 덩달아 다른 겹으로 밀려나지 않게 (밀려나면 글자가 흐린 방식으로 그려져요)
+   · background + 사방 8px 여유(padding 8 / margin -8, 그래서 top 은 24-8): 이 겹 안의 글자가 "전부 흰 바탕 위"에 있어야
+     브라우저가 또렷한 방식(윈도우 ClearType)으로 그려요. 기울어진 숫자처럼 살짝 삐져나오는 글자까지 덮으려고 여유를 둬요.
+   세 가지 중 하나라도 빠지면 왼쪽 메뉴나 본문 글자가 흐려지니 지우지 마세요. */
+.side { align-self: start; position: sticky; top: 16px; z-index: 2; margin: -8px; padding: 8px; background: var(--bg); }
 .side-label { padding: 6px 0 12px; border-bottom: 1px solid var(--ink); font-size: 12px; letter-spacing: .2em; color: var(--mute); font-weight: 600; }
 .lnb a { position: relative; display: flex; align-items: center; padding: 14px 0; border-bottom: 1px solid #ececec; font-size: 15px; color: #555; }
 .lnb a:hover { color: var(--ink); }
 .lnb span { display: inline-block; }
 .lnb em { margin-left: auto; padding-left: 10px; font-style: normal; font-size: 12.5px; color: var(--mute); }
 .lnb .on a { color: var(--ink); font-weight: 700; }
-.lnb-mark { flex: none; width: 14px; height: 1.5px; margin-right: 9px; background: var(--ink); }
+/* 선택 표시(—): 줄마다 하나씩 있고, 선택된 줄에서만 길어져요 */
+.lnb-mark { flex: none; width: 0; height: 1.5px; margin-right: 0; background: var(--ink); }
+.lnb .on .lnb-mark { width: 14px; margin-right: 9px; }
 .side-box { margin-top: 48px; }
 .side-box-title { padding-bottom: 12px; border-bottom: 1px solid var(--ink); font-size: 12px; letter-spacing: .2em; color: var(--mute); font-weight: 600; }
 .side-box li { display: flex; gap: 12px; padding: 13px 0; border-bottom: 1px solid #ececec; font-size: 14px; color: #333; line-height: 1.5; }
@@ -152,8 +179,8 @@ button, input, select, textarea { font: inherit; }
 .contact-mail { display: inline-block; margin-top: 8px; font-family: var(--serif); font-size: 24px; font-weight: 600; color: var(--ink); }
 .contact-help { display: block; margin-top: 10px; font-size: 13px; color: var(--sub); }
 .search-form { display: flex; gap: 10px; margin-top: 28px; }
-.search-form input { flex: 1; min-width: 0; height: 54px; padding: 0 18px; border: 1px solid var(--ink); border-radius: 0; font-size: 17px; background: #fff; }
-.search-form input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+.search-form input { flex: 1; min-width: 0; height: 54px; padding: 0 18px; border: 1px solid var(--ink); border-radius: 0; font-family: var(--sys-sans); font-size: 17px; background: #fff; outline: none; }
+.search-form input:focus { box-shadow: 0 0 0 1px var(--ink); }
 .search-form button { flex: none; height: 54px; padding: 0 28px; border: 0; background: var(--ink); color: #fff; font-weight: 700; cursor: pointer; }
 .search-status { margin: 24px 0 0; padding-bottom: 14px; border-bottom: 1px solid var(--ink); font-size: 14px; color: var(--sub); }
 .search-status:empty { display: none; }
@@ -220,11 +247,13 @@ button, input, select, textarea { font: inherit; }
   .wrap { display: block; padding: 0 20px 64px; }
   .side { position: static; margin: 0 -20px; padding: 0 20px; border-bottom: 1px solid var(--line); }
   .side-label, .side-box { display: none; }
-  .lnb { display: flex; gap: 22px; margin: 0; border: 0; overflow-x: auto; scrollbar-width: none; }
+  .lnb { display: flex; gap: 22px; margin: 0; border: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
   .lnb::-webkit-scrollbar { display: none; }
   .lnb li { flex: none; }
   .lnb a { padding: 13px 0 12px; border: 0; font-size: 14px; }
-  .lnb-mark { position: absolute; left: 0; right: 0; bottom: 0; width: auto; height: 2px; margin: 0; }
+  .lnb-mark, .lnb .on .lnb-mark { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; width: auto; height: 2px; margin: 0; transform-origin: 0 50%; transition: none; }
+  .lnb-mark { opacity: 0; }
+  .lnb .on .lnb-mark { opacity: 1; }
   .lnb em { font-size: 11.5px; }
 
   .main { padding-top: 28px; }
@@ -259,39 +288,43 @@ button, input, select, textarea { font: inherit; }
 
 /* ═════════════════════════════════════════════
    움직임 (모션)
-   - 페이지를 옮길 때: 머리글은 그대로, 본문만 살짝 떠오르며 바뀌어요.
-   - 선택된 메뉴 밑줄·왼쪽 메뉴 표시가 다음 메뉴로 미끄러져 가요.
-   - "움직임 줄이기"를 켠 컴퓨터·휴대폰에서는 움직임을 꺼요.
+   원칙: 글자는 움직이거나 흐려지지 않아요. 글자 위를 덮은 "흰 막"과 "선"만 움직여요.
+         (글자를 직접 움직이면 윈도우·화면 배율에 따라 글자가 뭉개지거나 떨려 보여요)
+   - 페이지 이동: 위쪽 메뉴·바닥글은 그대로, 본문만 흰 막이 덮였다 걷히며 바뀌어요. (assets/js/site.js)
+   - 선택된 메뉴의 밑줄은 다음 메뉴로 미끄러져 가요.
+   - "움직임 줄이기"를 켠 기기에서는 움직임을 꺼요.
    ═════════════════════════════════════════════ */
 html { scroll-behavior: smooth; scrollbar-gutter: stable; }  /* 긴 페이지↔짧은 페이지를 오가도 화면이 옆으로 들썩이지 않게 */
-a, button, .item-thumb, .item-thumb img, .lnb span, .lnb em, .menu-card, input {
+a, button, input, .item-thumb, .lnb em {
   -webkit-tap-highlight-color: transparent;
   transition: color var(--t) var(--ease), background-color var(--t) var(--ease), border-color var(--t) var(--ease),
-              opacity var(--t) var(--ease), transform var(--t) var(--ease), box-shadow var(--t) var(--ease);
+              box-shadow var(--t) var(--ease);
 }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-/* 페이지 이동: 본문이 살짝 떠오르며 나타나요. 화면을 덮지 않아서 언제든 바로 클릭돼요.
-   (메뉴 밑줄·왼쪽 메뉴 표시의 미끄러짐은 _includes/motion.html 이 맡아요) */
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes enter { from { opacity: .3; transform: translateY(8px); } }
-@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes side-in { from { opacity: .3; } }
-html.in .main, html.in .intro-in, html.in .home, html.in .page-wrap { animation: enter .48s var(--ease) both; }
-html.in .home { animation-delay: .05s; }
-html.in-side .side { animation: side-in .45s var(--ease-soft) both; }
-/* 미리 만들어 둔 페이지는 보여 주는 순간부터 움직여요 */
-html.pre .main, html.pre .intro-in, html.pre .home, html.pre .page-wrap, html.pre .gnb-bar, html.pre .lnb-mark { opacity: 0; }
-.gnb-bar, .lnb-mark { transform-origin: 0 50%; will-change: transform; }
-.rise { animation: rise .6s var(--ease) both; animation-delay: calc(var(--i, 0) * 45ms); }
+/* ── 흰 막 ──
+   바뀌는 부분 위에 흰 막을 덮었다가(.v-on) 걷어요. 막이 덮인 동안 안쪽 내용을 바꿔 끼워요.
+   #page = 본문 전체, .main = 왼쪽 메뉴를 뺀 본문, .ft = 바닥글, body = 화면 전체 */
+#page, .main, .ft, #search-results, .rv { position: relative; }
+#page::after, .main::after, .ft::after, body::after, #search-results::after, .rv::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 3;
+  background: var(--bg); opacity: 0; pointer-events: none;
+  transition: opacity .28s cubic-bezier(.3, .1, .3, 1);
+}
+.ft::after { top: -1px; }
+body::after { position: fixed; top: -120px; bottom: -120px; z-index: 90; }
+#page.v-on::after, .main.v-on::after, .ft.v-on::after, body.v-on::after, #search-results.v-on::after {
+  opacity: 1; transition-duration: .11s; transition-timing-function: ease-in;
+}
+.v-cut::after { transition: none !important; }
 
 /* 연결이 느릴 때만: 화면 맨 위 가는 막대가 차오르며 기다리는 중임을 알려요 */
-@keyframes wait { from { transform: scaleX(0); } to { transform: scaleX(.92); } }
-html.og-wait body::before {
+body::before {
   content: ""; position: fixed; left: 0; top: 0; z-index: 100; width: 100%; height: 2px;
-  background: var(--ink); transform-origin: 0 50%; pointer-events: none;
-  animation: wait 8s cubic-bezier(.08, .82, .17, 1) both;
+  background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; opacity: 0; pointer-events: none;
+  transition: opacity .3s ease .05s, transform 0s linear .4s;
 }
+html.og-wait body::before { opacity: 1; transform: scaleX(.9); transition: transform 8s cubic-bezier(.08, .82, .17, 1), opacity .1s; }
 
 /* 선택된 메뉴가 굵어져도 옆 메뉴가 들썩이지 않게, 굵은 글자 너비만큼 자리를 미리 잡아 둬요 */
 .gnb a::before, .lnb span::before {
@@ -299,23 +332,21 @@ html.og-wait body::before {
   font-weight: 700; pointer-events: none; user-select: none;
 }
 
-/* 스크롤하면 아래쪽 목록이 차례로 떠오르기 */
-.rv { opacity: 0; transform: translateY(22px); }
-.rv.rv-in { opacity: 1; transform: none; transition: opacity .8s var(--ease), transform .8s var(--ease); }
-/* 인쇄할 때는 아직 스크롤하지 않은 카드도 모두 보이게 */
-@media print { .rv, html.pre .main, html.pre .intro-in, html.pre .home, html.pre .page-wrap { opacity: 1 !important; transform: none !important; } }
-
-/* 위쪽 메뉴: 선택 막대 + 마우스를 올리면 가운데서 밑줄이 퍼짐 */
-.gnb-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--ink); }
+/* 위쪽 메뉴: 마우스를 올리면 가운데서 옅은 밑줄이 퍼짐 (선택 막대가 옮겨 가는 것은 site.js) */
 .gnb a::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--ink);
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: 2px; background: var(--ink);
   transform: scaleX(0); opacity: 0; transition: transform var(--t) var(--ease), opacity var(--t) var(--ease);
 }
 .gnb a:not(.on):hover::after { transform: scaleX(1); opacity: .25; }
 
-/* 왼쪽 메뉴: 마우스를 올리면 글자가 살짝 오른쪽으로 */
-.lnb a:hover span { transform: translateX(4px); }
+/* 왼쪽 메뉴: 선택 표시(—)가 길어지며 글자를 밀어요 (글자 자리는 브라우저가 한 칸씩 또렷하게 옮겨요) */
+.lnb-mark { transition: width .34s var(--ease), margin-right .34s var(--ease); }
 .lnb a:hover em { color: var(--ink); }
+
+/* 스크롤하면 아래쪽 목록이 차례로 나타나요 (칸마다 흰 막이 걷히는 방식) */
+.rv::after { bottom: -1px; opacity: 1; transition: none; }
+.contact-box.rv::after { top: -1px; right: -1px; left: -1px; }
+.rv.rv-in::after { opacity: 0; transition: opacity .7s var(--ease) var(--d, 0ms); }
 
 /* 글 목록: 제목 밑줄이 왼쪽부터 그어지고, 그림이 살짝 커짐 */
 .item-title span, .menu-card-name {
@@ -324,11 +355,11 @@ html.og-wait body::before {
 }
 .item:hover .item-title span, .menu-card-head:hover .menu-card-name { background-size: 100% 1px; }
 .item:hover .item-thumb { background: #ecebe6; }
+.item-thumb img { transition: transform .8s var(--ease); }
 .item:hover .item-thumb img { transform: scale(1.04); }
-.item-thumb img { transition-duration: .8s; }
-.item:active { opacity: .7; }
 
 /* 홈 메뉴 카드: 숫자·카테고리 링크 */
+.menu-card-count { transition: color var(--t) var(--ease); }
 .menu-card-head:hover .menu-card-count { color: var(--ink); }
 .menu-card-cats a, .ft-links a, .side-box a, .crumb a, .article-body a, .ft-admin {
   text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px;
@@ -338,17 +369,18 @@ html.og-wait body::before {
 .article-body a { text-decoration-color: #bbb; }
 .article-body a:hover { text-decoration-color: var(--ink); }
 
-/* 버튼: 누르면 살짝 눌리는 느낌 */
-.admin-chip:active, .btn:active, .search-form button:active { transform: scale(.96); }
-.btn:hover, .search-form button:hover { opacity: .85; }
-.util-link:hover { opacity: .55; }
-.search-form input { outline: none; }
-.search-form input:focus { outline: none; box-shadow: 0 0 0 1px var(--ink); }
-.logo:hover .logo-name { opacity: .7; }
-.logo-name { transition: opacity var(--t) var(--ease); }
+/* 버튼·로고: 색만 부드럽게 바뀌어요 */
+.btn:hover, .search-form button:hover { background: #333; }
+.btn:active, .search-form button:active { background: #000; }
+.admin-chip:active { background: #333; border-color: #333; color: #fff; }
+.logo-name { transition: color var(--t) var(--ease); }
+.logo:hover .logo-name { color: #555; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
-  .rv { opacity: 1; transform: none; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+}
+/* 인쇄할 때는 막을 모두 걷고, 아직 스크롤하지 않은 칸도 보이게 */
+@media print {
+  #page::after, .main::after, .ft::after, body::after, body::before, #search-results::after, .rv::after { display: none !important; }
 }

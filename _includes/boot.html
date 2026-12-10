@@ -1,0 +1,163 @@
+{%- comment -%}
+  첫 화면 준비 — 사이트와 관리자 화면이 함께 써요.
+
+  · 글꼴이 준비될 때까지 화면을 아주 잠깐 숨겼다가, 준비되면 한 번에 보여 줘요.
+    (기본 글꼴로 먼저 보였다가 글자 모양·자리가 바뀌며 흔들리는 일이 없게)
+  · 1초 안에 준비되지 않으면 기기 기본 글꼴로 바로 보여 주고, 그 화면에서는 글꼴을 바꾸지 않아요.
+  · 글꼴 서버가 느리거나 막혀 있어도 화면이 멈추지 않아요.
+  · 스크립트가 꺼져 있으면 예전 방식(<noscript>)으로 글꼴을 불러와요.
+{%- endcomment -%}
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>html.gate body{visibility:hidden;animation:og-gate 1ms linear 2.5s forwards!important}@keyframes og-gate{to{visibility:visible}}</style>
+  <script>
+  (function (w, d) {
+    var h = d.documentElement, c = h.classList;
+    var OG = w.OG = { sys: false, css: 0, ready: false, q: [] };
+    var FONTS = [
+      'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css',
+      'https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap'
+    ];
+    var LIMIT = 1000;                 /* 글꼴을 기다려 주는 가장 긴 시간 (1초) */
+    var links = [], left = FONTS.length, dom = false, done = false, fontsOk = false;
+
+    try { if (localStorage.getItem('officeGuide.admin.token')) c.add('is-admin'); } catch (e) {}
+
+    /* 스크롤을 움직임 없이 한 번에 옮기기.
+       (사이트 기본값이 "부드럽게"라서, 그냥 scrollTo(0, 0) 을 부르면 미끄러지듯 올라가요) */
+    OG.jump = function (y) {
+      if (!('scrollBehavior' in h.style)) { w.scrollTo(0, y); return; }
+      h.style.scrollBehavior = 'auto';
+      void w.getComputedStyle(h).scrollBehavior;
+      try { w.scrollTo({ left: 0, top: y, behavior: 'instant' }); } catch (e) { w.scrollTo(0, y); }
+      h.style.scrollBehavior = '';
+    };
+    /* 보던 자리로 돌아간 직후, 늦게 도착한 그림 때문에 화면 길이가 바뀌면 그 자리를 다시 맞춰요.
+       사용자가 직접 움직이면(휠·터치·글쇠·마우스) 바로 그만둬요. y 가 0 이면 그만두기만 해요. */
+    var HOLD = ['wheel', 'touchstart', 'keydown', 'mousedown'], held = null;
+    OG.hold = function (y) {
+      if (held) held();
+      if (!(y > 0) || !w.ResizeObserver || !d.body) return;
+      var ro = new w.ResizeObserver(function () { if (Math.abs(w.pageYOffset - y) > 1) OG.jump(y); });
+      var t = setTimeout(off, 3000);
+      function off() {
+        held = null;
+        clearTimeout(t);
+        ro.disconnect();
+        HOLD.forEach(function (n) { w.removeEventListener(n, off, true); });
+      }
+      HOLD.forEach(function (n) { w.addEventListener(n, off, { capture: true, passive: true }); });
+      ro.observe(d.body);
+      held = off;
+    };
+    /* 화면이 보인 뒤에 할 일 */
+    OG.then = function (fn) { if (OG.ready) fn(); else OG.q.push(fn); };
+    /* 가로로 넘치는 메뉴 줄(휴대폰)에서 선택된 메뉴가 화면 안에 보이게 */
+    OG.show = function (box, el, smooth) {
+      if (!box || !el || box.scrollWidth <= box.clientWidth + 1) return;
+      var r = el.getBoundingClientRect(), b = box.getBoundingClientRect(), pad = 28, x = 0;
+      if (r.left - pad < b.left) x = r.left - pad - b.left;
+      else if (r.right + pad > b.right) x = r.right + pad - b.right;
+      if (x < 1 && x > -1) return;
+      x += box.scrollLeft;
+      if (smooth) { try { box.scrollTo({ left: x, behavior: 'smooth' }); return; } catch (e) {} }
+      box.scrollLeft = x;
+    };
+    function strips() {
+      try {
+        [].forEach.call(d.querySelectorAll('.gnb, .lnb'), function (box) { OG.show(box, box.querySelector('.on'), false); });
+      } catch (e) {}
+    }
+
+    /* 화면 열기. sys=true 면 글꼴이 늦은 것이라 기기 기본 글꼴로 보여 줘요. */
+    function open(sys) {
+      if (done) return;
+      done = true;
+      if (sys) {
+        OG.sys = true;
+        c.add('sys');
+        /* 아직 못 받은 글꼴 목록은 버려요. 나중에 도착해서 보고 있는 글자를 바꾸지 않게. */
+        links.forEach(function (l) { if (!l.ok && l.parentNode) l.parentNode.removeChild(l); });
+      }
+      strips();
+      /* 새로고침·뒤로 가기로 돌아온 화면이면 보던 자리로 */
+      var y = saved();
+      if (y > 0) { OG.jump(y); OG.hold(y); }
+      c.remove('gate');
+      OG.ready = true;
+      var q = OG.q; OG.q = [];
+      q.forEach(function (fn) { try { fn(); } catch (e) {} });
+    }
+
+    /* 새로고침·뒤로 가기로 돌아온 화면이면, 그때 보던 스크롤 자리 (없으면 0) */
+    function saved() {
+      try {
+        var s = history.state, m = s && s.og && JSON.parse(sessionStorage.getItem('og.scroll') || '{}');
+        return m && m[s.og] > 0 ? m[s.og] : 0;
+      } catch (e) { return 0; }
+    }
+
+    /* 글꼴 목록 2개 + 화면 내용이 모두 도착했으면, 이 화면에 필요한 글꼴 파일이 다 올 때까지 기다려요 */
+    function check() {
+      if (done || !dom || left) return;
+      var f = d.fonts;
+      if (!OG.css || !f || !f.ready || !f.ready.then) return pics();
+      void d.body.offsetHeight;
+      f.ready.then(function () {
+        if (done) return;
+        void d.body.offsetHeight;
+        if (f.status === 'loaded') pics(); else check();
+      }, pics);
+    }
+    /* 글꼴은 준비됐어요. 바로 보일 자리에 있는 그림의 크기를 알 때까지만 조금 더 기다려요.
+       (그림이 뒤늦게 자리를 차지하면서 그 아래 글을 밀어내지 않게) */
+    function pics() {
+      fontsOk = true;
+      if (done) return;
+      try {
+        var list = d.images, edge = saved() + (w.innerHeight || 800) - (w.pageYOffset || 0);
+        for (var i = 0; i < list.length; i++) {
+          var im = list[i];
+          if (im.complete || im.naturalWidth || im.getAttribute('loading') === 'lazy') continue;
+          if ((im.hasAttribute('width') && im.hasAttribute('height')) || (im.closest && im.closest('.item-thumb'))) continue;
+          if (im.getBoundingClientRect().top < edge) { setTimeout(pics, 30); return; }
+        }
+      } catch (e) {}
+      open(false);
+    }
+
+    var pre = false;
+    try { pre = d.createElement('link').relList.supports('preload'); } catch (e) {}
+    FONTS.forEach(function (u) {
+      var l = d.createElement('link');
+      /* 먼저 내려받기만 하고(화면을 막지 않아요), 다 받으면 글꼴 목록으로 적용해요 */
+      if (pre) { l.rel = 'preload'; l.setAttribute('as', 'style'); } else l.rel = 'stylesheet';
+      l.href = u;
+      l.onload = function () {
+        if (done || l.ok) return;
+        if (l.rel !== 'stylesheet') { l.rel = 'stylesheet'; return; }
+        l.ok = true; OG.css++; left--; check();
+      };
+      l.onerror = function () {
+        if (done || l.ok) return;
+        l.onload = l.onerror = null;
+        if (l.parentNode) l.parentNode.removeChild(l);
+        left--; check();
+      };
+      links.push(l);
+      d.head.appendChild(l);
+    });
+
+    /* 화면 내용을 끝까지 읽었을 때 (<body> 맨 끝에서 불러요) */
+    OG.dom = function () { dom = true; strips(); check(); };
+
+    c.add('gate');
+    setTimeout(function () { open(!fontsOk); }, LIMIT);
+  })(window, document);
+  </script>
+  <noscript>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
+  </noscript>

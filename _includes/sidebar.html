@@ -1,5 +1,6 @@
 {%- comment -%}
   왼쪽 세부 메뉴. include 할 때 main=메인메뉴id cat=카테고리id 를 넘겨요.
+  줄마다 선택 표시(lnb-mark)가 하나씩 있고, 선택된 줄(.on)의 표시만 보여요.
 {%- endcomment -%}
 {%- assign sb_main = site.data.menu | where: "id", include.main | first -%}
 {%- assign sb_posts = site.categories[include.main] | size -%}
@@ -8,7 +9,7 @@
   <p class="side-label">카테고리</p>
   <ul class="lnb">
     <li{% if include.cat == nil or include.cat == "" %} class="on"{% endif %}>
-      <a href="{{ sb_main_path | relative_url }}"{% if page.layout == "section" and page.url == sb_main_path %} aria-current="page"{% endif %}>{% if include.cat == nil or include.cat == "" %}<i class="lnb-mark" aria-hidden="true"></i>{% endif %}<span data-label="전체보기">전체보기</span><em>{{ sb_posts }}</em></a>
+      <a href="{{ sb_main_path | relative_url }}"{% if page.layout == "section" and page.url == sb_main_path %} aria-current="page"{% endif %}><i class="lnb-mark" aria-hidden="true"></i><span data-label="전체보기">전체보기</span><em>{{ sb_posts }}</em></a>
     </li>
     {%- for c in sb_main.categories %}
     {%- if c.visible %}
@@ -18,12 +19,11 @@
     {%- endfor %}
     {%- capture c_path %}/{{ sb_main.id }}/{{ c.id }}/{% endcapture %}
     <li{% if include.cat == c.id %} class="on"{% endif %}>
-      <a href="{{ c_path | relative_url }}"{% if page.layout == "section" and page.url == c_path %} aria-current="page"{% endif %}>{% if include.cat == c.id %}<i class="lnb-mark" aria-hidden="true"></i>{% endif %}<span data-label="{{ c.name | escape }}">{{ c.name }}</span><em>{{ c_count }}</em></a>
+      <a href="{{ c_path | relative_url }}"{% if page.layout == "section" and page.url == c_path %} aria-current="page"{% endif %}><i class="lnb-mark" aria-hidden="true"></i><span data-label="{{ c.name | escape }}">{{ c.name }}</span><em>{{ c_count }}</em></a>
     </li>
     {%- endif %}
     {%- endfor %}
   </ul>
-  <script>window.OG && OG.lnb();</script>
   {%- assign sb_popular = site.categories[include.main] | where: "featured", true -%}
   {%- if sb_popular.size == 0 %}{% assign sb_popular = site.categories[include.main] %}{% endif -%}
   {%- if sb_popular.size > 0 %}
