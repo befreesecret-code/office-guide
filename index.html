@@ -1,0 +1,59 @@
+---
+layout: default
+---
+<section class="hero">
+  <p class="hero-eyebrow">직장인을 위한 생활 정보</p>
+  <h1>월급·연차·퇴직금,<br><em>헷갈리는 직장 생활 정보</em>를<br>쉽게 정리했어요</h1>
+  <p class="hero-desc">어려운 법 조항과 계산은 저희가 풀어 드릴게요. 필요한 정보만 쏙쏙 골라 보세요.</p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>자주 찾는 계산기</h2>
+  </div>
+  <div class="grid grid-4">
+    {%- for calc in site.data.calculators %}
+    {%- if calc.url %}
+    <a class="card card-calc" href="{{ calc.url | relative_url }}">
+    {%- else %}
+    <div class="card card-calc is-soon">
+    {%- endif %}
+      <span class="card-icon" aria-hidden="true">{{ calc.icon }}</span>
+      <strong class="card-title">{{ calc.name }}</strong>
+      <span class="card-desc">{{ calc.desc }}</span>
+      {%- unless calc.url %}
+      <span class="badge">준비 중</span>
+      {%- endunless %}
+    {%- if calc.url %}
+    </a>
+    {%- else %}
+    </div>
+    {%- endif %}
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>주제별로 보기</h2>
+  </div>
+  <div class="grid grid-4">
+    {%- for cat in site.data.categories %}
+    {%- assign count = site.categories[cat.slug] | size %}
+    {%- capture cat_path %}/{{ cat.slug }}/{% endcapture %}
+    <a class="card card-cat" href="{{ cat_path | relative_url }}">
+      <span class="card-icon" aria-hidden="true">{{ cat.icon }}</span>
+      <strong class="card-title">{{ cat.name }}</strong>
+      <span class="card-desc">{{ cat.desc }}</span>
+      <span class="card-meta">글 {{ count | default: 0 }}개 →</span>
+    </a>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>최신 글</h2>
+  </div>
+  {% include post-list.html posts=site.posts limit=10 %}
+</section>

@@ -1,0 +1,45 @@
+# ─────────────────────────────────────────────
+#  사이트 기본 설정
+#  (이 파일을 고치면 사이트 전체에 반영돼요)
+# ─────────────────────────────────────────────
+
+title: 직장인 생활백서
+description: 월급·연차·퇴직금·세금까지, 직장인이 꼭 알아야 할 정보를 쉽게 정리합니다.
+lang: ko_KR
+timezone: Asia/Seoul
+
+# 사이트 주소
+# 나중에 나만의 도메인을 연결하면 url을 바꾸고 baseurl은 "" 로 비워요.
+url: "https://befreesecret-code.github.io"
+baseurl: "/office-guide"
+
+# 테스트 기간에는 true → 구글 검색에 나오지 않아요.
+# 정식 배포할 때 false 로 바꿔요.
+noindex: true
+
+# 글 주소 모양: /카테고리/글이름/
+permalink: /:categories/:title/
+
+# 모든 글(_posts)은 자동으로 "글 틀(post)"을 써요
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

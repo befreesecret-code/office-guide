@@ -1,0 +1,25 @@
+{%- comment -%}
+  글 목록 상자
+  사용법: include post-list.html 뒤에 posts=글목록 limit=보여줄개수 를 붙여서 불러요.
+{%- endcomment -%}
+{%- assign list = include.posts -%}
+{%- if list and list.size > 0 %}
+<ul class="post-list">
+  {%- for post in list limit: include.limit %}
+  {%- assign cat_slug = post.categories | first %}
+  {%- assign cat = site.data.categories | where: "slug", cat_slug | first %}
+  <li>
+    <a class="post-item" href="{{ post.url | relative_url }}">
+      <span class="post-cat">{{ cat.name }}</span>
+      <strong class="post-title">{{ post.title }}</strong>
+      {%- if post.description %}
+      <span class="post-desc">{{ post.description }}</span>
+      {%- endif %}
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+    </a>
+  </li>
+  {%- endfor %}
+</ul>
+{%- else %}
+<p class="empty">아직 글이 없어요. 곧 알찬 정보로 채워질 예정이에요!</p>
+{%- endif %}

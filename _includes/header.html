@@ -1,0 +1,13 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="{{ '/' | relative_url }}">
+      <span class="logo-mark" aria-hidden="true">직</span>{{ site.title }}
+    </a>
+    <nav class="nav" aria-label="주제 메뉴">
+      {%- for cat in site.data.categories %}
+      {%- capture cat_path %}/{{ cat.slug }}/{% endcapture %}
+      <a href="{{ cat_path | relative_url }}"{% if page.url contains cat_path %} class="active"{% endif %}>{{ cat.name }}</a>
+      {%- endfor %}
+    </nav>
+  </div>
+</header>

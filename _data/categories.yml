@@ -1,0 +1,21 @@
+# 메뉴(카테고리) 목록
+# slug = 주소에 쓰이는 영어 이름 (폴더 이름과 같아야 해요)
+- slug: salary
+  name: 급여·세금
+  icon: "💰"
+  desc: 월급 실수령액, 4대보험, 연말정산
+
+- slug: leave
+  name: 휴가·근태
+  icon: "🏖️"
+  desc: 연차, 주휴수당, 야근·휴일수당
+
+- slug: retire
+  name: 퇴직·이직
+  icon: "🚪"
+  desc: 퇴직금, 실업급여, 이직 준비
+
+- slug: worktip
+  name: 업무 꿀팁
+  icon: "💡"
+  desc: 엑셀, 보고서, 이메일 잘 쓰는 법
