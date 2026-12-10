@@ -8,6 +8,7 @@ layout: default
 {%- capture pm_path %}/{{ post_main_id }}/{% endcapture -%}
 {%- capture pc_path %}/{{ post_main_id }}/{{ post_cat_id }}/{% endcapture -%}
 {%- capture img_fix %}src="{{ site.baseurl }}/assets/{% endcapture -%}
+{%- capture set_fix %}srcset="{{ site.baseurl }}/assets/{% endcapture -%}
 {%- capture href_fix %}href="{{ site.baseurl }}/{% endcapture -%}
 <div class="wrap">
   {% include sidebar.html main=post_main_id cat=post_cat_id %}
@@ -30,7 +31,7 @@ layout: default
       <figure class="article-cover"><img src="{{ page.image | relative_url }}" alt=""></figure>
       {%- endif %}
       <div class="article-body">
-        {{ content | replace: 'src="/assets/', img_fix | replace: 'href="/', href_fix }}
+        {{ content | replace: 'src="/assets/', img_fix | replace: 'srcset="/assets/', set_fix | replace: 'href="/', href_fix }}
       </div>
       <aside class="notice">
         이 글은 작성일 기준 법령과 공식 자료를 바탕으로 정리했어요.

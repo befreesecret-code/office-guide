@@ -11,4 +11,4 @@ thumb_text: "분개"
 
 차변이 왼쪽이고 대변이 오른쪽이다 라는 내용은 이제 암기를 하셨을텐대요 예를들어 법인카드로 주유비를 50,000원 지출했다 라는 회계업무를 표현하고 싶을때 차량유지비는 비용계정이고 비용이 증가(발생)했으므로 차변(왼쪽) 에 표기한다 등 의 원칙을 만든 것이지요 <strong>아래내용 반드시 암기가 필요합니다.</strong>
 
-<img src="/assets/uploads/ebook/journal-entry-basics-1.png?v=2" alt="분개의 개념: 차변과 대변 설명 그림 1" width="2800" height="1970" loading="lazy">
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/journal-entry-basics-1-m.png?v=1" width="1240" height="1690"><img src="/assets/uploads/ebook/journal-entry-basics-1.png?v=2" alt="분개의 개념: 차변과 대변 설명 그림 1" width="2800" height="1970" loading="lazy"></picture>

@@ -1123,6 +1123,10 @@
         if (pendingImages.has(src)) img.setAttribute('src', pendingImages.get(src).url);
         else if (src.charAt(0) === '/' && src.charAt(1) !== '/') img.setAttribute('src', siteLink(src));
       });
+      $$('source[srcset]', t.content).forEach(function (s) {   /* 휴대폰용 그림 주소도 고쳐요 */
+        var v = s.getAttribute('srcset') || '';
+        if (v.charAt(0) === '/' && v.charAt(1) !== '/') s.setAttribute('srcset', siteLink(v));
+      });
       $$('a', t.content).forEach(function (a) {
         var href = a.getAttribute('href') || '';
         if (href.charAt(0) === '/' && href.charAt(1) !== '/') a.setAttribute('href', siteLink(href));

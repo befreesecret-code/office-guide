@@ -111,6 +111,9 @@
   중요한 말은 노란 밑줄(`#f1e7c4`), 01·02·03 번호 줄, 검은 화살표. 1400px 폭 HTML 을 2배로 찍은 PNG(폭 2800). 이 모양으로 11장을 다시 그렸다.
   홈택스·4대보험 화면, 서식, 재무제표 같은 캡처 사진은 그대로 둔다. 새 설명 그림도 같은 모양으로 그린다.
 - 그림을 같은 이름으로 바꿔 올리면 브라우저가 옛 그림을 보여 준다. 글 속 주소 끝에 `?v=2`(다음엔 3…)를 붙여 바꾼다.
+- 휴대폰용 그림(사용자 요청, 2026-12): 설명 그림 11장마다 `<글이름>-N-m.png`(620px 폭 세로 배치 HTML 을 2배 → 폭 1240). 글 속에서 한 줄로
+  `<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/X-m.png?v=1" width="1240" height="H"><img src="…X.png?v=2" … width height loading="lazy"></picture>`.
+  두 그림 다 바꾸면 각각 `?v=` 를 올린다. post·page 레이아웃이 `srcset="/assets/` 에도 baseurl 을 붙이고, 관리자 미리보기(`previewHtml`)도 `source[srcset]` 주소를 고친다.
 - 계정 글은 `## 현금 {#cash}` 처럼 제목 뒤에 주소 조각을 달았다. 계정 목록 글이 `/accounting/accounts/<글>/#<id>` 로 연결한다. 바꾸지 않는다.
 - 본문 특수 모양 (style.css `.article-body` 와 관리자 미리보기 admin.css `.preview` 에 같은 모양이 있다. 하나를 고치면 둘 다 고친다):
   - 분개표: `<div class="je" markdown="1">` + 빈 줄 + `**Q.** 문제` + 표(계정|차변금액|대변금액|적요, 정렬 `|:--|--:|--:|--:|` = 적요도 오른쪽)

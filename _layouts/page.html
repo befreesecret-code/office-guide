@@ -11,9 +11,10 @@ layout: default
       <a class="admin-only admin-chip" href="{{ '/admin/' | relative_url }}#/pages/edit?path={{ page.path | uri_escape }}">✎ 이 페이지 수정</a>
     </div>
     {%- capture img_fix %}src="{{ site.baseurl }}/assets/{% endcapture -%}
+{%- capture set_fix %}srcset="{{ site.baseurl }}/assets/{% endcapture -%}
     {%- capture href_fix %}href="{{ site.baseurl }}/{% endcapture %}
     <div class="article-body">
-      {{ content | replace: 'src="/assets/', img_fix | replace: 'href="/', href_fix }}
+      {{ content | replace: 'src="/assets/', img_fix | replace: 'srcset="/assets/', set_fix | replace: 'href="/', href_fix }}
     </div>
     {%- if page.show_contact %}
     {%- assign contact_email = site.data.settings.contact_email %}
