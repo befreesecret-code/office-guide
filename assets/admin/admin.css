@@ -267,6 +267,7 @@ ul, ol { margin: 0; padding: 0; }
 .preview p:has(> img) + .cap { margin: -1em 0 1.4em; }
 .preview .qline { margin: 1.2em 0 .5em; font-weight: 700; color: var(--ink); }
 .preview .acc-kind { margin: -.3em 0 1em; font-size: 13px; font-weight: 600; color: #8a6a3a; }
+.preview .news-note { margin: 2em 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: #888; }
 .preview th strong { box-shadow: none; }
 .preview [align="right"] { text-align: right; } .preview [align="center"] { text-align: center; }
 /* 화면을 따라오는 칸은 브라우저가 따로 한 겹으로 그려요. 그 겹 안의 글자가 "전부 불투명한 바탕 위"에 있어야 또렷하게 그려져서 바탕색을 줘요. */

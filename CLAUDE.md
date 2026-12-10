@@ -1,6 +1,6 @@
 # 직장인 생활백서 (office-guide)
 
-직장인을 위한 실무 정보(회계, 뉴스) 사이트. 엑셀·급여노무·문서작성·계산기 메뉴는 사용자 요청으로 지웠다(2026-12).
+직장인을 위한 실무 정보(회계, 뉴스) 사이트. 뉴스는 클로드 API 로 매일 자동 작성. 엑셀·급여노무·문서작성·계산기 메뉴는 사용자 요청으로 지웠다(2026-12).
 목표: 콘텐츠를 채운 뒤 정식 배포 → 구글 애드센스 승인 → 광고 수익.
 
 ## 사용자에 대해
@@ -86,6 +86,14 @@
 - 정확성 최우선: 근거 법령·공식 기준 명시, 연도 기준 표시. 확실하지 않은 수치는 쓰지 않는다.
 - 쉬운 말, 표·예시 활용, 독창적인 내용 (애드센스 승인 조건).
 - 본문에 `{{` `}}` `{%` 를 그대로 쓰지 않는다 (Liquid 오류).
+
+## 뉴스 자동 글 (매일 1개)
+- `.github/workflows/daily-news.yml` 이 한국 시간 매일 06:37 에 `.github/scripts/write_news.py` 를 실행 → `_posts/` 에 글 1개를 커밋·푸시.
+  카테고리는 날짜에 따라 economy(경제)→finance(재테크)→work(직장생활)→policy(정책·제도) 순서로 돈다.
+- 클로드 API(`claude-opus-5-5`, 웹 검색) 두 번: ① 취재·초안 ② 편집장 검토(JSON) → 프로그램이 길이·주소·출처(검색에서 본 주소인지) 점검, 떨어지면 한 번 더.
+  글 끝에 "참고한 자료"와 AI 작성 안내(`<p class="news-note">`)가 붙는다. front matter 에 `auto_news: true`.
+- API 키는 깃허브 저장소 Secrets 의 `ANTHROPIC_API_KEY` (사용자가 넣음). 끄기: Actions > 매일 뉴스 글 쓰기 > Disable workflow.
+- `.github/` 는 점(.)으로 시작해 Jekyll 이 사이트에 넣지 않는다.
 
 ## 회계 메뉴 (전자책 「경리회계실무의 정석」을 옮긴 글 80개)
 - 카테고리 10개: basics·sales·bank·tax-invoice·payroll·vat·closing·accounts(계정과목 사전 45개)·industry·reports.

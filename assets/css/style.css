@@ -188,6 +188,7 @@ button, input, select, textarea { font: inherit; }
 .article-body th strong { box-shadow: none; }
 .article-body .qline { margin: 1.4em 0 .5em; font-weight: 700; color: var(--ink); }
 .article-body .acc-kind { margin: -.4em 0 1em; font-size: 13.5px; font-weight: 600; letter-spacing: .02em; color: #8a6a3a; }
+.article-body .news-note { margin: 2.4em 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; line-height: 1.7; color: #888; }
 .article-body h2 + .acc-kind { margin-top: -.3em; }
 .notice { margin-top: 48px; padding: 18px 22px; background: var(--soft); font-size: 13.5px; line-height: 1.75; color: var(--sub); }
 .related { margin-top: 72px; }

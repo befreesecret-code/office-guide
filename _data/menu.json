@@ -70,25 +70,31 @@
   {
     "id": "news",
     "name": "뉴스",
-    "desc": "직장인이 알아야 할 제도·정책 소식",
+    "desc": "직장인에게 꼭 필요한 경제·재테크·직장생활·정책 소식을 매일 아침 쉽게 풀어 드려요",
     "visible": true,
     "categories": [
       {
-        "id": "labor-news",
-        "name": "노동·고용",
-        "desc": "근로·고용 제도 변화",
+        "id": "economy",
+        "name": "경제",
+        "desc": "금리·물가·환율·경기 흐름이 내 월급과 생활에 주는 영향",
+        "visible": true
+      },
+      {
+        "id": "finance",
+        "name": "재테크",
+        "desc": "예적금·투자·연금·절세 등 월급쟁이 재테크 정보",
+        "visible": true
+      },
+      {
+        "id": "work",
+        "name": "직장생활",
+        "desc": "채용·이직·근로 환경·회사생활에 도움이 되는 소식",
         "visible": true
       },
       {
         "id": "policy",
-        "name": "세금·정책",
-        "desc": "세금과 정부 정책 소식",
-        "visible": true
-      },
-      {
-        "id": "economy",
-        "name": "경제",
-        "desc": "알아 두면 좋은 경제 소식",
+        "name": "정책·제도",
+        "desc": "세금·4대보험·노동·지원금 등 바뀌는 제도와 정책",
         "visible": true
       }
     ]
