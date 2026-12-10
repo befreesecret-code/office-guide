@@ -15,10 +15,9 @@ layout: default
 <div class="wrap">
   {% include sidebar.html main=page.main cat=page.category %}
   <main class="main">
-    <div class="crumb">
-      <a href="{{ sec_main_path | relative_url }}">{{ sec_main.name }}</a>
-      {%- if sec_cat %}<span aria-hidden="true">›</span><span>{{ sec_cat.name }}</span>{% else %}<span aria-hidden="true">›</span><span>전체보기</span>{% endif %}
-    </div>
+    {%- if sec_cat %}
+    <div class="crumb"><a href="{{ sec_main_path | relative_url }}">{{ sec_main.name }}</a></div>
+    {%- endif %}
     <h1 class="title">{% if sec_cat %}{{ sec_cat.name }}{% else %}{{ sec_main.name }}{% endif %}</h1>
     {%- assign sec_desc = sec_main.desc -%}
     {%- if sec_cat %}{% assign sec_desc = sec_cat.desc %}{% endif %}

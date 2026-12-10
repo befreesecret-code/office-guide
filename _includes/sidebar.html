@@ -5,13 +5,7 @@
 {%- assign sb_posts = site.categories[include.main] | size -%}
 {%- capture sb_main_path %}/{{ sb_main.id }}/{% endcapture -%}
 <aside class="side">
-  <div class="side-head">
-    <span class="side-kicker">CATEGORY</span>
-    <p class="side-title">{{ sb_main.name }}</p>
-    {%- if sb_main.desc != "" %}
-    <p class="side-desc">{{ sb_main.desc }}</p>
-    {%- endif %}
-  </div>
+  <p class="side-label">카테고리</p>
   <ul class="lnb">
     <li{% if include.cat == nil or include.cat == "" %} class="on"{% endif %}>
       <a href="{{ sb_main_path | relative_url }}"><span>전체보기</span><em>{{ sb_posts }}</em></a>
