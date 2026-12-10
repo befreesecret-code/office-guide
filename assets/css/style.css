@@ -254,7 +254,7 @@ button, input, select, textarea { font: inherit; }
   .lnb-mark, .lnb .on .lnb-mark { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; width: auto; height: 2px; margin: 0; transform-origin: 0 50%; transition: none; }
   .lnb-mark { opacity: 0; }
   .lnb .on .lnb-mark { opacity: 1; }
-  .lnb em { font-size: 11.5px; }
+  .lnb em { font-size: 11.5px; font-weight: 400; }   /* 글 수 숫자는 굵어지지 않게: 굵어지면 조금 넓어져서 고를 때마다 옆 메뉴가 밀려요 */
 
   .main { padding-top: 28px; }
   .title { font-size: 24px; }
@@ -326,11 +326,16 @@ body::before {
 }
 html.og-wait body::before { opacity: 1; transform: scaleX(.9); transition: transform 8s cubic-bezier(.08, .82, .17, 1), opacity .1s; }
 
-/* 선택된 메뉴가 굵어져도 옆 메뉴가 들썩이지 않게, 굵은 글자 너비만큼 자리를 미리 잡아 둬요 */
+/* 선택된 메뉴가 굵어져도 옆 메뉴가 들썩이지 않게, 자리를 미리 잡아 둬요.
+   보이는 글자가 보통 굵기일 때는 굵은 글자를, 굵을 때는 보통 굵기 글자를 안 보이게 같이 적어 둬요.
+   그러면 칸 너비가 늘 "둘 중 넓은 쪽"이라 고를 때마다 달라지지 않아요.
+   (굵은 글자가 늘 넓은 게 아니에요. 띄어쓰기는 굵을수록 좁아서, "회계 기초" 같은 이름은 굵을 때가 더 좁아요) */
 .gnb a::before, .lnb span::before {
   content: attr(data-label); display: block; height: 0; overflow: hidden; visibility: hidden;
   font-weight: 700; pointer-events: none; user-select: none;
 }
+.gnb a.on::before { font-weight: 500; }
+.lnb .on span::before { font-weight: 400; }
 
 /* 위쪽 메뉴: 마우스를 올리면 가운데서 옅은 밑줄이 퍼짐 (선택 막대가 옮겨 가는 것은 site.js) */
 .gnb a::after {

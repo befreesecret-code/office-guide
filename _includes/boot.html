@@ -6,7 +6,11 @@
   · 1초 안에 준비되지 않으면 기기 기본 글꼴로 바로 보여 주고, 그 화면에서는 글꼴을 바꾸지 않아요.
   · 글꼴 서버가 느리거나 막혀 있어도 화면이 멈추지 않아요.
   · 스크립트가 꺼져 있으면 예전 방식(<noscript>)으로 글꼴을 불러와요.
+
+  include 할 때 serif="…" 를 주면 제목 글꼴(Noto Serif KR)을 불러오는 조건을 바꿀 수 있어요. (관리자 화면이 써요)
 {%- endcomment -%}
+{%- assign og_pret = "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" -%}
+{%- assign og_serif = include.serif | default: "wght@600;700&display=swap" | prepend: "https://fonts.googleapis.com/css2?family=Noto+Serif+KR:" -%}
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,10 +20,7 @@
   (function (w, d) {
     var h = d.documentElement, c = h.classList;
     var OG = w.OG = { sys: false, css: 0, ready: false, q: [] };
-    var FONTS = [
-      'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css',
-      'https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap'
-    ];
+    var FONTS = [{{ og_pret | jsonify }}, {{ og_serif | jsonify }}];
     var LIMIT = 1000;                 /* 글꼴을 기다려 주는 가장 긴 시간 (1초) */
     var links = [], left = FONTS.length, dom = false, done = false, fontsOk = false;
 
@@ -158,6 +159,6 @@
   })(window, document);
   </script>
   <noscript>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
+    <link rel="stylesheet" href="{{ og_pret }}">
+    <link rel="stylesheet" href="{{ og_serif }}">
   </noscript>

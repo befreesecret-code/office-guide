@@ -197,11 +197,30 @@
   var veiled = [];
   var VEIL_IN = 110;                                 /* style.css 의 .v-on 시간과 같아요 */
 
+  /* 막이 다 덮일 때까지 기다려요. 정해진 시간만큼이 아니라, 브라우저가 "다 덮었어요" 할 때까지요.
+     (컴퓨터가 바쁘면 덮는 움직임이 늦게 시작해서, 시간만 믿으면 덜 덮인 채로 안쪽이 바뀌는 게 비쳐 보여요) */
+  function opaque(el) {
+    var list = null, now = 0;
+    try {
+      now = +w.getComputedStyle(el, '::after').opacity;            /* (이렇게 물어보면 덮는 움직임이 지금 시작돼요) */
+      list = el.getAnimations({ subtree: true }).filter(function (a) {
+        var ef = a.effect;
+        return ef && ef.target === el && ef.pseudoElement === '::after' && a.playState !== 'finished' && a.playState !== 'idle';
+      });
+    } catch (e) { list = null; }
+    if (list && !list.length && now >= 0.99) return Promise.resolve();   /* 이미 다 덮여 있어요 */
+    if (!list || !list.length) return later(VEIL_IN + 60);               /* 움직임을 알려 주지 않는 브라우저: 넉넉한 시간으로 */
+    return Promise.race([
+      Promise.all(list.map(function (a) { return a.finished.then(nothing, nothing); })),
+      later(600)                                                         /* 다른 탭을 보고 있어 움직임이 멈춘 때를 대비 */
+    ]);
+  }
+  function nothing() {}
   function veilIn(els) {
     veiled.forEach(function (el) { if (els.indexOf(el) < 0) el.classList.remove('v-on'); });
     els.forEach(function (el) { el.classList.add('v-on'); });
     veiled = els.slice();
-    return later(VEIL_IN + 30);
+    return Promise.all(els.map(opaque));
   }
   function veilOut() {
     veiled.forEach(function (el) { el.classList.remove('v-on'); });

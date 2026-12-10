@@ -1,15 +1,30 @@
 /* 직장인 생활백서 — 관리자 화면 디자인 */
 :root {
   --ink: #111; --text: #222; --sub: #666; --mute: #767676; --line: #e6e6e6; --soft: #f5f5f2;
+  --page: #fafaf8;       /* 화면 바탕 */
   --ok: #1d7a46; --warn: #b26a00; --err: #c0262d; --blue: #1f5fd1;
-  --sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --serif: "Noto Serif KR", "Batang", serif;
+  /* 글꼴: 웹 글꼴이 준비되면 웹 글꼴, 아니면 기기 기본 글꼴 (_includes/boot.html 과 admin.js 가 정해요) */
+  --sys-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕",
+              "Noto Sans CJK KR", "Noto Sans KR", sans-serif;
+  --sys-serif: "AppleMyungjo", "Batang", "바탕", "Noto Serif CJK KR", "NanumMyeongjo", "나눔명조", serif;
+  --sans: "Pretendard Variable", Pretendard, var(--sys-sans);
+  --serif: "Noto Serif KR", var(--sys-serif);
   --ease: cubic-bezier(.22, 1, .36, 1);
   --ease-soft: cubic-bezier(.25, .1, .25, 1);
 }
+/* 웹 글꼴이 제때 오지 않았을 때: 기기 기본 글꼴로 보여 주고, 보는 도중에는 바꾸지 않아요 */
+html.sys { --sans: var(--sys-sans); --serif: var(--sys-serif); }
+/* 새 내용을 보여 주기 전에, 안 보이는 곳에서 글꼴을 미리 준비하는 자리 (admin.js) */
+.wf { --sans: "Pretendard Variable", Pretendard, var(--sys-sans); --serif: "Noto Serif KR", var(--sys-serif); font-family: var(--sans); }
+.og-stage { position: absolute; left: 0; top: 0; width: 100%; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+/* 나중에 나올 글자(예: "새 메뉴")의 글꼴을 미리 받아 두려고 화면에 안 보이게 적어 두는 자리 */
+.warm { position: absolute; width: 0; height: 0; overflow: hidden; visibility: hidden; white-space: nowrap; pointer-events: none; }
+.warm.serif { font-weight: 700; }
+
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body { font-family: var(--sans); color: var(--text); background: #fafaf8; line-height: 1.55; -webkit-font-smoothing: antialiased; word-break: keep-all; }
+html { scrollbar-gutter: stable; }   /* 긴 화면↔짧은 화면을 오가도 스크롤 막대 때문에 화면이 옆으로 들썩이지 않게 */
+body { font-family: var(--sans); color: var(--text); background: var(--page); line-height: 1.55; -webkit-font-smoothing: antialiased; word-break: keep-all; }
 a { color: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; }
 h1, h2, h3, p { margin: 0; }
@@ -19,23 +34,42 @@ ul, ol { margin: 0; padding: 0; }
 .muted { color: var(--sub); }
 .kicker { font-size: 11px; letter-spacing: .28em; color: var(--mute); }
 
-/* ── 로딩 ── */
-.boot { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 16px; color: var(--sub); font-size: 15px; }
-.spinner { width: 28px; height: 28px; border: 2px solid #ddd; border-top-color: var(--ink); border-radius: 50%; animation: spin .8s linear infinite; }
+/* ── 덮개 ──
+   내용과 글꼴이 다 준비될 때까지 화면 전체를 가려요. 준비되면 스르르 걷혀요. (불러오는 동안에는 가운데 동그라미가 돌아요)
+   visibility: visible 은 boot.html 이 글꼴을 기다리며 <body> 를 숨기는 동안에도 덮개는 보이게 하려는 거예요. */
+.cover { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 100; display: grid; place-content: center; background: var(--page);
+  visibility: visible; opacity: 1; transition: opacity .11s ease-in; }
+.cover.off { visibility: hidden; opacity: 0; pointer-events: none; transition: opacity .3s cubic-bezier(.3, .1, .3, 1), visibility 0s linear .3s; }
+.cover .spinner { opacity: 0; animation: none; }
+.cover.busy .spinner { animation: spin .8s linear infinite, a-show 0s linear .35s forwards; }   /* 금방 끝나면 동그라미는 아예 안 보여요 */
+@keyframes a-show { to { opacity: 1; } }
+.boot { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 20px; color: var(--sub); font-size: 15px; }
+.wait { min-height: 120px; display: grid; place-content: center; }   /* 칸 안에서 답을 기다리는 자리 */
+/* 도는 동그라미는 그 뒤에 나오는 글자들보다 "위"에 그려요(z-index).
+   움직이는 것이 글자 아래에 깔리면, 도는 동안 그 뒤의 글자(예: 저장 단추 아래 목록)가 흐린 방식으로 그려졌다가 돌아와요. */
+.spinner { position: relative; z-index: 3; width: 28px; height: 28px; border: 2px solid #ddd; border-top-color: var(--ink); border-radius: 50%; animation: spin .8s linear infinite; }
 .spinner.sm { width: 14px; height: 14px; border-width: 2px; }
+.spinner.late { opacity: 0; animation: spin .8s linear infinite, a-show 0s linear .4s forwards; }   /* 답이 금방 오면 동그라미는 아예 안 보여요 */
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* ── 버튼·입력 ── */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; padding: 0 16px; border: 1px solid #cfcfcf; background: #fff; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap; }
 .btn:hover { border-color: var(--ink); }
-.btn:disabled { opacity: .45; cursor: not-allowed; }
-.btn-primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn:active { background: #f0f0ec; }
+.btn-primary { min-width: 104px; background: var(--ink); border-color: var(--ink); color: #fff; }   /* 너비: "저장 중"으로 바뀌어도 크기가 그대로이게 */
 .btn-primary:hover { background: #333; }
+.btn-primary:active { background: #000; }
 .btn-danger { color: var(--err); }
 .btn-danger:hover { border-color: var(--err); }
+/* 누를 수 없는 버튼: 글자를 흐리게(opacity) 하지 않고 색으로만 표시해요 (글자가 또렷하게 유지돼요) */
+.btn:disabled { border-color: #e2e2e2; background: #f7f7f5; color: #a3a3a3; cursor: not-allowed; }
+.btn-primary:disabled { border-color: #8d8d8d; background: #8d8d8d; color: #fff; }
+.btn:disabled .spinner { border-color: rgba(0, 0, 0, .14); border-top-color: #777; }
+.btn-primary:disabled .spinner { border-color: rgba(255, 255, 255, .35); border-top-color: #fff; }
 .btn-sm { height: 32px; padding: 0 11px; font-size: 13px; }
 .btn-block { width: 100%; }
 .btn-link { border: 0; background: none; padding: 0; height: auto; color: var(--sub); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+.btn-link:hover { color: var(--ink); }
 .field { display: block; margin-bottom: 18px; }
 .label { display: block; margin-bottom: 6px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
 .help { display: block; margin-top: 6px; font-size: 12.5px; color: var(--sub); line-height: 1.6; }
@@ -68,26 +102,31 @@ ul, ol { margin: 0; padding: 0; }
 .fine { margin-top: 18px; font-size: 12.5px; color: var(--mute); }
 
 /* ── 전체 틀 ── */
-.shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; background: linear-gradient(90deg, #fff 0 231px, var(--line) 231px 232px, transparent 232px); }
-.nav { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; background: #fff; border-right: 1px solid var(--line); }
+.shell { min-height: 100vh; padding-left: 232px; background: linear-gradient(90deg, #fff 0 231px, var(--line) 231px 232px, transparent 232px); }
+/* 왼쪽 메뉴는 화면에 "붙박이"(fixed)예요. 따라오는 방식(sticky)으로 하면 긴 화면을 맨 아래까지 내렸을 때
+   메뉴가 1픽셀도 안 되게 밀리면서 글자가 다르게 그려져요. 줄 높이도 딱 떨어지는 값(정수)이라 글자가 늘 같은 자리에 그려져요.
+   z-index: 왼쪽 메뉴를 오른쪽 내용보다 "위"에 그려요. 안에서 움직이는 것(선택 막대)이 내용 글자 아래에 깔리면,
+   움직이는 동안 그 위 글자가 흐린 방식으로 그려졌다가 돌아와요 (윈도우 ClearType). */
+.nav { position: fixed; left: 0; top: 0; bottom: 0; z-index: 10; width: 232px; display: flex; flex-direction: column; background: #fff; border-right: 1px solid var(--line); }
 .nav-brand { display: block; padding: 26px 24px 22px; border-bottom: 1px solid var(--ink); text-decoration: none; }
-.nav-title { display: block; font-family: var(--serif); font-size: 19px; font-weight: 700; color: var(--ink); }
-.nav-sub { display: block; margin-top: 4px; font-size: 10.5px; letter-spacing: .3em; color: var(--mute); }
-.nav-links { position: relative; flex: 1; overflow-y: auto; padding: 12px 0; }
-.nav-links a { position: relative; z-index: 1; display: block; padding: 10px 24px; font-size: 14.5px; color: #555; text-decoration: none; }
+.nav-title { display: block; font-family: var(--serif); font-size: 19px; line-height: 30px; font-weight: 700; color: var(--ink); }
+.nav-sub { display: block; margin-top: 4px; font-size: 10.5px; line-height: 16px; letter-spacing: .3em; color: var(--mute); }
+.nav-links { position: relative; flex: 1; overflow-y: auto; padding: 12px 0; background: #fff; }
+.nav-links a { display: block; padding: 10px 24px; font-size: 14.5px; line-height: 22px; color: #555; text-decoration: none; }
 .nav-links a:hover { color: var(--ink); }
-.nav-links a.on { color: var(--ink); font-weight: 700; }
-.nav-ind { position: absolute; left: 0; top: 0; width: 100%; height: var(--h, 0); transform: translateY(var(--y, 0)); background: #f3f3ef; border-left: 2px solid var(--ink); opacity: 0; pointer-events: none; transition: transform .55s var(--ease), height .55s var(--ease), opacity .3s var(--ease-soft); }
-.nav-ind.instant { transition: none; }
+.nav-links a.on { color: var(--ink); font-weight: 700; background: #f3f3ef; }
+/* 선택된 메뉴 왼쪽의 검은 막대: 다음 메뉴로 미끄러져 가요 (admin.js 의 moveNav).
+   글자보다 "위"에 그려요(z-index). 움직이는 것이 글자 아래에 깔리면, 움직이는 동안 그 위 글자가 흐린 방식으로 그려졌다가 돌아와요. */
+.nav-ind { position: absolute; left: 0; top: 0; z-index: 2; width: 2px; height: 0; background: var(--ink); transform-origin: 0 0; pointer-events: none; }
 .nav-links .nav-sep { height: 1px; margin: 10px 24px; background: var(--line); }
 .nav-foot { padding: 16px 24px 22px; border-top: 1px solid var(--line); display: grid; gap: 10px; font-size: 13.5px; }
 .nav-foot a { text-decoration: none; font-weight: 600; }
 .nav-foot button { justify-self: start; }
 
-.view { min-width: 0; padding: 36px 48px 80px; }
+.view { position: relative; min-width: 0; padding: 36px 48px 80px; }
 .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding-bottom: 20px; margin-bottom: 28px; border-bottom: 1px solid var(--ink); }
 .page-head h1 { font-family: var(--serif); font-size: 30px; font-weight: 700; color: var(--ink); line-height: 1.3; }
-.page-head p { margin-top: 6px; font-size: 14px; color: var(--sub); }
+.page-head p { margin-top: 6px; font-size: 14px; line-height: 22px; color: var(--sub); }   /* 줄 높이를 딱 떨어지게: 그 아래 칸들이 반 픽셀에 걸치지 않게 */
 .page-head .actions { display: flex; gap: 8px; flex: none; }
 .dirty-dot { display: inline-block; margin-left: 8px; font-size: 12.5px; font-weight: 600; color: var(--warn); vertical-align: middle; font-family: var(--sans); }
 .card { background: #fff; border: 1px solid var(--line); padding: 22px 24px; }
@@ -104,7 +143,7 @@ ul, ol { margin: 0; padding: 0; }
 .stat-label { margin-top: 6px; font-size: 13px; color: var(--sub); }
 .dash { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: start; }
 .quick { display: flex; flex-wrap: wrap; gap: 8px; }
-.deploy-line { display: flex; align-items: center; gap: 10px; font-size: 14.5px; }
+.deploy-line { display: flex; align-items: center; gap: 10px; min-height: 23px; font-size: 14.5px; }   /* 높이: 답이 오기 전에도 자리를 잡아 둬요 */
 .checklist li { list-style: none; display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: start; padding: 11px 0; border-bottom: 1px solid #f0f0ec; font-size: 14px; }
 .checklist li:last-child { border-bottom: 0; }
 .checklist .mark { width: 20px; height: 20px; display: grid; place-items: center; border: 1px solid #ccc; font-size: 12px; font-weight: 700; color: #fff; }
@@ -118,13 +157,20 @@ ul, ol { margin: 0; padding: 0; }
 .mini-list span { flex: none; color: var(--mute); font-size: 12.5px; }
 
 /* ── 표(목록) ── */
-.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+/* 거르기 줄과 "고른 글" 줄은 같은 자리에 겹쳐 있어요. 글을 고르면 그 자리에서 서로 바뀌어서, 아래 목록이 밀려 내려가지 않아요. */
+.tools { display: grid; margin-bottom: 14px; }
+.tools > * { grid-area: 1 / 1; min-width: 0; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; align-self: center; }
 .toolbar .select, .toolbar .input { width: auto; height: 38px; font-size: 14px; }
 .toolbar .input { min-width: 220px; }
-.bulk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px; margin-bottom: 12px; background: var(--ink); color: #fff; font-size: 14px; }
+.bulk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 38px; padding: 2px 14px; background: var(--ink); color: #fff; font-size: 14px; visibility: hidden; }
+.bulk b { min-width: 96px; font-variant-numeric: tabular-nums; }   /* "1개 선택됨"→"8개 선택됨"으로 바뀌어도 옆 단추가 밀리지 않게 */
+.tools.sel .bulk { visibility: visible; }
+.tools.sel .toolbar { visibility: hidden; }
 .bulk .select { width: auto; height: 34px; font-size: 13.5px; color: var(--text); }
 .bulk .btn { height: 34px; color: var(--text); }
 .bulk .btn-danger { color: var(--err); }
+.bulk .bulk-clear { margin-left: auto; }
 .table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); font-size: 14px; }
 .table th { padding: 11px 12px; text-align: left; font-size: 12.5px; font-weight: 700; color: var(--sub); border-bottom: 1px solid var(--ink); white-space: nowrap; background: #fcfcfa; }
 .table td { padding: 12px; border-bottom: 1px solid #efefeb; vertical-align: middle; }
@@ -136,6 +182,14 @@ ul, ol { margin: 0; padding: 0; }
 .table .t-actions { white-space: nowrap; text-align: right; }
 .table .t-actions .btn { margin-left: 4px; }
 .table input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--ink); }
+/* 글 목록 표는 칸 너비를 정해 둬요. 내용에 맞춰 저절로 정하게 두면, 거르거나 검색해서 줄이 바뀔 때마다 칸이 좌우로 움직여요. */
+.table-posts { table-layout: fixed; }
+.table-posts .c-check { width: 48px; }
+.table-posts .c-loc { width: 165px; }
+.table-posts .c-state { width: 118px; }
+.table-posts .c-date { width: 106px; }
+.table-posts .c-act { width: 128px; }
+.table-posts td { overflow-wrap: anywhere; }       /* 띄어쓰기 없는 긴 글자가 옆 칸으로 넘어가지 않게 */
 .empty-box { padding: 48px 20px; text-align: center; color: var(--sub); background: #fff; border: 1px dashed #d6d6d0; }
 
 /* ── 메뉴 관리 ── */
@@ -143,9 +197,11 @@ ul, ol { margin: 0; padding: 0; }
 .tree { background: #fff; border: 1px solid var(--line); padding: 10px; }
 .tree-main { position: relative; padding: 4px 0 8px; background: #fff; }
 .tree-main + .tree-main { border-top: 1px solid #eee; padding-top: 10px; }
-.tree-row { display: flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 10px; cursor: pointer; border: 1px solid transparent; }
+.tree-row { display: flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 10px; cursor: pointer; border: 1px solid transparent; background: #fff; }
 .tree-row:hover { background: #f8f8f5; }
 .tree-row.sel { border-color: var(--ink); background: #fff; }
+/* 순서를 바꾸면 줄이 새 자리로 미끄러져 가요 (admin.js 의 flip). 그때 top 값을 쓰려면 position 이 있어야 해요. */
+[data-flip] { position: relative; }
 .tree-row-main .tree-name { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--ink); }
 .tree-row-cat { margin-left: 22px; }
 .tree-row-cat .tree-name::before { content: "ㄴ"; margin-right: 8px; color: #bbb; }
@@ -156,8 +212,8 @@ ul, ol { margin: 0; padding: 0; }
 .tree-tools { display: flex; gap: 2px; }
 .tree-tools button { width: 28px; height: 28px; border: 1px solid #ddd; background: #fff; cursor: pointer; font-size: 11px; color: #555; }
 .tree-tools button:hover:not(:disabled) { border-color: var(--ink); color: var(--ink); }
-.tree-tools button:disabled { opacity: .3; cursor: default; }
-.tree-add { display: block; margin: 4px 0 0 32px; padding: 6px 10px; border: 0; background: none; font-size: 13px; font-weight: 600; color: var(--blue); cursor: pointer; }
+.tree-tools button:disabled { border-color: #eee; color: #d0d0d0; cursor: default; }
+.tree-add { display: block; margin: 4px 0 0 32px; padding: 6px 10px; border: 0; background: #fff; font-size: 13px; font-weight: 600; color: var(--blue); cursor: pointer; }
 .tree-add:hover { text-decoration: underline; }
 .tree-add-main { margin: 10px 0 2px 0; padding: 12px; width: 100%; border: 1px dashed #c9c9c3; text-align: center; font-size: 14px; }
 .panel { position: sticky; top: 20px; background: #fff; border: 1px solid var(--ink); padding: 22px 22px 18px; }
@@ -168,7 +224,9 @@ ul, ol { margin: 0; padding: 0; }
 
 /* ── 글쓰기 ── */
 .editor { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
-.title-input { width: 100%; padding: 6px 0 14px; border: 0; border-bottom: 1px solid var(--ink); background: transparent; font-family: var(--serif); font-size: 30px; font-weight: 700; color: var(--ink); }
+/* 제목 칸은 본문 글꼴이에요. 제목 글꼴(명조)은 처음 치는 글자마다 글자 조각을 새로 받아야 해서, 칠 때 글자가 늦게 뜨거든요.
+   (본문 글꼴은 시작할 때 전부 받아 둬요. 사이트에 올라간 글 제목은 그대로 명조로 보이고, 미리보기에서 볼 수 있어요) */
+.title-input { width: 100%; padding: 6px 0 14px; border: 0; border-bottom: 1px solid var(--ink); background: transparent; font-family: var(--sans); font-size: 28px; font-weight: 700; letter-spacing: -.01em; color: var(--ink); }
 .title-input:focus { outline: none; }
 .title-input::placeholder { color: #c4c4c4; }
 .tabs { display: flex; gap: 0; margin-top: 20px; border-bottom: 1px solid var(--line); }
@@ -192,7 +250,8 @@ ul, ol { margin: 0; padding: 0; }
 .preview blockquote p:last-child { margin: 0; }
 .preview img { max-width: 100%; display: block; margin: 1.4em auto; }
 .preview hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
-.side-panel { position: sticky; top: 20px; display: grid; gap: 14px; }
+/* 화면을 따라오는 칸은 브라우저가 따로 한 겹으로 그려요. 그 겹 안의 글자가 "전부 불투명한 바탕 위"에 있어야 또렷하게 그려져서 바탕색을 줘요. */
+.side-panel { position: sticky; top: 20px; display: grid; gap: 14px; background: var(--page); }
 .side-panel .card { padding: 18px 18px 4px; }
 .side-panel .card + .card { margin-top: 0; }
 .save-card { padding: 18px !important; border-color: var(--ink) !important; }
@@ -213,7 +272,8 @@ ul, ol { margin: 0; padding: 0; }
 .deploy .x { margin-left: 4px; border: 0; background: none; color: var(--mute); font-size: 18px; cursor: pointer; line-height: 1; }
 .deploy.ok { background: #14532d; }
 .deploy.err { background: var(--err); }
-.toast { position: fixed; left: 50%; top: 22px; z-index: 60; transform: translateX(-50%); padding: 12px 20px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+/* 가운데 맞춤은 margin 으로 해요. (transform 으로 맞추면 너비가 홀수일 때 반 픽셀에 걸려 글자가 흐려져요) */
+.toast { position: fixed; left: 16px; right: 16px; top: 22px; z-index: 60; width: fit-content; max-width: calc(100% - 32px); margin: 0 auto; padding: 12px 20px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.2); }
 .toast.err { background: var(--err); }
 
 /* ── 변경 기록 ── */
@@ -226,79 +286,85 @@ ul, ol { margin: 0; padding: 0; }
 /* ── 좁은 화면 ── */
 @media (max-width: 1180px) {
   .editor { grid-template-columns: minmax(0, 1fr); }
-  .side-panel { position: static; }
+  .side-panel { position: static; background: none; }
   .menu-editor { grid-template-columns: minmax(0, 1fr); }
-  .panel { position: static; }
+  .panel { position: relative; top: auto; }
   .dash { grid-template-columns: minmax(0, 1fr); }
+  .table-posts .c-loc { width: 112px; }
+  .table-posts .c-state { width: 84px; }
+}
+@media (max-width: 1100px) {
+  .table .hide-m { display: none; }                /* 좁은 화면에서는 위치·날짜 칸을 접어요 */
+  .table-posts .c-state { width: 118px; }          /* 칸이 줄어 자리가 남으니 "공개 · 추천"을 다시 한 줄로 */
 }
 @media (max-width: 860px) {
-  .shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; background: none; }
-  .nav { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--ink); }
+  .shell { padding-left: 0; background: none; }
+  .nav { position: relative; width: auto; border-right: 0; border-bottom: 1px solid var(--ink); }
   .nav-brand { padding: 16px 18px; border-bottom: 0; }
-  .nav-links { display: flex; flex: none; overflow-x: auto; padding: 0 8px; }
-  .nav-links a { flex: none; padding: 10px 10px; }
-  .nav-ind { width: var(--w, 0); height: 2px; border-left: 0; background: var(--ink); transform: translate(var(--x, 0), calc(var(--y, 0px) + var(--h, 0px) - 2px)); transition: transform .55s var(--ease), width .55s var(--ease), opacity .3s var(--ease-soft); }
+  /* 가로로 넘기는 메뉴 줄. 세로로는 1px 도 넘치면 안 돼요 (넘치면 그 위에서 화면을 위아래로 밀 때 메뉴 줄이 대신 밀려요). */
+  .nav-links { display: flex; flex: none; overflow-x: auto; overflow-y: hidden; padding: 0 8px; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { flex: none; padding: 10px 10px; text-align: center; }
+  .nav-links a.on { background: none; }
+  /* 고른 메뉴는 글자가 굵어져요. 고를 때마다 옆 메뉴가 밀리지 않게 자리를 미리 잡아 둬요:
+     보이는 글자가 보통 굵기일 때는 굵은 글자를, 굵을 때는 보통 굵기 글자를 안 보이게 같이 적어 둬요. 그러면 너비가 늘 "둘 중 넓은 쪽"이에요.
+     (굵은 글자가 늘 넓은 게 아니에요. 띄어쓰기는 굵을수록 좁아서 "글 관리" 같은 이름은 굵을 때가 더 좁아요) */
+  .nav-links a::after { content: attr(data-t); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 700; }
+  .nav-links a.on::after { font-weight: 400; }
   .nav-links .nav-sep { display: none; }
   .nav-foot { display: none; }
   .view { padding: 22px 16px 60px; }
   .page-head { flex-direction: column; align-items: flex-start; }
   .stats { grid-template-columns: repeat(2, 1fr); }
-  .table .hide-m { display: none; }
   .login-card { padding: 32px 22px; }
+}
+@media (max-width: 560px) {                        /* 휴대폰: 제목 칸이 너무 좁아지지 않게 나머지 칸과 여백을 줄여요 */
+  .table-posts th, .table-posts td { padding-left: 8px; padding-right: 8px; }
+  .table-posts .c-check { width: 36px; }
+  .table-posts .c-state { width: 64px; }
+  .table-posts .c-act { width: 118px; }
 }
 
 /* ══════════════════════════════════════════
-   움직임(모션) — 부드럽고 차분하게
+   움직임(모션)
+   원칙(사이트와 같아요): 글자는 움직이거나 흐려지지 않아요. 글자 위를 덮은 "막"과 "선", 그리고 색만 움직여요.
+   (글자를 직접 움직이거나 흐리게 하면 윈도우·화면 배율에 따라 글자가 뭉개지거나 떨려 보여요)
+   - 화면이 바뀔 때: 바뀌는 칸 위에 막을 덮고(.v-on) → 안쪽을 바꾸고 → 글꼴이 준비되면 막을 걷어요. (admin.js)
+   - 버튼·입력칸: 색과 테두리만 스르르 바뀌어요.
    ══════════════════════════════════════════ */
-@keyframes a-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes a-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes a-drop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
-@keyframes a-toast-in { from { opacity: 0; transform: translate(-50%, -14px) scale(.97); } to { opacity: 1; transform: translate(-50%, 0); } }
-@keyframes a-toast-out { from { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, -10px) scale(.98); } }
-@keyframes a-up-in { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
-@keyframes a-up-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(10px) scale(.98); } }
-
-/* 버튼·입력칸: 색과 테두리가 스르르 바뀌고, 누르면 살짝 눌려요 */
-.btn, .tree-tools button, .md-tools button, .tabs button, .tree-add, .nav-foot a, .btn-link, .deploy .x {
-  transition: background-color .3s var(--ease-soft), border-color .3s var(--ease-soft), color .3s var(--ease-soft), opacity .3s var(--ease-soft), transform .35s var(--ease), box-shadow .3s var(--ease-soft);
+.view::after, .veil::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 20;   /* 왼쪽 메뉴(10)보다도 위: 막 위에 그려지는 글자가 없게 */
+  background: var(--veil, var(--page)); opacity: 0; pointer-events: none;
+  transition: opacity .28s cubic-bezier(.3, .1, .3, 1);
 }
-.btn:active:not(:disabled), .tree-tools button:active:not(:disabled), .md-tools button:active, .tree-add-main:active, .deploy .x:active { transform: scale(.96); transition-duration: .12s; }
+.card, .panel, .tree { --veil: #fff; }         /* 흰 칸 안에서는 막도 흰색 */
+.veil:not(.panel) { position: relative; }      /* .panel 은 원래 position 이 있어요 (넓은 화면 sticky, 좁은 화면 relative) */
+.view.v-on::after, .veil.v-on::after { opacity: 1; transition-duration: .11s; transition-timing-function: ease-in; }
+.v-cut::after { transition: none !important; }
+.view.v-on { pointer-events: none; }           /* 막에 가려 안 보이는 동안에는 눌리지도 않게 */
+
+.btn, .tree-tools button, .md-tools button, .tabs button, .tree-add, .nav-foot a, .btn-link, .deploy .x {
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .3s var(--ease-soft), border-color .3s var(--ease-soft), color .3s var(--ease-soft), box-shadow .3s var(--ease-soft);
+}
+.tree-tools button:active:not(:disabled), .md-tools button:active { background: #f0f0ec; }
 .btn-primary:hover:not(:disabled) { box-shadow: 0 6px 18px rgba(0, 0, 0, .14); }
 .input, .select, .textarea { transition: border-color .3s var(--ease-soft), box-shadow .3s var(--ease-soft), background-color .3s var(--ease-soft); }
-.nav-links a { transition: color .3s var(--ease-soft); }
-.nav-brand .nav-title { transition: opacity .3s var(--ease-soft); }
-.nav-brand:hover .nav-title { opacity: .7; }
+.nav-links a { transition: color .3s var(--ease-soft), background-color .3s var(--ease-soft); }
+.nav-brand .nav-title { transition: color .3s var(--ease-soft); }
+.nav-brand:hover .nav-title { color: #555; }
 .table td { transition: background-color .25s var(--ease-soft); }
 .tree-row { transition: background-color .25s var(--ease-soft), border-color .3s var(--ease-soft); }
 .tree-row .tree-name { transition: color .3s var(--ease-soft); }
 .stat, .card, .mini-list a, .checklist .mark { transition: border-color .3s var(--ease-soft), background-color .3s var(--ease-soft), box-shadow .35s var(--ease-soft); }
 .stat:hover { border-color: #cfcfcf; box-shadow: 0 6px 20px rgba(0, 0, 0, .05); }
+.deploy { transition: background-color .5s var(--ease-soft); }
 
-/* 처음 들어올 때 */
-.login-card { animation: a-up-in .8s var(--ease) both; }
-.shell { animation: a-fade .5s var(--ease-soft) both; }
-
-/* 화면이 바뀔 때: 내용이 위로 살짝 떠오르며 차례로 나타나요 */
-.view.enter > * { animation: a-rise .6s var(--ease) both; }
-.view.enter > :nth-child(2) { animation-delay: .06s; }
-.view.enter > :nth-child(3) { animation-delay: .12s; }
-.view.enter > :nth-child(n+4) { animation-delay: .18s; }
-.view.enter .stats > * { animation: a-rise .6s var(--ease) both; }
-.view.enter .stats > :nth-child(2) { animation-delay: .1s; }
-.view.enter .stats > :nth-child(3) { animation-delay: .15s; }
-.view.enter .stats > :nth-child(4) { animation-delay: .2s; }
-
-/* 작은 상자들 */
-.bulk:not([hidden]), .draft-banner, #dirty-dot:not([hidden]) { animation: a-drop .4s var(--ease) both; }
-#write-pane, #preview-pane { animation: a-fade .4s var(--ease-soft) both; }
-.toast { animation: a-toast-in .5s var(--ease) both; }
-.toast.out { animation: a-toast-out .26s var(--ease-soft) both; }
-.deploy { animation: a-up-in .55s var(--ease) both; transition: background-color .5s var(--ease-soft); }
-.deploy.out { animation: a-up-out .26s var(--ease-soft) both; }
-.cover-preview { transition: opacity .35s var(--ease-soft); }
-details.howto[open] summary ~ * { animation: a-drop .4s var(--ease) both; }
+/* 새로 추가한 줄: 바탕색이 잠깐 물들었다가 돌아와요 (어느 줄이 생겼는지 눈에 띄게) */
+@keyframes a-fresh { from { background-color: #f3efe2; } to { background-color: #fff; } }
+.tree-row.fresh { animation: a-fresh 1s var(--ease-soft); }
 
 /* 움직임 줄이기를 켠 분께는 움직임 없이 보여 줘요 */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; transition-delay: 0s !important; }
 }

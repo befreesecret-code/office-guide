@@ -45,45 +45,211 @@
   function siteLink(path) { return CFG.baseurl + path; }
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
-  /* ── 움직임(모션) 도우미 ── */
-  var reduceMotion = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  /* ═════════ 글꼴·움직임 도우미 ═════════
+     원칙(사이트와 같아요): 글자는 움직이거나 흐려지지 않아요.
+     새 내용은 "막" 아래에서 그려 두고, 글꼴까지 준비된 다음에 막을 걷어서 보여 줘요.
+     그래서 글자가 기본 글꼴로 잠깐 보였다가 바뀌며 흔들리는 일이 없어요. */
+  var OG = window.OG || (window.OG = { sys: false, css: 0, ready: true, then: function (fn) { fn(); } });
+  var root = document.documentElement;
+  var cover = document.getElementById('cover');
   var EASE = 'cubic-bezier(.22, 1, .36, 1)';
+  var mqStill = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function still() { return !!(mqStill && mqStill.matches); }       /* "움직임 줄이기"를 켰는지 */
+  function drop(el) { if (el && el.parentNode) el.parentNode.removeChild(el); }
+  function noop() {}
+  function jump(y) { if (OG.jump) OG.jump(y); else window.scrollTo(0, y); }
   var keys = new WeakMap(), keyN = 0;
   function keyOf(o) { if (!keys.has(o)) keys.set(o, 'k' + (++keyN)); return keys.get(o); }
-  function canAnimate() { return !reduceMotion && !!Element.prototype.animate; }
+
+  /* ── 글꼴 ──
+     본문 글꼴(프리텐다드)은 글자 묶음 92조각으로 나뉘어 있고, 처음 보는 글자가 나올 때마다 브라우저가 조각을 새로 받아요.
+     받는 동안 그 글자는 다른 글꼴로 보였다가 바뀌어요. 그래서 관리자 화면은 시작할 때 조각을 전부 받고,
+     다 받은 다음에 화면을 보여 줘요. (한 번 받으면 브라우저에 저장돼서 다음부터는 바로 떠요)
+     → 화면이 보이는 동안에는 본문 글꼴이 늦게 도착해서 글자가 바뀌는 일이 아예 없어요.
+     제때 다 못 받으면 기기 글꼴로 보여 주고, 다 받은 뒤 다른 화면으로 넘어갈 때 덮개 아래에서 한 번에 바꿔요. */
+  var warming = new Set();                           /* 받는 중인 본문 글꼴 조각 */
+  var sansJob = null, sansDone = false;
+  function loadSans() {
+    if (sansJob) return sansJob;
+    var f = document.fonts, c = navigator.connection, jobs = [];
+    if (!OG.css || !f || !f.forEach) { sansDone = true; return (sansJob = Promise.resolve(true)); }   /* 웹 글꼴을 안 쓰는 화면: 기다릴 것이 없어요 */
+    if (c && c.saveData) return (sansJob = Promise.resolve(false));                                   /* 데이터 아끼기를 켠 분: 기기 글꼴로 */
+    try {
+      f.forEach(function (face) {
+        if (!/pretendard/i.test(face.family) || face.status === 'loaded') return;
+        warming.add(face);
+        jobs.push(face.load().then(function () { warming.delete(face); }, function (e) { warming.delete(face); throw e; }));
+      });
+    } catch (e) { return (sansJob = Promise.resolve(false)); }
+    sansJob = Promise.all(jobs).then(function () { sansDone = true; return true; }, function () { return false; });
+    return sansJob;
+  }
+  /* 본문 글꼴 조각을 다 받았나요? (길어도 limit 밀리초만 기다려요) */
+  function sansBy(limit) {
+    if (sansDone) return Promise.resolve(true);
+    return Promise.race([loadSans(), sleep(limit).then(function () { return sansDone; })]);
+  }
+  /* 글꼴 목록이 도착하면 바로 받기 시작해요 (그동안 깃허브에서 글·메뉴도 같이 읽어 와요).
+     페이지를 다 읽은 뒤(load)에 시작해요: 그 전에 시작하면 글꼴 서버가 느릴 때 브라우저 탭의 "불러오는 중" 표시가 계속 돌아요. */
+  OG.then(function () {
+    if (document.readyState === 'complete') loadSans();
+    else window.addEventListener('load', function () { loadSans(); });
+  });
+  /* el 안에 있는 글자들 (겹치는 글자는 한 번만) */
+  function lettersOf(el) {
+    var s = el.textContent || '';
+    $$('input, textarea', el).forEach(function (i) { s += (i.value || '') + (i.getAttribute('placeholder') || ''); });
+    return Array.from(new Set(s + 'ㄴ')).join('');     /* 'ㄴ' 은 admin.css 가 그려 넣는 글자예요 (.tree-name::before) */
+  }
+  /* el 안의 글자에 필요한 글꼴 조각을 아직 받는 중인가요? */
+  function pending(el) {
+    var f = document.fonts;
+    if (!f || !f.forEach || !OG.css || (OG.sys && !el.classList.contains('wf'))) return false;
+    void el.offsetHeight;                              /* 자리를 잡아 봐야 브라우저가 이 글자에 필요한 조각을 받기 시작해요 */
+    if (f.status !== 'loading') return false;
+    var asked = false, ahead = false;
+    f.forEach(function (face) {
+      if (face.status !== 'loading') return;
+      if (warming.has(face)) ahead = true; else asked = true;
+    });
+    if (asked) return true;                            /* 화면에 필요해서 받기 시작한 조각이 아직 오는 중 */
+    if (!ahead) return false;
+    /* 미리 받아 두는 조각만 남았어요. 그중에 이 글자에 필요한 것이 있을 때만 기다려요. */
+    try { return !f.check('16px "Pretendard Variable"', lettersOf(el)); } catch (e) { return false; }
+  }
+  /* el 안의 글자에 필요한 글꼴이 모두 준비될 때까지 기다려요 (길어도 limit 밀리초). 준비됐으면 true, 시간이 다 됐으면 false. */
+  function settled(limit, el) {
+    el = el || app;
+    if (!pending(el)) return Promise.resolve(true);
+    var f = document.fonts;
+    return new Promise(function (done) {
+      var over = false;
+      var t = setTimeout(function () { end(false); }, limit);
+      function end(v) { if (over) return; over = true; clearTimeout(t); done(v); }
+      (function wait() {
+        var ps = [];
+        f.forEach(function (face) { if (face.status === 'loading') ps.push(face.loaded.then(noop, noop)); });
+        (ps.length ? Promise.race(ps) : sleep(30)).then(function () {   /* 조각이 하나 도착할 때마다 다시 확인 */
+          if (over) return;
+          if (pending(el)) wait(); else end(true);
+        });
+      })();
+    });
+  }
+  /* 안 보이는 자리에 먼저 그려 보기 (그러면 브라우저가 그 글자에 필요한 글꼴을 받아요) */
+  function stage(html) {
+    var t = document.createElement('template'), st = document.createElement('div');
+    t.innerHTML = html;                                /* template 안에서는 그림을 내려받지 않아요 */
+    $$('img, picture, video, audio, iframe, script, style, link', t.content).forEach(drop);
+    /* 진짜 화면의 것과 헷갈리지 않게 이름표를 떼요 (특히 name 이 같으면 "하나만 고르기" 단추가 풀려요) */
+    $$('[id], [name], [for]', t.content).forEach(function (e) { e.removeAttribute('id'); e.removeAttribute('name'); e.removeAttribute('for'); });
+    st.className = 'og-stage wf';
+    st.setAttribute('aria-hidden', 'true');
+    st.appendChild(t.content);
+    document.body.appendChild(st);
+    return st;
+  }
+  /* html 에 쓰인 글자의 글꼴이 준비되면 fn 을 불러요. 이미 준비돼 있으면 그 자리에서 바로 불러요. */
+  function withFonts(html, fn, limit) {
+    if (!document.fonts || !OG.css || OG.sys) { fn(); return; }
+    var st = stage(html);
+    if (!pending(st)) { drop(st); fn(); return; }
+    settled(limit || 600, st).then(function () { drop(st); fn(); });
+  }
+  /* 나중에 나올 글자의 글꼴을 미리 받아 두는, 화면에 안 보이는 글 (serif=true 면 제목 글꼴) */
+  function warm(text, serif) { return '<span class="warm' + (serif ? ' serif' : '') + '" aria-hidden="true">' + esc(text) + '</span>'; }
+
+  /* ── 막 ── (admin.css 의 .view::after, .veil::after)
+     화면이 바뀔 때: 막을 덮고 → 안쪽을 바꾸고 → 글꼴이 준비되면 막을 걷어요. */
+  var VEIL_IN = 110;                                 /* admin.css 의 .v-on 시간과 같아요 */
+  /* 막(pseudo='::after')이나 덮개가 다 덮일 때까지 기다려요.
+     정해진 시간만큼이 아니라, 브라우저가 "다 덮었어요" 할 때까지 기다려요.
+     (컴퓨터가 바쁘면 덮는 움직임이 늦게 시작해서, 시간만 믿으면 덜 덮인 채로 안쪽이 바뀌는 게 비쳐 보여요) */
+  function opaque(el, pseudo) {
+    if (still()) return Promise.resolve();
+    var list = null, now = 0;
+    try {
+      now = +getComputedStyle(el, pseudo || null).opacity;       /* (이렇게 물어보면 덮는 움직임이 지금 시작돼요) */
+      list = el.getAnimations(pseudo ? { subtree: true } : {}).filter(function (a) {
+        var ef = a.effect;
+        return ef && ef.target === el && (ef.pseudoElement || null) === (pseudo || null) && a.playState !== 'finished' && a.playState !== 'idle';
+      });
+    } catch (e) { list = null; }
+    if (list && !list.length && now >= 0.99) return Promise.resolve();   /* 이미 다 덮여 있어요 */
+    if (!list || !list.length) return sleep(VEIL_IN + 60);               /* 움직임을 알려 주지 않는 브라우저: 넉넉한 시간으로 */
+    return Promise.race([
+      Promise.all(list.map(function (a) { return a.finished.then(noop, noop); })),
+      sleep(600)                                                 /* 화면이 가려져 있어 움직임이 멈춘 때를 대비 */
+    ]);
+  }
+  function veilIn(el) {
+    if (!el) return Promise.resolve();
+    el.classList.remove('v-cut');
+    el.classList.add('v-on');
+    return opaque(el, '::after');
+  }
+  function veilOut(el) { if (el) el.classList.remove('v-on', 'v-cut'); }
+  /* 그 자리에서 내용만 바뀔 때: 막을 한 번에 덮었다가 부드럽게 걷어요 */
+  function flash(el) {
+    if (!el || still() || el.classList.contains('v-on')) return;
+    el.classList.add('v-on', 'v-cut');
+    void el.offsetWidth;
+    el.classList.remove('v-on', 'v-cut');
+  }
+
+  /* ── 덮개 ── 화면 전체를 가려요. 불러오는 동안(spin=true)에는 가운데 동그라미가 돌아요. */
+  function coverOn(spin) {
+    if (!cover) return Promise.resolve();
+    if (spin) cover.classList.add('busy'); else cover.classList.remove('busy');
+    cover.classList.remove('off');
+    return opaque(cover);
+  }
+  function coverOff() { if (cover) { cover.classList.add('off'); cover.classList.remove('busy'); } }
+  function covered() { return !!cover && !cover.classList.contains('off'); }
+  /* 다 그린 화면을 보여 주기: 글꼴이 준비되면 덮개를 걷어요.
+     글꼴이 너무 늦으면 기기 글꼴로 보여 줘요 (보는 도중에 글자가 바뀌지 않게). */
+  var showSeq = 0;
+  var FONT_BY = 3000;                                /* 화면을 연 지 3초까지는 글꼴을 기다려 줘요 (그동안 덮개에 동그라미가 돌아요) */
+  function showApp() {
+    var my = ++showSeq;
+    OG.then(function () {
+      var now = window.performance && performance.now ? performance.now() : FONT_BY;
+      var limit = Math.max(1200, FONT_BY - now);
+      Promise.all([settled(limit, app), OG.sys ? true : sansBy(limit)]).then(function (r) {
+        if (my !== showSeq) return;
+        if (!(r[0] && r[1]) && !OG.sys) { OG.sys = true; root.classList.add('sys'); }
+        moveNav(true);
+        coverOff();
+      });
+    });
+  }
+  /* 기기 글꼴로 보고 있었다면: 웹 글꼴이 그사이 다 준비됐는지 확인해요 (됐으면 다음 화면부터 웹 글꼴로 바꿔요) */
+  function fontsArrived() {
+    if (!OG.sys || !OG.css || !document.fonts || !sansDone) return false;
+    var st = stage(app.innerHTML), ok = !pending(st);
+    drop(st);
+    return ok;
+  }
+
   /* 목록 순서가 바뀌면 줄이 새 자리로 미끄러져 가요 (data-flip 이름표로 같은 줄을 찾아요).
+     transform 이 아니라 top 으로 옮겨요: 글자가 한 픽셀씩 또렷하게 움직이고, 흐려지지 않아요.
      묶음 안의 줄은 묶음 기준 위치만 따져서, 묶음이 통째로 움직일 때 두 번 움직이지 않게 해요. */
   function flip(container, draw) {
     function group(el) { var a = el.parentElement && el.parentElement.closest('[data-flip]'); return a && container.contains(a) ? a : null; }
     function pos(el) { var g = group(el), t = el.getBoundingClientRect().top; return g ? t - g.getBoundingClientRect().top : t; }
     var before = new Map();
-    if (container && canAnimate()) $$('[data-flip]', container).forEach(function (el) { before.set(el.getAttribute('data-flip'), pos(el)); });
+    if (container && !still() && Element.prototype.animate) $$('[data-flip]', container).forEach(function (el) { before.set(el.getAttribute('data-flip'), pos(el)); });
     draw();
     if (!before.size) return;
     $$('[data-flip]', container).forEach(function (el) {
       var k = el.getAttribute('data-flip');
       if (before.has(k)) {
-        var dy = before.get(k) - pos(el);
-        if (Math.abs(dy) > 1) el.animate([{ transform: 'translateY(' + dy + 'px)' }, { transform: 'none' }], { duration: 520, easing: EASE });
-      } else {
-        var g = group(el);
-        if (g && !before.has(g.getAttribute('data-flip'))) return;
-        el.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 460, easing: EASE });
+        var dy = Math.round(before.get(k) - pos(el));
+        if (Math.abs(dy) > 1) el.animate([{ top: dy + 'px' }, { top: '0px' }], { duration: 420, easing: EASE });
+      } else if (el.classList.contains('tree-row')) {
+        el.classList.add('fresh');                   /* 새로 생긴 줄: 바탕색이 잠깐 물들었다 돌아와요 */
       }
     });
-  }
-  function softIn(el, dx) {
-    if (el && canAnimate()) el.animate([{ opacity: 0, transform: 'translateX(' + (dx || 8) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: EASE });
-  }
-  /* 숫자가 0부터 부드럽게 올라가요 */
-  function countUp(el, to) {
-    if (!canAnimate() || !to) { el.textContent = to; return; }
-    var t0 = performance.now(), d = 800;
-    (function f(t) {
-      var p = Math.min(1, Math.max(0, (t - t0) / d));
-      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(f);
-    })(t0);
   }
 
   function AppError(message, status, raw) { this.message = message; this.status = status; this.raw = raw; }
@@ -348,22 +514,25 @@
   }
 
   /* ── 사이트 반영 상태 지켜보기 ── */
-  var deployTimer = null, deployKick = null;
-  function hideSoft(el, after) {
-    if (!el || el.hidden) return;
-    el.classList.add('out');
-    clearTimeout(el._hideT);
-    el._hideT = setTimeout(function () { el.hidden = true; el.classList.remove('out'); if (after) after(); }, reduceMotion ? 0 : 260);
-  }
+  var deployTimer = null, deployKick = null, deploySeq = 0;
   function setDeploy(kind, text, extra) {
-    var el = $('#deploy');
-    if (!el) return;
-    clearTimeout(el._hideT);
-    el.hidden = false;
-    el.className = 'deploy' + (kind === 'ok' ? ' ok' : kind === 'err' ? ' err' : '');
-    el.innerHTML = (kind === 'wait' ? '<div class="spinner sm"></div>' : '') + '<span>' + text + '</span>' + (extra || '') +
-      '<button class="x" type="button" aria-label="닫기" data-close-deploy>×</button>';
-    $('[data-close-deploy]', el).onclick = function () { clearInterval(deployTimer); clearTimeout(deployKick); hideSoft(el); };
+    if (!$('#deploy')) return;
+    var my = ++deploySeq;
+    withFonts('<span>' + text + '</span>' + (extra || ''), function () {
+      var el = $('#deploy');
+      if (!el || my !== deploySeq) return;
+      if (!el.hidden && el.getAttribute('data-kind') === kind && $('.deploy-text', el)) {
+        /* 같은 상태에서 글자(초)만 바뀔 때는 글자만 바꿔요. 통째로 다시 그리면 도는 동그라미가 5초마다 툭 끊겨요. */
+        $('.deploy-text', el).innerHTML = text;
+        return;
+      }
+      el.hidden = false;
+      el.setAttribute('data-kind', kind);
+      el.className = 'deploy' + (kind === 'ok' ? ' ok' : kind === 'err' ? ' err' : '');
+      el.innerHTML = (kind === 'wait' ? '<div class="spinner sm"></div>' : '') + '<span class="deploy-text">' + text + '</span>' + (extra || '') +
+        '<button class="x" type="button" aria-label="닫기" data-close-deploy>×</button>';
+      $('[data-close-deploy]', el).onclick = function () { deploySeq++; clearInterval(deployTimer); clearTimeout(deployKick); el.hidden = true; };
+    });
   }
   function watchDeploy(sha) {
     var started = Date.now();
@@ -403,23 +572,39 @@
     deployKick = setTimeout(tick, 1500);
   }
 
+  var toastSeq = 0, toastTimer = null;
   function toast(msg, isErr) {
-    var el = $('#toast');
-    if (!el) { alert(msg); return; }
-    el.textContent = msg;
-    el.className = 'toast' + (isErr ? ' err' : '');
-    clearTimeout(el._hideT);
-    el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
-    el.hidden = false;
-    clearTimeout(toast.t);
-    toast.t = setTimeout(function () { hideSoft(el); }, isErr ? 6000 : 2600);
+    if (!$('#toast')) { alert(msg); return; }
+    var my = ++toastSeq;
+    withFonts(esc(msg), function () {
+      var el = $('#toast');
+      if (!el || my !== toastSeq) return;
+      el.textContent = msg;
+      el.className = 'toast' + (isErr ? ' err' : '');
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.hidden = true; }, isErr ? 6000 : 2600);
+    });
   }
+  /* 일하는 동안 버튼을 잠그고 도는 동그라미를 보여 줘요. 버튼 크기는 그대로 둬요 (옆에 있는 것들이 밀리지 않게). */
   async function busy(btn, label, fn) {
-    var old = btn ? btn.innerHTML : '';
-    if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner sm"></span> ' + esc(label); }
+    var old, oldWidth, oldLabel;
+    if (btn) {
+      old = btn.innerHTML; oldWidth = btn.style.width; oldLabel = btn.getAttribute('aria-label');
+      btn.style.width = btn.getBoundingClientRect().width + 'px';
+      btn.disabled = true;
+      btn.setAttribute('aria-label', label);
+      btn.innerHTML = '<span class="spinner sm"></span> ' + esc(label);
+      if (btn.scrollWidth > btn.clientWidth) btn.innerHTML = '<span class="spinner sm"></span>';   /* 글자까지 넣기엔 좁으면 동그라미만 */
+    }
     try { return await fn(); }
     catch (e) { toast(e.message || String(e), true); console.error(e); }
-    finally { if (btn) { btn.disabled = false; btn.innerHTML = old; } }
+    finally {
+      if (btn) {
+        btn.disabled = false; btn.innerHTML = old; btn.style.width = oldWidth;
+        if (oldLabel == null) btn.removeAttribute('aria-label'); else btn.setAttribute('aria-label', oldLabel);
+      }
+    }
   }
   function setDirty(v) {
     state.dirty = !!v;
@@ -432,8 +617,11 @@
   });
 
   /* ═════════ 로그인 ═════════ */
+  var loggingIn = false;
   function viewLogin(errMsg) {
     var tokenUrl = 'https://github.com/settings/personal-access-tokens/new';
+    state.ready = false;
+    loggingIn = false;
     app.innerHTML =
       '<main class="login"><div class="login-card">' +
       '<p class="kicker">ADMIN</p>' +
@@ -457,19 +645,22 @@
     $('#login-form').onsubmit = async function (e) {
       e.preventDefault();
       var t = $('#token').value.trim();
-      if (!t) return;
+      if (!t || loggingIn) return;
+      loggingIn = true;
       try { localStorage.setItem(TOKEN_KEY, t); } catch (err) { /* 무시 */ }
-      var btn = $('#login-form button');
-      btn.disabled = true; btn.textContent = '확인하는 중…';
+      /* 확인하는 동안은 덮개(도는 동그라미)로 가려요. 맞으면 그대로 관리자 화면이 열리고, 틀리면 안내와 함께 다시 보여요. */
+      await coverOn(true);
       try {
         await gh.req('GET', repo(''));
       } catch (err) {
-        localStorage.removeItem(TOKEN_KEY);
+        try { localStorage.removeItem(TOKEN_KEY); } catch (err2) { /* 무시 */ }
         viewLogin(err.message);
         return;
       }
+      loggingIn = false;
       boot();
     };
+    showApp();
   }
 
   /* ═════════ 전체 틀 + 화면 이동 ═════════ */
@@ -483,43 +674,68 @@
       '<div class="shell">' +
       '<aside class="nav">' +
       '<a class="nav-brand" href="#/"><span class="nav-title">' + esc(state.settings.title || CFG.siteTitle) + '</span><span class="nav-sub">ADMIN</span></a>' +
-      '<nav class="nav-links"><span class="nav-ind" id="nav-ind" aria-hidden="true"></span>' + NAV.map(function (n) {
-        return n[0] === 'sep' ? '<div class="nav-sep"></div>' : '<a href="#' + n[0] + '" data-nav="' + n[0] + '">' + n[1] + '</a>';
+      '<nav class="nav-links" aria-label="관리자 메뉴"><span class="nav-ind" id="nav-ind" aria-hidden="true"></span>' + NAV.map(function (n) {
+        /* data-t: 좁은 화면에서 메뉴 너비를 미리 잡아 두는 데 써요 (고른 메뉴가 굵어져도 옆 메뉴가 밀리지 않게, admin.css) */
+        return n[0] === 'sep' ? '<div class="nav-sep"></div>' : '<a href="#' + n[0] + '" data-nav="' + n[0] + '" data-t="' + esc(n[1]) + '">' + n[1] + '</a>';
       }).join('') + '</nav>' +
       '<div class="nav-foot"><a href="' + esc(siteLink('/')) + '" target="_blank">내 사이트 보기 ↗</a>' +
       '<button class="btn-link" type="button" id="logout">로그아웃</button></div>' +
       '</aside>' +
       '<main class="view" id="view"></main></div>' +
-      '<div class="deploy" id="deploy" hidden></div><div class="toast" id="toast" hidden></div>';
+      '<div class="deploy" id="deploy" role="status" hidden></div><div class="toast" id="toast" role="status" hidden></div>';
+    navAt = '';
     /* 글꼴이 늦게 들어오거나 화면 크기가 바뀌면 선택 표시도 따라가요 */
     if (window.ResizeObserver) {
-      var ro = new ResizeObserver(function () { moveNav(); });
+      var ro = new ResizeObserver(function () { moveNav(true); });
       $$('.nav-links, .nav-links a').forEach(function (e) { ro.observe(e); });
     }
-    $('#logout').onclick = function () {
+    $('#logout').onclick = async function () {
       if (state.dirty && !confirm('저장하지 않은 내용이 있어요. 그래도 로그아웃할까요?')) return;
       setDirty(false);
-      localStorage.removeItem(TOKEN_KEY);
+      try { localStorage.removeItem(TOKEN_KEY); } catch (e) { /* 무시 */ }
+      state.ready = false;
+      await coverOn(false);
       location.hash = '';
       viewLogin();
     };
   }
 
-  var navPlaced = false;
-  function moveNav() {
+  /* 고른 메뉴 표시(검은 막대)를 지금 고른 메뉴 자리로 옮겨요.
+     막대의 진짜 자리(left·top·크기)는 한 번에 바꾸고, 예전 자리에서 미끄러져 오는 것처럼 보이게만 해요.
+     막대에는 글자가 없어서 이렇게 움직여도 글자가 흐려지지 않아요. instant=true 면 움직임 없이 바로 옮겨요. */
+  var navAnim = null, navAt = '';
+  function moveNav(instant) {
     var ind = $('#nav-ind'), a = $('.nav-links a.on');
     if (!ind) return;
-    if (!a) { ind.style.opacity = '0'; return; }
-    ind.classList.toggle('instant', !navPlaced);
-    ind.style.opacity = '1';
+    if (!a) {
+      if (navAnim) navAnim.cancel();
+      ind.style.width = ind.style.height = '0px';
+      navAt = '';
+      return;
+    }
     var box = ind.parentNode, r = a.getBoundingClientRect(), pr = box.getBoundingClientRect();
-    ind.style.setProperty('--y', (r.top - pr.top - box.clientTop + box.scrollTop) + 'px');
-    ind.style.setProperty('--h', r.height + 'px');
-    ind.style.setProperty('--x', (r.left - pr.left - box.clientLeft + box.scrollLeft) + 'px');
-    ind.style.setProperty('--w', r.width + 'px');
-    if (!navPlaced) { void ind.offsetWidth; navPlaced = true; requestAnimationFrame(function () { ind.classList.remove('instant'); }); }
+    var x = r.left - pr.left - box.clientLeft + box.scrollLeft, y = r.top - pr.top - box.clientTop + box.scrollTop;
+    var row = getComputedStyle(box).display === 'flex';       /* 휴대폰: 메뉴가 가로 한 줄이라, 막대를 글자 아래 밑줄로 */
+    var to = row ? [x, y + r.height - 2, r.width, 2] : [0, y, 2, r.height];
+    var at = (row ? 'r' : 'c') + to.map(function (n) { return n.toFixed(2); }).join(',');
+    if (at === navAt) return;
+    /* 지금 화면에 보이는 막대 자리 (움직이는 중이면 그 중간 자리) */
+    var from = navAt && navAt.charAt(0) === at.charAt(0) && !instant && !still() && ind.animate ? ind.getBoundingClientRect() : null;
+    if (navAnim) navAnim.cancel();
+    ind.style.left = to[0] + 'px'; ind.style.top = to[1] + 'px'; ind.style.width = to[2] + 'px'; ind.style.height = to[3] + 'px';
+    navAt = at;
+    if (row && OG.show) OG.show(box, a, !!from);
+    if (!from) return;
+    var now = ind.getBoundingClientRect();
+    if (!(now.width > 0 && now.height > 0 && from.width > 0 && from.height > 0)) return;
+    var an = ind.animate([
+      { transform: 'translate(' + (from.left - now.left) + 'px,' + (from.top - now.top) + 'px) scale(' + (from.width / now.width) + ',' + (from.height / now.height) + ')' },
+      { transform: 'translate(0px,0px) scale(1,1)' }
+    ], { duration: 360, easing: EASE });
+    navAnim = an;
+    an.onfinish = an.oncancel = function () { if (navAnim === an) navAnim = null; };
   }
-  window.addEventListener('resize', debounce(function () { navPlaced = false; moveNav(); }, 120));
+  window.addEventListener('resize', debounce(function () { moveNav(true); }, 120));
 
   var ROUTES = {
     '/': viewDashboard,
@@ -536,6 +752,18 @@
   };
   var currentHash = null, skipNextHash = false;
   var routeSeq = 0;
+  /* 왼쪽 메뉴에서 지금 화면에 해당하는 것을 골라 표시해요 (예: /posts/edit → "글 관리") */
+  function markNav(path) {
+    var keys = NAV.filter(function (n) { return n[0] !== 'sep'; }).map(function (n) { return n[0]; });
+    var active = keys.indexOf(path) !== -1 ? path : keys.filter(function (k) { return k !== '/' && path.indexOf(k + '/') === 0; }).sort(function (a, b) { return b.length - a.length; })[0];
+    $$('[data-nav]').forEach(function (a) {
+      var on = a.getAttribute('data-nav') === active;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+  /* 화면 바꾸기: 막을 덮고 → 새 화면을 그리고 → 글꼴이 준비되면 막을 걷어요.
+     메뉴의 선택 표시는 누른 즉시 움직이고, 새 화면은 누른 지 0.15초쯤 뒤부터 보여요. */
   async function route() {
     if (!state.ready) return;
     if (skipNextHash) { skipNextHash = false; return; }
@@ -551,47 +779,67 @@
     currentHash = '#' + hash;
     var parts = hash.split('?');
     var path = parts[0], q = new URLSearchParams(parts[1] || '');
-    var navKeys = NAV.filter(function (n) { return n[0] !== 'sep'; }).map(function (n) { return n[0]; });
-    var activeNav = navKeys.indexOf(path) !== -1 ? path : navKeys.filter(function (k) { return k !== '/' && path.indexOf(k + '/') === 0; }).sort(function (a, b) { return b.length - a.length; })[0];
-    $$('[data-nav]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-nav') === activeNav); });
-    moveNav();
+    var view = $('#view');
+    var mySeq = ++routeSeq;
+    var first = covered();                      /* 덮개 아래에서 그리는 첫 화면 (막이 필요 없어요) */
+    markNav(path);
+    moveNav(first);
     window.onkeydown = null;
     state.flushDraft = null;
-    var view = $('#view');
     view.onclick = view.oninput = view.onchange = null;
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter');
-    clearTimeout(route.t);
-    var mySeq = ++routeSeq;
-    var fn = ROUTES[path];
-    /* 등장 효과는 화면을 처음 그린 직후부터 0.9초만 (불러오기를 기다리는 동안 다시 움직이지 않게) */
-    route.t = setTimeout(function () { if (routeSeq === mySeq) view.classList.remove('enter'); }, 900);
-    if (!fn) { view.innerHTML = '<div class="empty-box">없는 화면이에요. <a href="#/">대시보드로</a></div>'; return; }
-    try { await fn(view, q); }
-    catch (e) {
+
+    /* 기기 글꼴로 보고 있었는데 웹 글꼴이 다 도착했으면, 이번에 화면 전체를 가리고 한 번에 바꿔요 */
+    var upgrade = !first && fontsArrived();
+    if (upgrade) await coverOn(false);
+    else if (!first) await veilIn(view);
+    if (mySeq !== routeSeq) return;             /* 기다리는 사이에 다른 화면으로 또 옮겼어요 */
+    if (upgrade) { OG.sys = false; root.classList.remove('sys'); }
+    jump(0);
+    draw(view, path, q, mySeq);
+    if (first || upgrade) { veilOut(view); showApp(); return; }
+    await settled(700, view);
+    if (mySeq !== routeSeq) return;
+    veilOut(view);
+  }
+  function draw(view, path, q, mySeq) {
+    function fail(e) {
       console.error(e);
       if (routeSeq === mySeq) view.innerHTML = '<p class="alert alert-error">' + esc(e.message || String(e)) + '</p>';
     }
+    var fn = ROUTES[path];
+    if (!fn) { view.innerHTML = '<div class="empty-box">없는 화면이에요. <a href="#/">대시보드로</a></div>'; return; }
+    try {
+      var p = fn(view, q);                      /* 화면을 바로 그려요. 깃허브에 더 물어봐야 하는 부분은 답이 오면 채워져요. */
+      if (p && p.then) p.then(null, fail);
+    } catch (e) { fail(e); }
   }
   function go(hash) { setDirty(false); location.hash = hash; }
+  /* 화면을 바꾸다가 생각지 못한 문제가 생겨도 화면이 가려진 채로 멈추지 않게 */
+  function routeSafe() {
+    return route().then(null, function (e) {
+      console.error(e);
+      veilOut($('#view'));
+      if (covered()) showApp();
+    });
+  }
 
   async function boot() {
     if (!gh.token()) { viewLogin(); return; }
-    app.innerHTML = '<div class="boot"><div class="spinner"></div><p>사이트 정보를 불러오는 중이에요…</p></div>';
+    coverOn(true);
     try {
       await loadAll();
     } catch (e) {
-      if (e.status === 401 || e.status === 404) { localStorage.removeItem(TOKEN_KEY); viewLogin(e.message); return; }
-      app.innerHTML = '<div class="boot"><p class="alert alert-error">' + esc(e.message || String(e)) + '</p><button class="btn" onclick="location.reload()">다시 시도</button></div>';
+      if (e.status === 401 || e.status === 404) { try { localStorage.removeItem(TOKEN_KEY); } catch (e2) { /* 무시 */ } viewLogin(e.message); return; }
+      app.innerHTML = '<div class="boot"><p class="alert alert-error">' + esc(e.message || String(e)) + '</p><button class="btn" type="button" onclick="location.reload()">다시 시도</button></div>';
+      showApp();
       return;
     }
     state.ready = true;
-    navPlaced = false;
     renderShell();
     currentHash = null;
-    route();
+    routeSafe();
   }
-  window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange', routeSafe);
 
   function pageHead(title, desc, actions, showDirty) {
     return '<div class="page-head"><div><h1>' + esc(title) +
@@ -630,7 +878,7 @@
           (c[3] && !c[0] ? '<a href="' + c[3] + '">' + c[4] + ' →</a>' : '<span></span>') + '</li>';
       }).join('') + '</ul></div>' +
       '</div><div>' +
-      '<div class="card"><p class="card-title">사이트 반영 상태</p><div class="deploy-line" id="dash-deploy"><span class="spinner sm"></span> 확인하는 중…</div></div>' +
+      '<div class="card"><p class="card-title">사이트 반영 상태</p><div class="deploy-line veil" id="dash-deploy"><span class="spinner sm late" role="status" aria-label="확인하는 중"></span></div></div>' +
       '<div class="card"><p class="card-title">최근 글</p>' +
       (state.posts.length ? '<ul class="mini-list">' + state.posts.slice(0, 6).map(function (p) {
         return '<li><a href="#/posts/edit?path=' + encodeURIComponent(p.path) + '">' + esc(p.fm.title || postSlug(p.path)) + '</a><span>' + (isPublished(p) ? '' : '비공개 · ') + fmtDate(postDate(p)) + '</span></li>';
@@ -640,22 +888,24 @@
       '<a class="btn btn-sm" href="#/settings">사이트 설정</a><a class="btn btn-sm" href="#/seo">검색·광고</a></div></div>' +
       '</div></div>';
     function stat(n, label) { return '<div class="stat"><div class="stat-num">' + n + '</div><div class="stat-label">' + label + '</div></div>'; }
-    $$('.stat-num', view).forEach(function (el) { countUp(el, Number(el.textContent) || 0); });
-    var mySeq = routeSeq;
+    /* 반영 상태는 깃허브에 물어본 답이 오면 그 줄에 부드럽게 나타나요 */
+    var mySeq = routeSeq, line;
     try {
       var b = await gh.req('GET', repo('/pages/builds/latest'));
-      if (mySeq !== routeSeq) return;
-      var el = $('#dash-deploy');
-      if (!el) return;
       var when = b.updated_at || b.created_at;
       var map = { built: '✓ 최신 내용이 사이트에 반영되어 있어요', building: '사이트를 만드는 중이에요…', queued: '곧 사이트를 만들기 시작해요…', errored: '마지막 반영에 실패했어요' };
-      el.innerHTML = (b.status === 'building' || b.status === 'queued' ? '<span class="spinner sm"></span> ' : '') +
+      line = (b.status === 'building' || b.status === 'queued' ? '<span class="spinner sm"></span> ' : '') +
         esc(map[b.status] || b.status) + (when ? ' <span class="muted">· ' + ago(new Date(when)) + '</span>' : '');
     } catch (e) {
-      if (mySeq !== routeSeq) return;
-      var el2 = $('#dash-deploy');
-      if (el2) el2.innerHTML = '<span class="muted">반영 상태를 볼 수 없어요. (토큰에 Pages 읽기 권한을 주면 보여요)</span>';
+      line = '<span class="muted">반영 상태를 볼 수 없어요. (토큰에 Pages 읽기 권한을 주면 보여요)</span>';
     }
+    if (mySeq !== routeSeq) return;
+    withFonts(line, function () {
+      var el = $('#dash-deploy');
+      if (mySeq !== routeSeq || !el) return;
+      el.innerHTML = line;
+      flash(el);
+    });
   }
 
   /* ═════════ 글 관리 ═════════ */
@@ -686,20 +936,35 @@
           }).join('');
       }).join('');
     }
+    /* 화면 전체 그리기 (처음 열 때, 글을 옮기거나 지운 뒤) */
     function render() {
-      var list = filtered();
       view.innerHTML = pageHead('글 관리', '전체 ' + state.posts.length + '개 · 글을 고치거나, 지우거나, 다른 카테고리로 옮길 수 있어요.',
         '<a class="btn btn-primary" href="#/posts/new">＋ 새 글 쓰기</a>') +
+        /* 거르기 줄과 "고른 글" 줄은 같은 자리에 겹쳐 있어요. 글을 고르면 그 자리에서 서로 바뀌어서 아래 목록이 밀리지 않아요. */
+        '<div class="tools" id="tools">' +
         '<div class="toolbar">' +
         '<select class="select" id="f-loc" aria-label="메뉴로 거르기">' + locFilterOptions() + '</select>' +
         '<select class="select" id="f-status" aria-label="공개 여부로 거르기"><option value="">공개·비공개 모두</option><option value="pub"' + (postFilter.status === 'pub' ? ' selected' : '') + '>공개만</option><option value="priv"' + (postFilter.status === 'priv' ? ' selected' : '') + '>비공개만</option></select>' +
-        '<input class="input" id="f-q" placeholder="제목·내용 검색" value="' + esc(postFilter.q) + '">' +
+        '<input class="input" id="f-q" placeholder="제목·내용 검색" aria-label="제목·내용 검색" value="' + esc(postFilter.q) + '">' +
         '</div>' +
-        '<div class="bulk" id="bulk" hidden><b id="bulk-n"></b>' +
-        '<select class="select" id="bulk-loc"><option value="">옮길 곳 고르기</option>' + locationOptions('') + '</select>' +
-        '<button class="btn btn-sm" data-act="bulk-move">카테고리 옮기기</button>' +
-        '<button class="btn btn-sm btn-danger" data-act="bulk-delete">지우기</button></div>' +
-        (list.length ? '<table class="table"><thead><tr><th style="width:34px"><input type="checkbox" id="check-all" aria-label="모두 선택"></th><th>제목</th><th class="hide-m">위치</th><th>상태</th><th class="hide-m">날짜</th><th></th></tr></thead><tbody>' +
+        '<div class="bulk" id="bulk"><b id="bulk-n"></b>' +
+        '<select class="select" id="bulk-loc" aria-label="옮길 곳"><option value="">옮길 곳 고르기</option>' + locationOptions('') + '</select>' +
+        '<button class="btn btn-sm" type="button" data-act="bulk-move">카테고리 옮기기</button>' +
+        '<button class="btn btn-sm btn-danger" type="button" data-act="bulk-delete">지우기</button>' +
+        '<button class="btn btn-sm bulk-clear" type="button" data-act="bulk-clear">선택 풀기</button></div>' +
+        '</div>' +
+        '<div id="post-list"></div>';
+      $('#f-loc').onchange = function () { postFilter.loc = this.value; selected.clear(); renderList(); };
+      $('#f-status').onchange = function () { postFilter.status = this.value; selected.clear(); renderList(); };
+      $('#f-q').oninput = debounce(function () { var f = $('#f-q'); if (!f) return; postFilter.q = f.value; selected.clear(); renderList(); }, 250);
+      renderList();
+    }
+    /* 목록만 다시 그리기 (거르기·검색을 바꿀 때: 거르기 줄은 그대로라 치던 글자와 고른 칸이 유지돼요) */
+    function renderList() {
+      var list = filtered(), box = $('#post-list');
+      if (!box) return;
+      /* 칸 너비는 admin.css 의 .table-posts 가 정해요 (거르거나 검색해서 줄이 바뀌어도 칸이 좌우로 움직이지 않게) */
+      box.innerHTML = list.length ? '<table class="table table-posts"><thead><tr><th class="c-check"><input type="checkbox" id="check-all" aria-label="모두 선택"></th><th>제목</th><th class="hide-m c-loc">위치</th><th class="c-state">상태</th><th class="hide-m c-date">날짜</th><th class="c-act"></th></tr></thead><tbody>' +
           list.map(function (p) {
             var loc = locLabel(p);
             return '<tr><td><input type="checkbox" data-sel="' + esc(p.path) + '" aria-label="' + esc(p.fm.title || postSlug(p.path)) + ' 선택"' + (selected.has(p.path) ? ' checked' : '') + '></td>' +
@@ -710,19 +975,16 @@
               '<td class="t-actions">' + (isPublished(p) && loc ? '<a class="btn btn-sm" href="' + esc(postUrl(p)) + '" target="_blank">보기</a>' : '') +
               '<a class="btn btn-sm" href="#/posts/edit?path=' + encodeURIComponent(p.path) + '">수정</a></td></tr>';
           }).join('') + '</tbody></table>'
-          : '<div class="empty-box">' + (state.posts.length ? '조건에 맞는 글이 없어요.' : '아직 글이 없어요. <a href="#/posts/new">첫 글을 써 보세요 →</a>') + '</div>');
-      updateBulk();
-      $('#f-loc').onchange = function () { postFilter.loc = this.value; selected.clear(); render(); };
-      $('#f-status').onchange = function () { postFilter.status = this.value; selected.clear(); render(); };
-      $('#f-q').oninput = debounce(function () { postFilter.q = $('#f-q').value; var pos = $('#f-q').selectionStart; render(); var f = $('#f-q'); f.focus(); f.setSelectionRange(pos, pos); }, 250);
+          : '<div class="empty-box">' + (state.posts.length ? '조건에 맞는 글이 없어요.' : '아직 글이 없어요. <a href="#/posts/new">첫 글을 써 보세요 →</a>') + '</div>';
       var all = $('#check-all');
       if (all) all.onchange = function () { list.forEach(function (p) { if (all.checked) selected.add(p.path); else selected.delete(p.path); }); $$('[data-sel]').forEach(function (c) { c.checked = all.checked; }); updateBulk(); };
+      updateBulk();
     }
     function updateBulk() {
-      var bar = $('#bulk');
-      if (!bar) return;
-      bar.hidden = selected.size === 0;
-      $('#bulk-n').textContent = selected.size + '개 선택됨';
+      var tools = $('#tools');
+      if (!tools) return;
+      tools.classList.toggle('sel', selected.size > 0);
+      if (selected.size) $('#bulk-n').textContent = selected.size + '개 선택됨';
     }
     view.onchange = function (e) {
       var p = e.target.getAttribute && e.target.getAttribute('data-sel');
@@ -731,6 +993,12 @@
     view.onclick = async function (e) {
       var btn = e.target.closest('[data-act]');
       if (!btn) return;
+      if (btn.getAttribute('data-act') === 'bulk-clear') {
+        selected.clear();
+        $$('[data-sel], #check-all').forEach(function (c) { c.checked = false; });
+        updateBulk();
+        return;
+      }
       var docs = state.posts.filter(function (p) { return selected.has(p.path); });
       if (!docs.length) return;
       if (btn.getAttribute('data-act') === 'bulk-move') {
@@ -748,7 +1016,7 @@
           changes.forEach(function (c) { c.doc.fm = c.fm; c.doc.sha = state.files.get(c.doc.path); });
           selected.clear();
           toast('글을 옮겼어요.');
-          render();
+          if (view.isConnected && $('#post-list')) render();
         });
       } else if (btn.getAttribute('data-act') === 'bulk-delete') {
         if (!confirm('글 ' + docs.length + '개를 지울까요?\n지운 글은 되살리기 어려워요. 숨기기만 하려면 글을 "비공개"로 바꾸세요.')) return;
@@ -757,12 +1025,13 @@
           state.posts = state.posts.filter(function (p) { return !selected.has(p.path); });
           selected.clear();
           toast('글을 지웠어요.');
-          render();
+          if (view.isConnected && $('#post-list')) render();
         });
       }
     };
     render();
   }
+
   function debounce(fn, ms) { var t; return function () { var a = arguments, self = this; clearTimeout(t); t = setTimeout(function () { fn.apply(self, a); }, ms); }; }
 
   /* ═════════ 글쓰기·고치기 (글 + 고정 페이지 같이 씀) ═════════ */
@@ -786,6 +1055,7 @@
     var pendingImages = new Map(); // '/assets/uploads/..' -> { base64, url }
     var draftKey = 'og.draft.' + kind + '.' + (path || 'new');
     var tab = 'write';
+    var seq = routeSeq, saving = false;         /* seq: 이 화면이 아직 떠 있는지 확인하는 번호 */
 
     var locNow = postCats({ fm: fm }).join('/');
     view.innerHTML = pageHead(isNew ? (isPost ? '새 글 쓰기' : '새 고정 페이지') : (isPost ? '글 고치기' : '고정 페이지 고치기'),
@@ -794,8 +1064,8 @@
       '<div id="draft-slot"></div>' +
       '<div class="editor"><div>' +
       '<input class="title-input" id="e-title" placeholder="제목을 입력하세요" value="' + esc(fm.title || '') + '">' +
-      '<div class="tabs"><button type="button" data-tab="write" class="on">쓰기</button><button type="button" data-tab="preview">미리보기</button></div>' +
-      '<div id="write-pane">' +
+      '<div class="tabs"><button type="button" data-tab="write" class="on" aria-pressed="true">쓰기</button><button type="button" data-tab="preview" aria-pressed="false">미리보기</button></div>' +
+      '<div id="write-pane" class="veil">' +
       '<div class="md-tools">' +
       '<button type="button" data-md="h2" title="큰 소제목">소제목</button><button type="button" data-md="h3" title="작은 소제목">작은 제목</button><span class="sep"></span>' +
       '<button type="button" data-md="bold" title="굵게"><b>굵게</b></button><button type="button" data-md="ul">• 목록</button><button type="button" data-md="ol">1. 목록</button>' +
@@ -803,7 +1073,7 @@
       '<button type="button" data-md="link">링크</button><button type="button" data-md="image">사진 넣기</button><button type="button" data-md="hr">구분선</button>' +
       '</div>' +
       '<textarea class="body-input" id="e-body" spellcheck="false" placeholder="여기에 글을 써요.\n\n## 소제목은 이렇게\n\n**굵은 글씨**는 별 두 개로 감싸요.\n\n- 목록은 빼기(-)로 시작해요">' + esc(body) + '</textarea>' +
-      '</div><div class="preview" id="preview-pane" hidden></div>' +
+      '</div><div class="preview veil" id="preview-pane" hidden></div>' +
       '</div>' +
       '<div class="side-panel">' +
       '<div class="card save-card">' +
@@ -812,7 +1082,7 @@
         '<label class="check"><input type="radio" name="pub" value="0"' + (fm.published === false ? ' checked' : '') + '> 비공개 (임시저장)</label></div></div>' : '') +
       '<button class="btn btn-primary" type="button" id="e-save">저장하기</button>' +
       '<div class="save-meta"><span>Ctrl + S 로도 저장돼요</span>' +
-      (!isNew && (isPost ? isPublished(doc) && locLabel(doc) : true) ? '<a href="' + esc(isPost ? postUrl(doc) : siteLink(normPermalink(doc.fm.permalink))) + '" target="_blank">사이트에서 보기 ↗</a>' : '') +
+      '<a id="e-view" target="_blank" rel="noopener" hidden>사이트에서 보기 ↗</a>' +
       '</div></div>' +
       (isPost ?
         '<div class="card">' +
@@ -837,34 +1107,50 @@
         '<label class="field"><span class="label">바닥글 순서</span><input class="input" type="number" id="e-order" min="1" value="' + esc(fm.order || 1) + '"></label>' +
         (fm.show_contact ? '<p class="help" style="margin-bottom:16px">이 페이지 아래에는 <b>사이트 설정의 문의 이메일</b>이 자동으로 보여요.</p>' : '') +
         '</div>') +
-      (!isNew ? '<button class="btn btn-danger" type="button" id="e-delete">이 ' + (isPost ? '글' : '페이지') + ' 지우기</button>' : '') +
-      '</div></div>';
+      '<button class="btn btn-danger" type="button" id="e-delete" hidden>이 ' + (isPost ? '글' : '페이지') + ' 지우기</button>' +
+      '</div></div>' +
+      warm('새 글 쓰기 글 고치기 새 고정 페이지 고치기', true);   /* 저장하면 바뀌는 화면 제목의 글꼴을 미리 받아 둬요 */
 
     var elTitle = $('#e-title'), elBody = $('#e-body');
 
     /* ── 미리보기 ── */
-    function renderPreview() {
-      var html = window.marked ? window.marked.parse(elBody.value || '') : '<pre>' + esc(elBody.value) + '</pre>';
-      var box = $('#preview-pane');
-      box.innerHTML = '<h1 class="serif" style="font-size:30px;margin:0 0 24px;color:#111">' + esc(elTitle.value || '(제목 없음)') + '</h1>' + html;
-      $$('img', box).forEach(function (img) {
+    function previewHtml() {
+      var t = document.createElement('template');   /* template 안에서 주소를 먼저 고쳐요 (고치기 전 주소로 그림을 받지 않게) */
+      t.innerHTML = '<h1 class="serif" style="font-size:30px;margin:0 0 24px;color:#111">' + esc(elTitle.value || '(제목 없음)') + '</h1>' +
+        (window.marked ? window.marked.parse(elBody.value || '') : '<pre>' + esc(elBody.value) + '</pre>');
+      $$('img', t.content).forEach(function (img) {
         var src = img.getAttribute('src') || '';
-        if (pendingImages.has(src)) img.src = pendingImages.get(src).url;
-        else if (src.charAt(0) === '/' && src.charAt(1) !== '/') img.src = siteLink(src);
+        if (pendingImages.has(src)) img.setAttribute('src', pendingImages.get(src).url);
+        else if (src.charAt(0) === '/' && src.charAt(1) !== '/') img.setAttribute('src', siteLink(src));
       });
-      $$('a', box).forEach(function (a) {
+      $$('a', t.content).forEach(function (a) {
         var href = a.getAttribute('href') || '';
         if (href.charAt(0) === '/' && href.charAt(1) !== '/') a.setAttribute('href', siteLink(href));
-        a.target = '_blank';
+        a.setAttribute('target', '_blank');
+        a.setAttribute('rel', 'noopener');
       });
+      return t.innerHTML;
     }
+    var paneWrite = $('#write-pane'), panePreview = $('#preview-pane');
     $$('[data-tab]', view).forEach(function (b) {
       b.onclick = function () {
-        tab = b.getAttribute('data-tab');
-        $$('[data-tab]', view).forEach(function (x) { x.classList.toggle('on', x === b); });
-        $('#write-pane').hidden = tab !== 'write';
-        $('#preview-pane').hidden = tab !== 'preview';
-        if (tab === 'preview') renderPreview();
+        var name = b.getAttribute('data-tab');
+        if (name === tab) return;
+        tab = name;
+        $$('[data-tab]', view).forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        if (name === 'write') {
+          panePreview.hidden = true; paneWrite.hidden = false;
+          flash(paneWrite);
+          return;
+        }
+        /* 미리보기의 제목 글꼴까지 준비된 다음에 바꿔 보여 줘요 (보통은 바로예요) */
+        var html = previewHtml();
+        withFonts('<div class="preview">' + html + '</div>', function () {
+          if (tab !== 'preview' || !panePreview.isConnected) return;
+          panePreview.innerHTML = html;
+          paneWrite.hidden = true; panePreview.hidden = false;
+          flash(panePreview);
+        });
       };
     });
 
@@ -1053,46 +1339,85 @@
       var text = serializeDoc(out, elBody.value);
       changes.push({ path: newPath, content: text });
       if (!isNew && newPath !== doc.path) changes.push({ path: doc.path, remove: true });
+      var sent = [];
       pendingImages.forEach(function (img, p) {
-        if (elBody.value.indexOf(p) !== -1 || out.image === p) changes.push({ path: p.replace(/^\//, ''), base64: img.base64 });
+        if (img.saved) return;                    /* 이미 올린 사진은 다시 올리지 않아요 */
+        if (elBody.value.indexOf(p) !== -1 || out.image === p) { changes.push({ path: p.replace(/^\//, ''), base64: img.base64 }); sent.push(img); }
       });
-      await busy($('#e-save'), '저장 중', async function () {
-        await commitChanges(message, changes);
-        var saved = { path: newPath, sha: state.files.get(newPath), fm: out, body: elBody.value };
-        if (isPost) {
-          state.posts = state.posts.filter(function (p) { return p !== doc; }).concat([saved]);
-          sortPosts();
-        } else {
-          state.pages = state.pages.filter(function (p) { return p !== doc; }).concat([saved]);
-        }
-        try { localStorage.removeItem(draftKey); } catch (e) { /* 무시 */ }
-        setDirty(false);
-        toast(isNew ? '저장했어요!' : '고친 내용을 저장했어요!');
-        go('#/' + (isPost ? 'posts' : 'pages') + '/edit?path=' + encodeURIComponent(newPath));
-        if (location.hash === currentHash) { currentHash = null; route(); }
-      });
+      if (saving) return;                         /* 저장하는 중에 또 누른 것은 넘겨요 (Ctrl+S 를 연달아 눌렀을 때) */
+      saving = true;
+      var bodyText = elBody.value, before = snapshot();
+      try {
+        await busy($('#e-save'), '저장 중', async function () {
+          await commitChanges(message, changes);
+          var wasNew = isNew, oldKey = draftKey;
+          var saved = { path: newPath, sha: state.files.get(newPath), fm: out, body: bodyText };
+          if (isPost) {
+            state.posts = state.posts.filter(function (p) { return p !== doc; }).concat([saved]);
+            sortPosts();
+          } else {
+            state.pages = state.pages.filter(function (p) { return p !== doc; }).concat([saved]);
+          }
+          sent.forEach(function (img) { img.saved = true; });
+          /* 화면을 다시 그리지 않고, 이 화면이 "방금 저장한 글"을 고치는 화면이 되게 안쪽 정보만 바꿔요.
+             (다시 그리면 쓰던 자리와 커서를 잃고, 저장하는 사이에 더 쓴 글자가 사라져요) */
+          doc = saved; isNew = false; body = bodyText;
+          fm = Object.assign(clone(out), { image: fm.image });
+          draftKey = 'og.draft.' + kind + '.' + newPath;
+          try { localStorage.removeItem(oldKey); localStorage.removeItem(draftKey); } catch (e) { /* 무시 */ }
+          toast(wasNew ? '저장했어요!' : '고친 내용을 저장했어요!');
+          if (seq !== routeSeq) return;             /* 저장하는 사이에 다른 화면으로 옮겼으면 그 화면을 건드리지 않아요 */
+          var more = snapshot() !== before;         /* 저장하는 사이에 더 고친 것이 있으면 "저장 안 됨" 표시를 그대로 둬요 */
+          setDirty(more);
+          if (more) writeDraft();
+          var hash = '#/' + (isPost ? 'posts' : 'pages') + '/edit?path=' + encodeURIComponent(newPath);
+          if (location.hash !== hash) {
+            /* 주소만 "이 글 고치기"로 바꿔요 (새로고침해도 이 글이 다시 열리게). 화면은 그대로예요. */
+            try { history.replaceState(history.state, '', hash); currentHash = location.hash; } catch (e) { /* 무시 */ }
+            markNav('/' + (isPost ? 'posts' : 'pages') + '/edit');
+            moveNav();
+          }
+          refresh();
+        });
+      } finally { saving = false; }
     }
     $('#e-save').onclick = save;
     window.onkeydown = function (e) {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); save(); }
     };
 
-    if ($('#e-delete')) {
-      $('#e-delete').onclick = async function () {
-        if (!confirm('"' + (doc.fm.title || '') + '"을(를) 지울까요?\n지운 뒤에는 되살리기 어려워요.' + (isPost ? ' 잠깐 숨기려면 "비공개"로 저장하세요.' : ''))) return;
-        await busy($('#e-delete'), '지우는 중', async function () {
-          await commitChanges((isPost ? '글 삭제: ' : '페이지 삭제: ') + (doc.fm.title || doc.path), [{ path: doc.path, remove: true }]);
-          if (isPost) state.posts = state.posts.filter(function (p) { return p !== doc; });
-          else state.pages = state.pages.filter(function (p) { return p !== doc; });
-          try { localStorage.removeItem(draftKey); } catch (e) { /* 무시 */ }
-          toast('지웠어요.');
-          go('#/' + (isPost ? 'posts' : 'pages'));
-        });
-      };
+    $('#e-delete').onclick = async function () {
+      var target = doc;
+      if (!target || saving) return;
+      if (!confirm('"' + (target.fm.title || '') + '"을(를) 지울까요?\n지운 뒤에는 되살리기 어려워요.' + (isPost ? ' 잠깐 숨기려면 "비공개"로 저장하세요.' : ''))) return;
+      await busy($('#e-delete'), '지우는 중', async function () {
+        await commitChanges((isPost ? '글 삭제: ' : '페이지 삭제: ') + (target.fm.title || target.path), [{ path: target.path, remove: true }]);
+        if (isPost) state.posts = state.posts.filter(function (p) { return p !== target; });
+        else state.pages = state.pages.filter(function (p) { return p !== target; });
+        try { localStorage.removeItem(draftKey); } catch (e) { /* 무시 */ }
+        toast('지웠어요.');
+        if (seq === routeSeq) go('#/' + (isPost ? 'posts' : 'pages'));
+      });
+    };
+
+    /* 지금 값들을 한 줄로 (저장하는 사이에 더 고쳤는지 견줘 보는 데 써요) */
+    function snapshot() {
+      return JSON.stringify($$('input, textarea, select', view).map(function (el) { return el.type === 'checkbox' || el.type === 'radio' ? el.checked : el.value; })) + (fm.image || '');
+    }
+    /* 저장했는지에 따라 달라지는 것들: 화면 제목, "사이트에서 보기", "지우기" 단추, 주소 안내 */
+    function refresh() {
+      var h = $('.page-head h1', view);
+      if (h && h.firstChild) h.firstChild.nodeValue = isNew ? (isPost ? '새 글 쓰기' : '새 고정 페이지') : (isPost ? '글 고치기' : '고정 페이지 고치기');
+      var can = !isNew && (isPost ? isPublished(doc) && !!locLabel(doc) : true);
+      var link = $('#e-view');
+      link.hidden = !can;
+      if (can) link.href = isPost ? postUrl(doc) : siteLink(normPermalink(doc.fm.permalink)); else link.removeAttribute('href');
+      $('#e-delete').hidden = isNew;
+      slugHelp();
     }
 
+    refresh();
     quality();
-    slugHelp();
     if (isNew) elTitle.focus();
   }
 
@@ -1148,11 +1473,18 @@
     var savedCat = new Set();
     state.menu.forEach(function (m) { m.categories.forEach(function (c) { savedCat.add(m.id + '/' + c.id); }); });
     var sel = draft.length ? { m: 0, c: null } : null;
+    var seq = routeSeq;                         /* 이 화면이 아직 떠 있는지 확인하는 번호 */
+    var NONAME = '(이름 없음)';
+
+    /* 메뉴 이름은 고르면 오른쪽 칸에 제목 글꼴로 크게 보여요. 그 글자들의 글꼴을 미리 받아 둬요 (눌렀을 때 글자가 늦게 뜨지 않게). */
+    var names = [NONAME, '새 메뉴', '새 카테고리'];
+    state.menu.forEach(function (m) { names.push(m.name); m.categories.forEach(function (c) { names.push(c.name); }); });
 
     view.innerHTML = pageHead('메뉴·카테고리',
       '위쪽 메뉴(메인 메뉴)와 왼쪽 메뉴(카테고리)를 만들고, 이름과 순서를 바꿔요. 다 바꾼 뒤 <b>변경사항 저장</b>을 눌러야 사이트에 반영돼요.',
       '<button class="btn" type="button" id="m-revert">처음으로 되돌리기</button><button class="btn btn-primary" type="button" id="m-save">변경사항 저장</button>', true) +
-      '<div class="menu-editor"><div class="tree" id="tree"></div><div class="panel" id="panel"></div></div>';
+      '<div class="menu-editor"><div class="tree veil" id="tree"></div><div class="panel veil" id="panel"></div></div>' +
+      warm(names.join(' '), true);
 
     function item() {
       if (!sel) return null;
@@ -1172,28 +1504,32 @@
       var c = m.categories[sel.c];
       return savedCat.has(m.id + '/' + c.id) ? countPosts(m.id, c.id) : 0;
     }
-    var panelKey = null;
-    function renderTree() {
+    function mark() { setDirty(JSON.stringify(draft) !== JSON.stringify(state.menu)); }
+    var panelKey = null, nameSeq = 0;
+    /* plain=true: 줄이 미끄러지는 움직임 없이 통째로 다시 그려요 (처음으로 되돌릴 때) */
+    function renderTree(plain) {
       var tree = $('#tree');
-      flip(tree, function () { tree.innerHTML = treeHtml(); });
+      if (!tree) return;
+      if (plain) { tree.innerHTML = treeHtml(); flash(tree); }
+      else flip(tree, function () { tree.innerHTML = treeHtml(); });
     }
     function treeHtml() {
       return draft.map(function (m, mi) {
         var mainSel = sel && sel.m === mi && sel.c == null;
         return '<div class="tree-main" data-flip="g' + keyOf(m) + '">' +
           '<div class="tree-row tree-row-main' + (mainSel ? ' sel' : '') + (m.visible ? '' : ' is-hidden') + '" data-pick="' + mi + '" data-flip="' + keyOf(m) + '">' +
-          '<span class="tree-name">' + esc(m.name || '(이름 없음)') + '</span>' + (m.visible ? '' : '<span class="badge">숨김</span>') +
+          '<span class="tree-name">' + esc(m.name || NONAME) + '</span>' + (m.visible ? '' : '<span class="badge">숨김</span>') +
           '<span class="tree-count" title="글 수">' + (savedMain.has(m.id) ? countPosts(m.id) : '새') + '</span>' +
-          '<span class="tree-tools"><button type="button" data-move="up" data-m="' + mi + '" title="위로"' + (mi === 0 ? ' disabled' : '') + '>▲</button>' +
-          '<button type="button" data-move="down" data-m="' + mi + '" title="아래로"' + (mi === draft.length - 1 ? ' disabled' : '') + '>▼</button></span></div>' +
+          '<span class="tree-tools"><button type="button" data-move="up" data-m="' + mi + '" title="위로" aria-label="위로"' + (mi === 0 ? ' disabled' : '') + '>▲</button>' +
+          '<button type="button" data-move="down" data-m="' + mi + '" title="아래로" aria-label="아래로"' + (mi === draft.length - 1 ? ' disabled' : '') + '>▼</button></span></div>' +
           m.categories.map(function (c, ci) {
             var cSel = sel && sel.m === mi && sel.c === ci;
             var key = m.id + '/' + c.id;
             return '<div class="tree-row tree-row-cat' + (cSel ? ' sel' : '') + (c.visible ? '' : ' is-hidden') + '" data-pick="' + mi + ':' + ci + '" data-flip="' + keyOf(c) + '">' +
-              '<span class="tree-name">' + esc(c.name || '(이름 없음)') + '</span>' + (c.visible ? '' : '<span class="badge">숨김</span>') +
-              '<span class="tree-count">' + (savedCat.has(key) ? countPosts(m.id, c.id) : '새') + '</span>' +
-              '<span class="tree-tools"><button type="button" data-move="up" data-m="' + mi + '" data-c="' + ci + '"' + (ci === 0 ? ' disabled' : '') + '>▲</button>' +
-              '<button type="button" data-move="down" data-m="' + mi + '" data-c="' + ci + '"' + (ci === m.categories.length - 1 ? ' disabled' : '') + '>▼</button></span></div>';
+              '<span class="tree-name">' + esc(c.name || NONAME) + '</span>' + (c.visible ? '' : '<span class="badge">숨김</span>') +
+              '<span class="tree-count" title="글 수">' + (savedCat.has(key) ? countPosts(m.id, c.id) : '새') + '</span>' +
+              '<span class="tree-tools"><button type="button" data-move="up" data-m="' + mi + '" data-c="' + ci + '" title="위로" aria-label="위로"' + (ci === 0 ? ' disabled' : '') + '>▲</button>' +
+              '<button type="button" data-move="down" data-m="' + mi + '" data-c="' + ci + '" title="아래로" aria-label="아래로"' + (ci === m.categories.length - 1 ? ' disabled' : '') + '>▼</button></span></div>';
           }).join('') +
           '<button class="tree-add" type="button" data-add-cat="' + mi + '" data-flip="' + keyOf(m) + '-add">＋ 카테고리 추가</button></div>';
       }).join('') + '<button class="tree-add tree-add-main" type="button" id="add-main" data-flip="add-main">＋ 메인 메뉴 추가</button>';
@@ -1201,15 +1537,17 @@
     function renderPanel() {
       var it = item();
       var panel = $('#panel');
+      if (!panel) return;
       var k = it ? keyOf(it) : null;
-      if (k !== panelKey && panelKey !== null) softIn(panel, 10);
+      var changed = k !== panelKey && panelKey !== null;
       panelKey = k;
-      if (!it) { panel.innerHTML = '<p class="muted">왼쪽에서 메뉴를 고르거나 새로 추가하세요.</p>'; return; }
+      nameSeq++;                                /* 다른 것을 골랐으면, 기다리던 이름 반영은 버려요 */
+      if (!it) { panel.innerHTML = '<p class="muted">왼쪽에서 메뉴를 고르거나 새로 추가하세요.</p>'; if (changed) flash(panel); return; }
       var isMain = sel.c == null, m = draft[sel.m], saved = isSaved(), n = postsOf();
       var url = CFG.siteUrl + '/' + m.id + '/' + (isMain ? '' : it.id + '/');
       panel.innerHTML =
         '<p class="panel-kind">' + (isMain ? '메인 메뉴 (위쪽 메뉴)' : esc(m.name) + ' › 카테고리 (왼쪽 메뉴)') + '</p>' +
-        '<p class="panel-title">' + esc(it.name || '(이름 없음)') + '</p>' +
+        '<p class="panel-title">' + esc(it.name || NONAME) + '</p>' +
         '<label class="field"><span class="label">이름</span><input class="input" id="p-name" value="' + esc(it.name) + '" maxlength="20"></label>' +
         '<label class="field"><span class="label">설명</span><input class="input" id="p-desc" value="' + esc(it.desc) + '" maxlength="60"><span class="help">' + (isMain ? '왼쪽 메뉴 맨 위와 홈 화면에 보여요.' : '카테고리 화면 제목 아래에 보여요.') + '</span></label>' +
         '<label class="field"><span class="label">주소 이름 (영어)</span><input class="input" id="p-id" value="' + esc(it.id) + '"' + (saved ? ' readonly' : '') + '>' +
@@ -1219,9 +1557,21 @@
         '<span class="help">끄면 메뉴에서만 숨겨져요. 글은 주소로 계속 볼 수 있어요. 글을 숨기려면 글을 "비공개"로 바꾸세요.</span></div>' +
         '<div class="panel-foot"><span>글 ' + n + '개' + (isMain ? ' · 카테고리 ' + it.categories.length + '개' : '') + '</span>' +
         '<button class="btn btn-sm btn-danger" type="button" id="p-delete">' + (isMain ? '메뉴' : '카테고리') + ' 지우기</button></div>';
-      $('#p-name').oninput = function () { it.name = this.value; $('.panel-title', panel).textContent = it.name || '(이름 없음)'; touched(); };
-      $('#p-desc').oninput = function () { it.desc = this.value; touched(); };
-      $('#p-id').oninput = function () { if (!saved) { it.id = this.value.trim().toLowerCase(); this.value = it.id; $('.panel-url', panel).textContent = CFG.siteUrl + '/' + m.id + '/' + (isMain ? '' : it.id + '/'); touched(); } };
+      if (changed) flash(panel);
+      /* 이름을 치면 왼쪽 목록과 위 제목에도 바로 따라 적혀요. 제목 글꼴에 아직 없는 글자면 그 글자를 받은 다음에 적어요. */
+      $('#p-name').oninput = function () {
+        it.name = this.value;
+        mark();
+        var my = ++nameSeq, text = it.name || NONAME;
+        withFonts(warm(text, true), function () {
+          if (my !== nameSeq || seq !== routeSeq || item() !== it) return;
+          var t = $('.panel-title', panel);
+          if (t) t.textContent = text;
+          renderTree();
+        });
+      };
+      $('#p-desc').oninput = function () { it.desc = this.value; mark(); };
+      $('#p-id').oninput = function () { if (!saved) { it.id = this.value.trim().toLowerCase(); this.value = it.id; $('.panel-url', panel).textContent = CFG.siteUrl + '/' + m.id + '/' + (isMain ? '' : it.id + '/'); mark(); } };
       $('#p-visible').onchange = function () { it.visible = this.checked; touched(); };
       $('#p-delete').onclick = function () {
         if (n > 0) { alert('이 ' + (isMain ? '메뉴' : '카테고리') + '에 글이 ' + n + '개 있어요.\n\n글 관리에서 글을 다른 카테고리로 옮기거나 지운 다음에 지울 수 있어요.\n(잠깐 안 보이게 하려면 "사이트 메뉴에 보이기"를 끄세요.)'); return; }
@@ -1232,7 +1582,7 @@
       };
     }
     function touched(full) {
-      setDirty(JSON.stringify(draft) !== JSON.stringify(state.menu));
+      mark();
       renderTree();
       if (full) renderPanel();
     }
@@ -1259,12 +1609,17 @@
           if (sel && sel.m === mi && sel.c === ci) sel.c = toC; else if (sel && sel.m === mi && sel.c === toC) sel.c = ci;
         }
         touched(true);
+        /* 줄을 다시 그려서 누른 단추가 새것으로 바뀌었어요. 글쇠(키보드)로 계속 옮길 수 있게 같은 단추를 다시 잡아 줘요. */
+        var again = $('#tree [data-move="' + mv.getAttribute('data-move') + '"][data-m="' + (ci == null ? mi + dir : mi) + '"]' + (ci == null ? ':not([data-c])' : '[data-c="' + (ci + dir) + '"]'));
+        if (again && !again.disabled) again.focus({ preventScroll: true });
         return;
       }
       var pick = t.closest('[data-pick]');
       if (pick) {
         var v = pick.getAttribute('data-pick').split(':');
-        sel = { m: +v[0], c: v[1] == null ? null : +v[1] };
+        var next = { m: +v[0], c: v[1] == null ? null : +v[1] };
+        if (sel && sel.m === next.m && sel.c === next.c) return;
+        sel = next;
         renderTree(); renderPanel();
         return;
       }
@@ -1287,7 +1642,7 @@
     $('#m-revert').onclick = function () {
       if (state.dirty && !confirm('바꾼 내용을 모두 버리고 처음으로 되돌릴까요?')) return;
       draft = clone(state.menu); sel = draft.length ? { m: 0, c: null } : null;
-      setDirty(false); renderTree(); renderPanel();
+      setDirty(false); renderTree(true); renderPanel();
     };
     $('#m-save').onclick = async function () {
       var err = validateMenu(draft);
@@ -1316,13 +1671,15 @@
         savedMain = new Set(state.menu.map(function (m) { return m.id; }));
         savedCat = new Set();
         state.menu.forEach(function (m) { m.categories.forEach(function (c) { savedCat.add(m.id + '/' + c.id); }); });
+        toast('메뉴를 저장했어요!');
+        if (seq !== routeSeq) return;             /* 저장하는 사이에 다른 화면으로 옮겼으면 그 화면을 건드리지 않아요 */
         setDirty(false);
         renderTree(); renderPanel();
-        toast('메뉴를 저장했어요!');
       });
     };
     renderTree(); renderPanel();
   }
+
   function validateMenu(draft) {
     var seen = {};
     var pageSlugs = state.pages.map(function (p) { return normPermalink(p.fm.permalink).replace(/\//g, ''); });
@@ -1364,6 +1721,7 @@
   /* ═════════ 사이트 설정 ═════════ */
   function settingsForm(view, title, desc, fields, after) {
     var s = clone(state.settings);
+    var seq = routeSeq;                         /* 이 화면이 아직 떠 있는지 확인하는 번호 */
     view.innerHTML = pageHead(title, desc, '<button class="btn btn-primary" type="button" id="s-save">저장하기</button>', true) +
       '<div class="form-narrow">' + fields(s) + '</div>';
     view.oninput = view.onchange = function () { setDirty(true); };
@@ -1378,9 +1736,12 @@
       await busy($('#s-save'), '저장 중', async function () {
         await commitChanges(title + ' 변경', [{ path: '_data/settings.json', content: JSON.stringify(next, null, 2) + '\n' }]);
         state.settings = next;
-        setDirty(false);
-        $('.nav-title').textContent = next.title || CFG.siteTitle;
+        /* 왼쪽 위 사이트 이름: 제목 글꼴에 아직 없는 글자면 그 글자를 받은 다음에 바꿔 적어요 */
+        var name = next.title || CFG.siteTitle;
+        withFonts(warm(name, true), function () { var t = $('.nav-title'); if (t) t.textContent = name; });
         toast('설정을 저장했어요!');
+        if (seq !== routeSeq) return;             /* 저장하는 사이에 다른 화면으로 옮겼으면 그 화면을 건드리지 않아요 */
+        setDirty(false);
         settingsForm(view, title, desc, fields, after);
       });
     };
@@ -1441,15 +1802,21 @@
   /* ═════════ 변경 기록 ═════════ */
   async function viewHistory(view) {
     view.innerHTML = pageHead('변경 기록', '관리자 화면이나 Claude가 저장한 내용이 순서대로 남아요. 깃허브에 모두 보관되어 있어 필요하면 되돌릴 수 있어요.') +
-      '<div class="card"><div class="boot" style="min-height:120px"><div class="spinner"></div></div></div>';
+      '<div class="card veil" id="h-card"><div class="wait"><div class="spinner late" role="status" aria-label="불러오는 중"></div></div></div>';
     var mySeq = routeSeq;
     var list = await gh.req('GET', repo('/commits?sha=' + encodeURIComponent(CFG.branch) + '&per_page=40'));
     if (mySeq !== routeSeq) return;
-    $('.card', view).innerHTML = '<ul class="history">' + list.map(function (c) {
+    var html = list.length ? '<ul class="history">' + list.map(function (c) {
       var d = new Date(c.commit.author.date);
       return '<li><div><div class="h-msg">' + esc(c.commit.message.split('\n')[0]) + '</div><div class="h-meta">' + esc(ago(d)) + ' · ' + esc(d.toLocaleString('ko-KR')) + '</div></div>' +
-        '<a href="' + esc(c.html_url) + '" target="_blank">자세히 ↗</a></li>';
-    }).join('') + '</ul>';
+        '<a href="' + esc(c.html_url) + '" target="_blank" rel="noopener">자세히 ↗</a></li>';
+    }).join('') + '</ul>' : '<p class="muted">아직 기록이 없어요.</p>';
+    withFonts(html, function () {
+      var card = $('#h-card');
+      if (mySeq !== routeSeq || !card) return;
+      card.innerHTML = html;
+      flash(card);
+    });
   }
 
   boot();
