@@ -4,7 +4,7 @@
   화면 모양을 HTML 로 미리 적어 두는 까닭: 페이지를 바꿔 끼우기 전에 글꼴이 준비되어 글자가 흔들리지 않게 (CLAUDE.md)
 {%- endcomment -%}
 {%- capture tool_file %}tools/{{ include.id }}.html{% endcapture -%}
-<section class="tool" data-tool="{{ include.id }}" data-root="{{ '/assets/tools/' | relative_url }}" data-v="{{ site.time | date: '%s' }}"{% if page.tool_ai %} data-ai="{{ site.tools_ai_endpoint }}"{% endif %} aria-label="{{ page.title }}">
+<section class="tool" data-tool="{{ include.id }}" data-root="{{ '/assets/tools/' | relative_url }}" data-v="{{ site.time | date: '%s' }}" aria-label="{{ page.title }}">
   {% include {{ tool_file }} %}
   <p class="tool-msg" role="status" aria-live="polite"></p>
   <noscript><p class="tool-msg is-error">이 도구는 브라우저의 자바스크립트를 켜야 쓸 수 있어요.</p></noscript>

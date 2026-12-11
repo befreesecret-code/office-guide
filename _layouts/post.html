@@ -13,7 +13,7 @@ layout: default
 <div class="wrap">
   {% include sidebar.html main=post_main_id cat=post_cat_id %}
   <main class="main">
-    <article class="article">
+    <article class="article{% if page.tool %} has-tool{% endif %}">
       <div class="crumb">
         <a href="{{ pm_path | relative_url }}">{{ pm.name }}</a>
         {%- if pc %}<span aria-hidden="true">›</span><a href="{{ pc_path | relative_url }}">{{ pc.name }}</a>{% endif %}
@@ -39,10 +39,7 @@ layout: default
         {{ content | replace: 'src="/assets/', img_fix | replace: 'srcset="/assets/', set_fix | replace: 'href="/', href_fix }}
       </div>
       <aside class="notice">
-        {%- if page.tool_ai %}
-        이 도구는 입력한 글을 AI가 읽고 답하도록 보내요. 글은 답을 만드는 데에만 쓰고 이 사이트에 저장하지 않아요.
-        개인정보·회사 기밀은 지우고 넣어 주세요. AI가 틀릴 수 있으니 결과는 꼭 한 번 더 읽어 보세요.
-        {%- elsif page.tool %}
+        {%- if page.tool %}
         이 도구는 파일을 인터넷으로 보내지 않고, 지금 쓰고 있는 기기(컴퓨터·휴대폰) 안에서만 처리해요.
         큰 파일은 기기 성능에 따라 시간이 조금 걸릴 수 있어요.
         {%- else %}

@@ -1,0 +1,165 @@
+<div class="qt" data-qt>
+  <div class="tool-tabs" role="tablist" aria-label="문서 종류">
+    <button type="button" class="tool-tab on" role="tab" data-kind="quote">견적서</button>
+    <button type="button" class="tool-tab" role="tab" data-kind="stmt">거래명세서</button>
+  </div>
+
+  <section class="tool-sec">
+    <h3 class="tool-h">문서 정보</h3>
+    <div class="tool-opts">
+      <label class="tf"><span class="tf-label">문서번호</span><input class="tin" data-f="no" autocomplete="off"></label>
+      <label class="tf"><span class="tf-label"><span data-only="quote">견적일자</span><span data-only="stmt" hidden>거래일자</span></span><input class="tin" type="date" data-f="date"></label>
+      <label class="tf" data-only="quote"><span class="tf-label">건명 (제목)</span><input class="tin" data-f="title" placeholder="예: 사무실 복합기 임대" autocomplete="off"></label>
+      <label class="tf" data-only="quote"><span class="tf-label">유효기간</span><input class="tin" data-f="valid" placeholder="예: 견적일로부터 30일" autocomplete="off"></label>
+      <label class="tf" data-only="quote"><span class="tf-label">납기 (납품일)</span><input class="tin" data-f="due" placeholder="예: 발주 후 7일 이내" autocomplete="off"></label>
+      <label class="tf" data-only="quote"><span class="tf-label">결제 조건</span><input class="tin" data-f="pay" placeholder="예: 납품 후 30일 이내 현금" autocomplete="off"></label>
+      <label class="tf" data-only="stmt" hidden><span class="tf-label">인쇄 모양</span>
+        <select class="tin" data-f="copies">
+          <option value="two">한 장에 2부 (공급자용·공급받는자용)</option>
+          <option value="one">공급받는자 보관용 1부</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <section class="tool-sec">
+    <div class="qt-head">
+      <h3 class="tool-h">받는 곳 (거래처)</h3>
+      <select class="tin qt-pick" data-pick-client aria-label="저장한 거래처 고르기"><option value="">저장한 거래처 고르기</option></select>
+    </div>
+    <div class="tool-opts">
+      <label class="tf qt-wide"><span class="tf-label">상호 (이름)</span>
+        <span class="qt-join"><input class="tin" data-f="client.name" placeholder="예: (주)한빛상사" autocomplete="off"><select class="tin qt-honor" data-f="client.honor" aria-label="호칭"><option>귀중</option><option>귀하</option><option>님</option></select></span>
+      </label>
+      <label class="tf"><span class="tf-label">담당자 (참조)</span><input class="tin" data-f="client.person" placeholder="예: 구매팀 김민수 과장" autocomplete="off"></label>
+      <label class="tf"><span class="tf-label">사업자등록번호</span><input class="tin" data-f="client.bizno" inputmode="numeric" placeholder="123-45-67890" autocomplete="off"></label>
+      <label class="tf"><span class="tf-label">대표자</span><input class="tin" data-f="client.ceo" autocomplete="off"></label>
+      <label class="tf qt-wide"><span class="tf-label">주소</span><input class="tin" data-f="client.addr" autocomplete="off"></label>
+      <label class="tf"><span class="tf-label">업태</span><input class="tin" data-f="client.type" placeholder="예: 도소매" autocomplete="off"></label>
+      <label class="tf"><span class="tf-label">종목</span><input class="tin" data-f="client.item" placeholder="예: 사무용품" autocomplete="off"></label>
+      <label class="tf"><span class="tf-label">전화</span><input class="tin" data-f="client.tel" inputmode="tel" autocomplete="off"></label>
+      <label class="tf"><span class="tf-label">이메일</span><input class="tin" data-f="client.email" inputmode="email" autocomplete="off"></label>
+    </div>
+    <div class="tool-row">
+      <button type="button" class="btn line sm" data-save-client>이 거래처 저장</button>
+      <span class="tool-note" style="margin:0">저장하면 다음부터 위의 "저장한 거래처 고르기"에서 바로 불러와요.</span>
+    </div>
+  </section>
+
+  <details class="tool-sec tool-fold" data-me-box>
+    <summary><span class="tool-h">보내는 곳 (우리 회사) · 도장</span><span class="tool-fold-v" data-me-sum>아직 적지 않았어요</span></summary>
+    <p class="tool-note">한 번 적으면 이 기기에 저장되어 다음 문서에도 그대로 들어가요.</p>
+    <div class="tool-opts">
+      <label class="tf qt-wide"><span class="tf-label">상호</span><input class="tin" data-m="name" placeholder="예: 생활백서상사" autocomplete="organization"></label>
+      <label class="tf"><span class="tf-label">대표자</span><input class="tin" data-m="ceo" autocomplete="off"></label>
+      <label class="tf"><span class="tf-label">사업자등록번호</span><input class="tin" data-m="bizno" inputmode="numeric" placeholder="123-45-67890" autocomplete="off"></label>
+      <label class="tf qt-wide"><span class="tf-label">주소</span><input class="tin" data-m="addr" autocomplete="street-address"></label>
+      <label class="tf"><span class="tf-label">업태</span><input class="tin" data-m="type" autocomplete="off"></label>
+      <label class="tf"><span class="tf-label">종목</span><input class="tin" data-m="item" autocomplete="off"></label>
+      <label class="tf"><span class="tf-label">전화</span><input class="tin" data-m="tel" inputmode="tel" autocomplete="tel"></label>
+      <label class="tf"><span class="tf-label">팩스</span><input class="tin" data-m="fax" inputmode="tel" autocomplete="off"></label>
+      <label class="tf"><span class="tf-label">이메일</span><input class="tin" data-m="email" inputmode="email" autocomplete="email"></label>
+      <label class="tf"><span class="tf-label">담당자</span><input class="tin" data-m="person" autocomplete="off"></label>
+      <label class="tf qt-wide"><span class="tf-label">입금 계좌</span><input class="tin" data-m="bank" placeholder="예: 국민은행 123456-01-234567 (예금주 홍길동)" autocomplete="off"></label>
+    </div>
+    <div class="qt-stamp">
+      <div class="qt-stamp-img checker" data-stamp-view><span>도장 없음</span></div>
+      <div class="qt-stamp-side">
+        <p class="tf-label">도장 (직인)</p>
+        <p class="tool-note" style="margin:0 0 10px">종이에 찍은 도장을 사진으로 찍어 넣으면 흰 바탕을 지우고 "(인)" 자리에 찍어 줘요.</p>
+        <div class="tool-row" style="margin-top:0">
+          <label class="btn line sm"><input class="tool-file" type="file" accept="image/*,.heic,.heif" data-stamp-file>도장 그림 넣기</label>
+          <button type="button" class="btn line sm" data-stamp-del>도장 지우기</button>
+          <label class="tchk"><input type="checkbox" data-f="stamp" checked> 문서에 도장 찍기</label>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <section class="tool-sec">
+    <div class="qt-head">
+      <h3 class="tool-h">품목</h3>
+      <select class="tin qt-pick" data-pick-product aria-label="저장한 품목 넣기"><option value="">저장한 품목 넣기</option></select>
+    </div>
+    <div class="tool-opts qt-vat">
+      <label class="tf"><span class="tf-label">부가세</span>
+        <select class="tin" data-f="vat">
+          <option value="add">별도 (단가에 부가세 없음 → 10% 더하기)</option>
+          <option value="incl">포함 (단가에 부가세 들어 있음)</option>
+          <option value="none">면세·영세율 (부가세 없음)</option>
+        </select>
+      </label>
+      <label class="tf"><span class="tf-label">세액 원 단위 미만</span>
+        <select class="tin" data-f="round">
+          <option value="floor">버림 (세금계산서와 같게)</option>
+          <option value="round">반올림</option>
+        </select>
+      </label>
+    </div>
+    <div class="qt-items" data-items>
+      <div class="qt-ih" aria-hidden="true"><span>No</span><span data-only="stmt" hidden>월일</span><span>품목</span><span>규격</span><span>단위</span><span>수량</span><span>단가</span><span>금액</span><span>비고</span><span></span></div>
+      <div data-rows></div>
+    </div>
+    <div class="tool-row">
+      <button type="button" class="btn line sm" data-add>+ 줄 추가</button>
+      <span class="tool-note" style="margin:0">품목 이름을 적은 뒤 ☆ 를 누르면 품목 목록에 저장돼요.</span>
+    </div>
+    <div class="qt-total">
+      <div><span>공급가액</span><b data-t="supply">0</b></div>
+      <div><span>세액</span><b data-t="tax">0</b></div>
+      <div class="qt-grand"><span>합계금액</span><b data-t="total">0</b></div>
+      <p class="qt-kor" data-t="kor">일금 영원정</p>
+    </div>
+  </section>
+
+  <section class="tool-sec">
+    <label class="tf"><span class="tf-label">비고 (특기 사항)</span><textarea class="tin qt-notes" data-f="notes" rows="3" placeholder="예: 설치비 포함, 배송비 별도"></textarea></label>
+    <label class="tchk" style="margin-top:12px"><input type="checkbox" data-f="blank" checked> 빈 줄로 표를 채워 종이 양식처럼 보이게</label>
+  </section>
+
+  <div class="tool-row qt-acts">
+    <button type="button" class="btn" data-pdf>PDF 저장</button>
+    <button type="button" class="btn line" data-xlsx>엑셀 저장</button>
+    <button type="button" class="btn line" data-print>인쇄</button>
+    <button type="button" class="btn line" data-view>미리보기</button>
+  </div>
+  <div class="tool-row" style="margin-top:10px">
+    <button type="button" class="btn line sm" data-keep>이 문서 보관함에 저장</button>
+    <button type="button" class="btn line sm" data-convert>같은 내용으로 <span data-only="quote">거래명세서</span><span data-only="stmt" hidden>견적서</span> 만들기</button>
+    <button type="button" class="btn line sm" data-new>새 문서</button>
+  </div>
+  <div class="qt-preview" data-preview hidden></div>
+
+  <details class="tool-sec tool-fold" data-docs-box>
+    <summary><span class="tool-h">보관함 (저장한 문서)</span><span class="tool-fold-v" data-docs-sum>0건</span></summary>
+    <div class="tool-row" style="margin-top:12px">
+      <button type="button" class="btn line sm" data-docs-xlsx>목록을 엑셀로 (견적·거래 대장)</button>
+    </div>
+    <div class="qt-list" data-docs></div>
+  </details>
+
+  <details class="tool-sec tool-fold">
+    <summary><span class="tool-h">거래처·품목 목록 · 백업</span><span class="tool-fold-v" data-lists-sum>거래처 0 · 품목 0</span></summary>
+    <p class="tool-note">엑셀로 한 번에 넣을 수 있어요. 먼저 "엑셀로 내려받기"를 해서 그 모양 그대로 채워 넣으면 돼요.</p>
+    <h4 class="tool-sub-h">거래처</h4>
+    <div class="tool-row" style="margin-top:8px">
+      <button type="button" class="btn line sm" data-clients-out>엑셀로 내려받기</button>
+      <label class="btn line sm"><input class="tool-file" type="file" accept=".xlsx,.xls,.csv" data-clients-in>엑셀에서 불러오기</label>
+    </div>
+    <div class="qt-list" data-clients></div>
+    <h4 class="tool-sub-h">품목</h4>
+    <div class="tool-row" style="margin-top:8px">
+      <button type="button" class="btn line sm" data-products-out>엑셀로 내려받기</button>
+      <label class="btn line sm"><input class="tool-file" type="file" accept=".xlsx,.xls,.csv" data-products-in>엑셀에서 불러오기</label>
+    </div>
+    <div class="qt-list" data-products></div>
+    <h4 class="tool-sub-h">백업 (다른 기기로 옮기기)</h4>
+    <p class="tool-note">우리 회사 정보·도장·거래처·품목·보관함을 파일 하나로 받아 두었다가, 다른 컴퓨터나 휴대폰에서 불러올 수 있어요.</p>
+    <div class="tool-row" style="margin-top:8px">
+      <button type="button" class="btn line sm" data-backup>백업 파일 내려받기</button>
+      <label class="btn line sm"><input class="tool-file" type="file" accept=".json,application/json" data-restore>백업 파일 불러오기</label>
+    </div>
+  </details>
+</div>
+<datalist id="qt-products"></datalist>
+<span class="tool-glyphs" aria-hidden="true">품목을 하나 이상 적어 주세요 받는 곳 상호를 적어 주세요 우리 회사 상호 PDF를 만들고 있어요 엑셀을 만들고 있어요 미리보기를 그리고 있어요 저장했어요 보관함에 저장했어요 불러왔어요 지웠어요 열기 복사 삭제 빼기 위로 아래로 견적서 거래명세서 공급가액 세액 합계 일금 원정 영 일이삼사오육칠팔구십백천만억조 건 개 쪽 새 번호 도장을 넣었어요 흰 바탕을 지웠어요 거래처를 저장했어요 품목을 저장했어요 백업 파일 이 파일은 백업 파일이 아니에요 덮어쓸까요 팝업이 막혀 있어요 ☆ ★ ✕ ↑ ↓ ₩ · ( ) 0123456789</span>

@@ -41,9 +41,6 @@ kramdown:
   input: GFM
   auto_ids: true
 
-# 도구 메뉴의 AI 도구가 부를 주소 (비어 있으면 AI 도구는 "준비 중"으로 보여요)
-tools_ai_endpoint: ""
-
 plugins:
   - jekyll-sitemap
 
@@ -54,4 +51,3 @@ exclude:
   - Gemfile.lock
   - vendor
   - tests
-  - workers

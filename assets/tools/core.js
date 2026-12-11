@@ -204,62 +204,78 @@
     return /^image\//i.test(f.type) || T.isHeic(f) || /^(jpe?g|png|webp|gif|bmp|avif|hei[cf])$/.test(T.ext(f.name));
   };
 
-  /* ───── AI 도구 ─────
-     data-ai 에 적힌 중계 서버로 글을 보내고 답을 받아요. 서버 주소가 비어 있으면 "준비 중". */
-  T.aiReady = function (tool) { return !!tool.getAttribute('data-ai'); };
-  T.ai = function (tool, payload) {
-    var url = tool.getAttribute('data-ai');
-    if (!url) return Promise.reject(new Error('AI 기능은 준비 중이에요. 곧 열어 드릴게요.'));
-    var ctl = w.AbortController ? new AbortController() : null;
-    var tm = setTimeout(function () { if (ctl) ctl.abort(); }, 75000);
-    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: ctl ? ctl.signal : undefined })
-      .then(function (r) {
-        return r.json().then(null, function () { return {}; }).then(function (j) {
-          if (!r.ok || j.error) throw Object.assign(new Error(j.error || 'AI에게 묻지 못했어요. 잠시 뒤 다시 눌러 주세요.'), { known: true });
-          return j;
-        });
-      })
-      .then(function (j) { clearTimeout(tm); return j; }, function (e) {
-        clearTimeout(tm);
-        if (e && e.known) throw e;
-        if (e && e.name === 'AbortError') throw new Error('답이 너무 늦어요. 글을 줄여서 다시 해 주세요.');
-        throw new Error('AI 서버에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.');
+  /* ───── 더 불러오는 부품 ─────
+     paper.js(한글 PDF 만들기)·lock.js(PDF 암호) 같은 공통 부품과 엑셀 라이브러리 */
+  T.need = function (tool, name) { return T.script(T.url(tool, name + '.js')); };
+  /* paper.js(한글 PDF)는 처음 쓸 때 불러와요. 불러오면 임시 함수를 진짜 함수로 바꿔 끼워요. */
+  function lazy(name, file) {
+    var stub = T[name] = function (tool) {
+      var args = arguments;
+      return T.need(tool, file).then(function () {
+        if (T[name] === stub) throw new Error('load ' + file);
+        return T[name].apply(T, args);
       });
+    };
+  }
+  lazy('paper', 'paper');        /* T.paper(tool) → 한글 PDF 도우미. PDF 암호는 T.need(tool, 'lock') 뒤에 T.lockPdf(PDFLib, pdf, 암호) */
+  T.exceljs = function (tool) { return T.vendor(tool, 'exceljs.min.js', 'ExcelJS'); };
+  T.sheetjs = function (tool) { return T.vendor(tool, 'xlsx.full.min.js', 'XLSX'); };
+  T.readBytes = function (file) {
+    if (file.arrayBuffer) return file.arrayBuffer();
+    return new Promise(function (ok, no) {
+      var r = new FileReader();
+      r.onload = function () { ok(r.result); };
+      r.onerror = function () { no(new Error('파일을 읽지 못했어요.')); };
+      r.readAsArrayBuffer(file);
+    });
   };
-  /* AI 도구 공통 틀: 글 칸·글자수·[실행]·[지우기]·준비 중 안내.
-     o = { max, busy: '…하고 있어요', payload: function (text) {}, show: function (json) {} } */
-  T.aiTool = function (el, o) {
-    var $ = function (s) { return T.$(s, el); };
-    var ta = $('[data-text]'), go = $('[data-go]'), after = $('[data-after]'), wait = $('[data-wait]');
-    var count = T.counter(ta, $('[data-count]'), o.max), busy = false;
-    if (!T.aiReady(el)) { wait.hidden = false; go.disabled = true; }
-    function run() {
-      if (busy || !T.aiReady(el)) return;
-      var text = ta.value.trim(), n = count();
-      if (!text) { T.msg(el, '글을 넣어 주세요.', 'error'); ta.focus(); return; }
-      if (n > o.max) { T.msg(el, '글이 너무 길어요. ' + T.num(o.max) + '자까지 넣을 수 있어요 (지금 ' + T.num(n) + '자).', 'error'); return; }
-      busy = true; T.busy(go, true, o.busy); T.msg(el, o.busy + ' 보통 5~20초 걸려요.', 'busy');
-      T.ai(el, o.payload(text)).then(function (j) {
-        after.hidden = false; o.show(j, text);
-      }, function (e) { T.msg(el, e.message, 'error'); })
-        .then(function () { busy = false; T.busy(go, false); });
+
+  /* 이 기기에 저장 (localStorage). 저장이 막힌 브라우저(사생활 보호 모드 등)에서는 조용히 넘어가요. */
+  T.store = function (key) {
+    var k = 'officeGuide.tool.' + key;
+    return {
+      get: function (def) {
+        try { var v = w.localStorage.getItem(k); return v == null ? def : JSON.parse(v); } catch (e) { return def; }
+      },
+      set: function (v) {
+        try { w.localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; }
+      }
+    };
+  };
+
+  /* 숫자 ↔ 글자 */
+  T.won = function (n) { n = Math.round(Number(n) || 0); return (n < 0 ? '-' : '') + Math.abs(n).toLocaleString('ko-KR'); };
+  T.parseNum = function (v) {
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    var s = String(v == null ? '' : v).replace(/[,\s원₩￦]/g, '').replace(/^\((.*)\)$/, '-$1');
+    if (!s || s === '-') return 0;
+    var n = Number(s);
+    return isFinite(n) ? n : NaN;
+  };
+  /* 한글 금액: 1100000 → "일백일십만" (견적서 "일금 ○○원정" 에 쓰는 모양) */
+  T.hangulMoney = function (n) {
+    n = Math.round(Math.abs(Number(n) || 0));
+    if (!n) return '영';
+    var dg = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
+    var small = ['', '십', '백', '천'], big = ['', '만', '억', '조', '경'];
+    var out = '', g = 0;
+    while (n > 0 && g < big.length) {
+      var part = n % 10000, s = '';
+      for (var i = 3; i >= 0; i--) {
+        var dd = Math.floor(part / Math.pow(10, i)) % 10;
+        if (dd) s += dg[dd] + small[i];
+      }
+      if (s) out = s + big[g] + out;
+      n = Math.floor(n / 10000); g++;
     }
-    go.addEventListener('click', run);
-    ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); } });
-    $('[data-clear]').addEventListener('click', function () { ta.value = ''; count(); after.hidden = true; T.msg(el, ''); ta.focus(); });
-    return { run: run, ta: ta, count: count };
+    return out;
   };
-  /* 글자수 세기 칸 (최대 글자수 넘으면 빨갛게) */
-  T.counter = function (ta, box, max) {
-    function upd() {
-      var n = Array.from(ta.value).length;
-      box.textContent = T.num(n) + ' / ' + T.num(max) + '자';
-      box.classList.toggle('is-over', n > max);
-      return n;
-    }
-    ta.addEventListener('input', upd); upd();
-    return upd;
+  T.today = function (dt) {
+    dt = dt || new Date();
+    function p(x) { return (x < 10 ? '0' : '') + x; }
+    return dt.getFullYear() + '-' + p(dt.getMonth() + 1) + '-' + p(dt.getDate());
   };
+
   T.copy = function (tool, text, okMsg) {
     var done = function () { T.msg(tool, okMsg || '복사했어요.', 'ok'); };
     if (navigator.clipboard && w.isSecureContext) return navigator.clipboard.writeText(text).then(done, fallback);
