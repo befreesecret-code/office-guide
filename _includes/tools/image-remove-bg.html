@@ -1,0 +1,28 @@
+<div class="tool-sec">
+  {% include tools/_drop.html title="배경을 지울 사진을 여기에 끌어다 놓으세요" sub="JPG·PNG·WEBP·HEIC · 사람·물건 사진에 잘 맞아요 · 파일은 인터넷으로 보내지 않아요" accept="image/*,.heic,.heif" button="사진 고르기" %}
+  <p class="tool-note">처음 한 번은 배경을 알아보는 AI 모델(약 20MB)을 내려받아요. 그다음부터는 바로 돼요.</p>
+</div>
+<div class="tool-sec" data-after hidden>
+  <div class="tool-opts">
+    <label class="tf"><span class="tf-label">바탕</span>
+      <select class="tin" data-bg>
+        <option value="none" selected>투명 (PNG)</option>
+        <option value="#ffffff">흰색 (JPG)</option>
+        <option value="custom">색 고르기 (JPG)</option>
+      </select></label>
+    <label class="tf" data-cbox hidden><span class="tf-label">바탕색</span><input class="tin" data-color type="color" value="#4a7bd0"></label>
+    <label class="tf"><span class="tf-label">가장자리</span>
+      <select class="tin" data-edge>
+        <option value="soft">부드럽게 (머리카락·털)</option>
+        <option value="normal" selected>보통</option>
+        <option value="hard">또렷하게 (물건·글자)</option>
+      </select></label>
+  </div>
+  <div class="tool-preview checker" data-stage></div>
+  <div class="tool-row">
+    <button type="button" class="btn" data-go>저장하기</button>
+    <button type="button" class="btn line" data-orig>원본 보기</button>
+    <button type="button" class="btn line" data-clear>다른 사진 고르기</button>
+  </div>
+</div>
+<span class="tool-glyphs" aria-hidden="true">배경을 지우고 있어요 AI 모델을 내려받고 있어요 사진을 읽고 있어요 배경을 지웠어요 바탕과 가장자리를 고른 뒤 저장하세요 저장했어요 내려받기를 시작했어요 결과 보기 원본 보기 모델을 내려받지 못했어요 인터넷 연결을 확인하고 다시 해 주세요 이 브라우저에서는 배경 지우기를 쓸 수 없어요 크롬 엣지 사파리 최신 버전에서 써 주세요 사진이 커서 긴 쪽을 픽셀로 줄였어요</span>

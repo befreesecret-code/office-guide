@@ -1,6 +1,6 @@
 # 직장인 생활백서 (office-guide)
 
-직장인을 위한 실무 정보(회계, 뉴스) 사이트. 뉴스는 클로드 API 로 매일 자동 작성. 엑셀·급여노무·문서작성·계산기 메뉴는 사용자 요청으로 지웠다(2026-12).
+직장인을 위한 실무 정보(회계, 뉴스)와 업무 도구 사이트. 뉴스는 사용자가 대화창에 준 자료로 작성(자동 작성은 꺼짐). 엑셀·급여노무·문서작성·계산기 메뉴는 사용자 요청으로 지웠다(2026-12).
 목표: 콘텐츠를 채운 뒤 정식 배포 → 구글 애드센스 승인 → 광고 수익.
 
 ## 사용자에 대해
@@ -113,6 +113,20 @@
   프로그램 점검: 본문 2,800자 이상, 소제목 3개 이상, 표 1개 이상, 출처 3개 이상.
 - API 키는 깃허브 저장소 Secrets 의 `ANTHROPIC_API_KEY` (사용자가 넣음). 끄기: Actions > 매일 뉴스 글 쓰기 > Disable workflow.
 - `.github/` 는 점(.)으로 시작해 Jekyll 이 사이트에 넣지 않는다.
+
+## 도구 메뉴 (2026-12-11, 사용자 요청: "직장인이 업무에 필요한 도구를 하나씩 넣는다")
+- 메뉴 `tools`, 카테고리 pdf(PDF 도구)·image(이미지 도구)·text(글자 도구)·calc(계산·변환)·ai(AI 도구). 도구 19개.
+- 도구 하나 = 글 하나 + 화면 + 움직임:
+  - `_posts/2026-12-11-<id>.md` — front matter 에 `tool: <id>` (AI 도구는 `tool_ai: true` 도). 본문은 사용법·쓰임새·주의·FAQ.
+    날짜는 09:59 부터 1분씩 앞당김 → 목록 순서. 도구 글은 날짜·수정일을 안 보이고(관리자만), 홈 "최신 글"에서 빠진다.
+  - `_includes/tools/<id>.html` — 화면 모양(HTML). 글꼴이 미리 준비되도록 화면은 HTML 로 적고, 나중에 나올 안내 문구는 `.tool-glyphs` 에 미리 적는다.
+  - `assets/tools/<id>.js` — `OGT.def('<id>', function (el, T) { ... return 정리함수; })`. 공통 도움 함수는 `assets/tools/core.js` (전역 `OGT`).
+  - `_includes/tool.html` 이 섹션을 만들고 core.js 를 부른다. 페이지 바꿔 끼우기(site.js) 뒤에도 다시 붙는다.
+- 파일은 서버로 보내지 않고 브라우저 안에서만 처리(AI 도구만 예외). 외부 라이브러리는 `assets/tools/vendor/` 에 직접 둔다(라이선스는 `vendor/licenses/`):
+  pdf-lib, pdf.js(.mjs→.js 로 이름 바꿈, cmaps 포함), heic-to(LGPL), jszip, qrcode-generator, diff, onnxruntime-web(wasm), U²-Net 작은 모델 `models/u2netp.onnx`(배경 지우기, Apache-2.0).
+- AI 도구 3개(spell-check·ai-summary·ai-rewrite): 브라우저 → `_config.yml` 의 `tools_ai_endpoint` 주소 → `workers/ai-proxy`(Cloudflare Workers, 키 보관·하루 횟수 제한) → 클로드 API.
+  `tools_ai_endpoint` 가 비어 있으면 화면에 "준비 중". 서버 설정·올리는 법은 `workers/ai-proxy/README.md`. `workers/` 는 사이트에 안 들어간다(exclude).
+- 시험: 도구는 Playwright 로 실제 파일을 넣고 결과 파일을 열어 확인했다(PDF 쪽 순서·돌림, 그림 크기·EXIF, QR 디코드, 계산값). 한글 내려받기 이름을 보려면 `LANG=C.UTF-8` 로 실행.
 
 ## 회계 메뉴 (전자책 「경리회계실무의 정석」을 옮긴 글 80개)
 - 카테고리 10개: basics·sales·bank·tax-invoice·payroll·vat·closing·accounts(계정과목 사전 45개)·industry·reports.

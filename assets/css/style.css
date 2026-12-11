@@ -458,7 +458,7 @@ textarea.tin { min-height: 220px; padding: 12px 14px; line-height: 1.75; resize:
 
 /* 미리보기 그림 */
 .tool-preview { display: flex; justify-content: center; margin-top: 18px; padding: 18px; background: #f6f6f3; }
-.tool-preview img, .tool-preview canvas { max-width: 100%; height: auto; }
+.tool-preview img, .tool-preview canvas { max-width: 100%; max-height: 72vh; width: auto; height: auto; }
 .tool-preview.checker { background: repeating-conic-gradient(#e9e9e6 0 25%, #fff 0 50%) 0 0 / 18px 18px; }
 
 /* 글 비교 결과 */
