@@ -1240,6 +1240,26 @@ OGT.def('sign', function (el, T) {
       .then(function () { opening = false; });
   });
 
+  /* 다른 도구(근로계약서의 "서명하러 가기")가 넘겨준 PDF 를 바로 열어요.
+     sessionStorage 'officeGuide.handoff.sign' = { name, b64, t }. 한 번 읽으면 지우고, 10분이 지난 것은 열지 않아요. */
+  (function () {
+    var K = 'officeGuide.handoff.sign', s = null, h = null;
+    try { s = w.sessionStorage.getItem(K); if (s != null) w.sessionStorage.removeItem(K); } catch (e) { s = null; }
+    if (!s) return;
+    try { h = JSON.parse(s); } catch (e) { h = null; }
+    if (!h || typeof h.b64 !== 'string' || !(Date.now() - (+h.t || 0) < 600000)) return;
+    var bin;
+    try { bin = w.atob(h.b64); } catch (e) { return; }
+    var u = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    showTab('sign');
+    opening = true;
+    T.msg(el, '넘겨받은 PDF를 여는 중이에요…');
+    openBytes(u, String(h.name || '계약서.pdf'), u.length)
+      .catch(function (e) { fail(e, '넘겨받은 PDF를 열지 못했어요.'); })
+      .then(function () { opening = false; });
+  })();
+
   return function () {
     if (ro) ro.disconnect();
     if (io) io.disconnect();

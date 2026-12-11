@@ -703,6 +703,86 @@ textarea.tin { min-height: 220px; padding: 12px 14px; line-height: 1.75; resize:
   .sg-stage { padding: 14px; }
 }
 
+/* 근로계약서 (assets/tools/contract.js)
+   좁은 화면이 기본 모양이고, 도구 칸이 640px 이상이면(@container) 요일별 시간표·연봉 구성 줄이 한 줄 표가 돼요.
+   양식 고르기(.qt-tpls)·도장(.qt-stamp)·미리보기(.qt-preview)·보관함(.qt-list)은 견적서와 같은 모양을 써요. */
+.ct { container-type: inline-size; }
+.ct .ct-num { text-align: right; font-variant-numeric: tabular-nums; }
+.ct-looks { gap: 10px 20px; margin-top: 14px; }
+.ct-en { font-weight: 400; letter-spacing: 0; color: var(--mute); }
+.ct-days { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 16px; }
+.ct-days > .tf-label { flex-basis: 100%; }
+.ct-sum { margin: 14px 0 0; padding: 10px 14px; font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--ink); background: var(--soft); font-variant-numeric: tabular-nums; }
+.ct-sub-h { margin: 20px 0 0; }
+.ct-text { min-height: 96px; }
+.ct .qt-join .ct-cycle { flex: 0 0 96px; }
+.ct .qt-join .ct-cycle + .tin { flex: 1 1 auto; min-width: 0; }
+.ct .qt-join .ct-cycle:has(+ [hidden]) { flex: 1 1 auto; }
+.ct-extra { display: grid; gap: 10px; }
+.ct-extra .tchk { align-items: flex-start; line-height: 1.55; }
+.ct-extra .tchk input { flex: none; margin-top: 1px; }
+
+/* 요일별 시간표 (단시간·알바) */
+.ct-week { margin-top: 4px; border-top: 1px solid var(--ink); }
+.ct-wh { display: none; }
+.ct-wr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.ct-wd { grid-column: 1 / -1; font-weight: 700; color: var(--ink); }
+.ct-wf { display: block; min-width: 0; }
+.ct-wc { display: block; margin: 0 0 3px 1px; font-size: 11.5px; line-height: 1.3; color: var(--mute); }
+.ct-wt { grid-column: 1 / -1; font-size: 13px; color: var(--sub); font-variant-numeric: tabular-nums; }
+.ct-wr.is-off .ct-wf { display: none; }
+.ct-wr.is-off .ct-wd { font-weight: 400; color: var(--sub); }
+.ct-wr.is-off .ct-wt { color: var(--mute); }
+
+/* 기타 수당·연봉 구성 줄 */
+.ct-rows { margin-top: 10px; border-top: 1px solid var(--ink); }
+.ct-rows:empty { display: none; }
+.ct-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 40px; align-items: end; gap: 6px 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.ct-row.is-comp { grid-template-areas: "name amt amt" "note note del"; }
+.ct-row.is-comp .ct-rf-name { grid-area: name; }
+.ct-row.is-comp .ct-rf-amt { grid-area: amt; }
+.ct-row.is-comp .ct-rf-note { grid-area: note; }
+.ct-row.is-comp .ct-del { grid-area: del; }
+.ct-rf { display: block; min-width: 0; }
+.ct-del { width: 40px; height: 44px; }
+
+/* 법 기준 점검 */
+.ct-check-n { margin-left: 6px; font-weight: 400; letter-spacing: 0; color: var(--mute); }
+.ct-checks { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+.ct-checks li { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.65; color: var(--text); word-break: keep-all; overflow-wrap: anywhere; }
+.ct-checks b { justify-self: start; padding: 0 7px; font-size: 12px; line-height: 21px; font-weight: 700; white-space: nowrap; border: 1px solid; }
+.ct-checks .is-bad b { color: #fff; background: #b3261e; border-color: #b3261e; }
+.ct-checks .is-bad span { color: var(--ink); }
+.ct-checks .is-warn b { color: #7a4d00; background: #fff4d6; border-color: #e2b23f; }
+.ct-checks .is-ok b { color: var(--ink); background: #fff; border-color: var(--ink); }
+.ct-checks .is-info b { color: var(--sub); background: var(--soft); border-color: #dcdcd7; }
+
+/* 시간표 한 줄 모양: 칸이 좁으면(640~819px) 글자·여백을 줄여 "오전 10:00" 이 잘리지 않게 해요. */
+@container (min-width: 640px) {
+  .ct-wh, .ct-wr { grid-template-columns: 80px repeat(4, minmax(0, 1fr)) 88px; column-gap: 6px; align-items: center; }
+  .ct-wh { display: grid; padding: 8px 0; background: #fafaf8; border-bottom: 1px solid var(--line); font-size: 12.5px; font-weight: 700; line-height: 1.25; color: var(--sub); text-align: center; word-break: keep-all; }
+  .ct-wh span:first-child { text-align: left; padding-left: 4px; }
+  .ct-wr { padding: 6px 0; }
+  .ct-wd, .ct-wt { grid-column: auto; }
+  .ct-wd { padding-left: 4px; white-space: nowrap; }
+  .ct-wc { display: none; }
+  .ct-wr .tin { min-height: 38px; padding: 0 4px 0 7px; font-size: 14px; }
+  .ct-wr .tin::-webkit-calendar-picker-indicator { margin-left: 2px; }
+  .ct-wr.is-off .ct-wf { display: block; visibility: hidden; }
+  .ct-wt { text-align: center; line-height: 1.35; word-break: keep-all; }
+  .ct-row { grid-template-columns: minmax(0, 1fr) 180px 40px; }
+  .ct-row.is-comp { grid-template-columns: minmax(0, 1fr) 160px minmax(0, 1.5fr) 40px; grid-template-areas: "name amt note del"; }
+}
+/* 양식 10가지는 넓은 화면에서 5칸 × 2줄 (그냥 줄바꿈하면 9칸 + 1칸으로 나뉘어요) */
+@container (min-width: 720px) {
+  .ct .qt-tpls { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ct .qt-tpl { width: auto; }
+}
+@container (min-width: 820px) {
+  .ct-wh, .ct-wr { grid-template-columns: 96px repeat(4, minmax(0, 1fr)) 112px; column-gap: 8px; }
+  .ct-wr .tin { padding: 0 8px; font-size: 15px; }
+}
+
 @media (max-width: 860px) {
   .tool { padding: 20px 0 18px; }
   .tool-drop { padding: 26px 14px; }
