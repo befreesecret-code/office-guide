@@ -272,7 +272,7 @@
   };
 
   /* 표 그리기: cols = [{ w, align, label }], rows = [[글, 글…]] → 위쪽 y 부터 줄 높이 rh 로.
-     o = { head: true(머리줄), headFill, size, stroke, lw, fills: [i → 색] }. 끝난 y 를 돌려줘요. */
+     o = { head: true(머리줄), headFill, headColor, color, size, stroke, lw, fills: [i → 색] }. 끝난 y 를 돌려줘요. */
   Page.prototype.table = function (x, y, cols, rows, o) {
     o = o || {};
     var self = this, rh = o.rh || 7, size = o.size || 9;
@@ -282,7 +282,8 @@
       cols.forEach(function (c, i) {
         self.cell(cx, cy, c.w, rh, cells[i], {
           size: size, align: isHead ? 'center' : (c.align || 'left'), bold: bold || isHead,
-          fill: isHead ? (o.headFill || '#f2f2ef') : fill, stroke: o.stroke || '#555555', lw: o.lw || 0.2, minSize: o.minSize
+          fill: isHead ? (o.headFill || '#f2f2ef') : fill, stroke: o.stroke || '#555555', lw: o.lw || 0.2, minSize: o.minSize,
+          color: isHead ? o.headColor : o.color
         });
         cx += c.w;
       });

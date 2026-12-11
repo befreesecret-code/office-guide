@@ -1,22 +1,78 @@
+{%- comment -%}
+  견적서·거래명세서 화면. 움직임은 assets/tools/quote.js.
+  data-show="…" : 양식에 따라 보이는 칸. 아래 표시 중 하나라도 맞으면 보여요(겹쳐 있으면 둘 다 맞아야 보여요).
+    quote·stmt(문서 종류) / mode-goods·mode-svc·mode-build(품목 칸) / lay-<모양> / lang-ko·lang-en / tpl-<양식 id>
+  처음 모양은 "견적서 · 기본" 양식이에요. 다른 양식에서만 보이는 칸에는 hidden 을 미리 붙여 둬요.
+  양식 그림: assets/tools/thumbs/<양식 id>.png (예시 내용으로 만든 PDF 첫 쪽. 모양을 바꾸면 다시 찍고 ?v= 를 올려요)
+{%- endcomment -%}
+{%- assign thumbs = '/assets/tools/thumbs/' | relative_url -%}
+{%- assign tpls = "q-basic,quote,기본,가장 흔한 모양,p;q-blue,quote,파랑,기본 · 파란 선,p;q-green,quote,초록,기본 · 초록 선,p;q-modern,quote,모던,선이 적은 모양,p;q-letter,quote,공문형,수신·제목 공문,p;q-simple,quote,간단,한 장 간단 견적,p;q-build,quote,공사·인테리어,재료비·노무비·경비,l;q-service,quote,용역·인건비,인원×기간×단가,p;q-en,quote,영문,QUOTATION · 외화,p;s-pair,stmt,2부 컬러,보관용 2부 · 색,p;s-pair-mono,stmt,2부 흑백,흑백 프린터용,p;s-single,stmt,1부 컬러,A4 한 장에 1부,p;s-single-mono,stmt,1부 흑백,1부 · 흑백,p;s-month,stmt,월합계,한 달 거래 · 잔액,p;s-simple,stmt,간이형,영수증 겸용,p" | split: ";" -%}
 <div class="qt" data-qt>
-  <div class="tool-tabs" role="tablist" aria-label="문서 종류">
-    <button type="button" class="tool-tab on" role="tab" data-kind="quote">견적서</button>
-    <button type="button" class="tool-tab" role="tab" data-kind="stmt">거래명세서</button>
+  <div class="tool-tabs" role="tablist" aria-label="문서 종류" data-qt-top>
+    <button type="button" class="tool-tab on" role="tab" aria-selected="true" data-kind="quote">견적서</button>
+    <button type="button" class="tool-tab" role="tab" aria-selected="false" data-kind="stmt">거래명세서</button>
   </div>
+
+  <section class="tool-sec">
+    <h3 class="tool-h">양식 고르기</h3>
+    <div class="qt-tpls" role="radiogroup" aria-label="양식">
+      {%- for row in tpls -%}
+      {%- assign t = row | split: "," -%}
+      <button type="button" class="qt-tpl{% if forloop.first %} on{% endif %}" role="radio" aria-checked="{% if forloop.first %}true{% else %}false{% endif %}" data-tpl="{{ t[0] }}" data-show="{{ t[1] }}"{% if t[1] == 'stmt' %} hidden{% endif %}>
+        <span class="qt-tpl-img"><img src="{{ thumbs }}{{ t[0] }}.png?v=1" alt="" {% if t[4] == 'l' %}width="76" height="54"{% else %}width="76" height="107"{% endif %} loading="lazy" decoding="async"></span>
+        <b>{{ t[2] }}</b><small>{{ t[3] }}</small>
+      </button>
+      {%- endfor -%}
+    </div>
+    <p class="tool-note qt-tpl-hint">
+      <span data-show="tpl-q-basic">가장 많이 쓰는 견적서 모양이에요. 위에 합계금액(한글·숫자), 오른쪽에 공급자 칸과 도장, 아래에 품목 표가 들어가요.</span>
+      <span data-show="tpl-q-blue" hidden>기본 모양과 같고, 제목과 선이 파란색이에요.</span>
+      <span data-show="tpl-q-green" hidden>기본 모양과 같고, 제목과 선이 초록색이에요.</span>
+      <span data-show="tpl-q-modern" hidden>선을 줄인 깔끔한 모양이에요. 합계금액이 검은 띠 안에 크게 보여요.</span>
+      <span data-show="tpl-q-letter" hidden>회사 공문처럼 문서번호·수신·제목과 본문(1. 2.)을 쓰고, 아래에 견적 내역을 붙여요. 관공서나 큰 회사에 낼 때 좋아요.</span>
+      <span data-show="tpl-q-simple" hidden>한 장짜리 간단한 견적서예요. 품목 표에는 금액만 보이고, 공급가액·부가세·합계는 아래에 따로 적혀요.</span>
+      <span data-show="tpl-q-build" hidden>공사·인테리어 견적서예요. 품목마다 재료비·노무비·경비 단가를 적고, 일반관리비·이윤(%)과 끝수 정리를 넣을 수 있어요. 첫 쪽은 요약, 다음 쪽부터 내역서예요(가로 A4).</span>
+      <span data-show="tpl-q-service" hidden>용역·인건비 견적서예요. 품목마다 인원 × 기간 × 단가로 계산해요. 예: 1명 × 12개월 × 80만 원 = 960만 원.</span>
+      <span data-show="tpl-q-en" hidden>영문 견적서(QUOTATION)예요. 받는 곳·우리 회사 정보·품목을 영어로 적어 주세요. 통화(달러·유로·엔·위안)를 고를 수 있고, 수출이면 부가세를 "면세·영세율"로 두세요.</span>
+      <span data-show="tpl-s-pair" hidden>A4 한 장 위아래에 공급자 보관용(빨강)과 공급받는자 보관용(파랑) 2부가 들어가요. 품목이 많으면 1부씩 따로 뽑혀요.</span>
+      <span data-show="tpl-s-pair-mono" hidden>2부 양식을 검은색으로만 그려요. 흑백 프린터에 좋아요.</span>
+      <span data-show="tpl-s-single" hidden>공급받는자 보관용 1부만 A4 한 장 크기로 뽑아요.</span>
+      <span data-show="tpl-s-single-mono" hidden>1부 양식을 검은색으로만 그려요.</span>
+      <span data-show="tpl-s-month" hidden>한 달 동안의 거래를 날짜별로 모아 한 장에 적어요. 전월 미수와 입금액을 적으면 잔액을 계산해 줘요.</span>
+      <span data-show="tpl-s-simple" hidden>작은 가게용 간이 거래명세서예요. A4 한 장에 2부가 들어가고, 아래에 "위 금액을 정히 영수(청구)함"이 적혀서 영수증으로도 써요.</span>
+    </p>
+    <div class="tool-row" style="margin-top:12px">
+      <button type="button" class="btn line sm" data-sample>이 양식 예시로 채워 보기</button>
+      <span class="tool-note" style="margin:0">예시를 넣고 "미리보기"를 누르면 완성 모양을 볼 수 있어요.</span>
+    </div>
+  </section>
 
   <section class="tool-sec">
     <h3 class="tool-h">문서 정보</h3>
     <div class="tool-opts">
       <label class="tf"><span class="tf-label">문서번호</span><input class="tin" data-f="no" autocomplete="off"></label>
-      <label class="tf"><span class="tf-label"><span data-only="quote">견적일자</span><span data-only="stmt" hidden>거래일자</span></span><input class="tin" type="date" data-f="date"></label>
-      <label class="tf" data-only="quote"><span class="tf-label">건명 (제목)</span><input class="tin" data-f="title" placeholder="예: 사무실 복합기 임대" autocomplete="off"></label>
-      <label class="tf" data-only="quote"><span class="tf-label">유효기간</span><input class="tin" data-f="valid" placeholder="예: 견적일로부터 30일" autocomplete="off"></label>
-      <label class="tf" data-only="quote"><span class="tf-label">납기 (납품일)</span><input class="tin" data-f="due" placeholder="예: 발주 후 7일 이내" autocomplete="off"></label>
-      <label class="tf" data-only="quote"><span class="tf-label">결제 조건</span><input class="tin" data-f="pay" placeholder="예: 납품 후 30일 이내 현금" autocomplete="off"></label>
-      <label class="tf" data-only="stmt" hidden><span class="tf-label">인쇄 모양</span>
-        <select class="tin" data-f="copies">
-          <option value="two">한 장에 2부 (공급자용·공급받는자용)</option>
-          <option value="one">공급받는자 보관용 1부</option>
+      <label class="tf"><span class="tf-label"><span data-show="quote">견적일자</span><span data-show="stmt" hidden>거래일자</span></span><input class="tin" type="date" data-f="date"></label>
+      <label class="tf" data-show="lay-month" hidden><span class="tf-label">거래기간</span><input class="tin" data-f="period" placeholder="예: 2026년 12월 1일 ~ 12월 31일" autocomplete="off"></label>
+      <label class="tf" data-show="quote"><span class="tf-label"><span data-show="mode-goods">건명 (제목)</span><span data-show="mode-build" hidden>공사명</span><span data-show="mode-svc" hidden>용역명</span></span><input class="tin" data-f="title" placeholder="예: 사무실 복합기 임대" autocomplete="off"></label>
+      <label class="tf qt-wide" data-show="mode-build" hidden><span class="tf-label">공사 장소</span><input class="tin" data-f="site" placeholder="예: 서울시 마포구 ○○아파트 101동 1203호" autocomplete="off"></label>
+      <label class="tf" data-show="quote"><span class="tf-label">유효기간</span><input class="tin" data-f="valid" placeholder="예: 견적일로부터 30일" autocomplete="off"></label>
+      <label class="tf" data-show="quote"><span class="tf-label"><span data-show="mode-goods">납기 (납품일)</span><span data-show="mode-build" hidden>공사 기간</span><span data-show="mode-svc" hidden>용역 기간</span></span><input class="tin" data-f="due" placeholder="예: 발주 후 7일 이내" autocomplete="off"></label>
+      <label class="tf" data-show="quote"><span class="tf-label">결제 조건</span><input class="tin" data-f="pay" placeholder="예: 납품 후 30일 이내 현금" autocomplete="off"></label>
+      <label class="tf" data-show="lang-en" hidden><span class="tf-label">통화</span>
+        <select class="tin" data-f="cur">
+          <option value="KRW">원화 (KRW ₩)</option>
+          <option value="USD">미국 달러 (USD $)</option>
+          <option value="EUR">유로 (EUR €)</option>
+          <option value="JPY">일본 엔 (JPY ¥)</option>
+          <option value="CNY">중국 위안 (CNY)</option>
+        </select>
+      </label>
+      <label class="tf" data-show="lay-month" hidden><span class="tf-label">전월 미수 (지난달까지 못 받은 돈)</span><input class="tin" data-f="prev" inputmode="numeric" placeholder="0" autocomplete="off"></label>
+      <label class="tf" data-show="lay-month" hidden><span class="tf-label">입금액 (이번 달에 받은 돈)</span><input class="tin" data-f="paid" inputmode="numeric" placeholder="0" autocomplete="off"></label>
+      <label class="tf" data-show="lay-mini" hidden><span class="tf-label">맨 아래 문구</span>
+        <select class="tin" data-f="recv">
+          <option value="bill">위 금액을 정히 청구함 (아직 안 받음)</option>
+          <option value="recv">위 금액을 정히 영수함 (돈 받음)</option>
         </select>
       </label>
     </div>
@@ -29,7 +85,7 @@
     </div>
     <div class="tool-opts">
       <label class="tf qt-wide"><span class="tf-label">상호 (이름)</span>
-        <span class="qt-join"><input class="tin" data-f="client.name" placeholder="예: (주)한빛상사" autocomplete="off"><select class="tin qt-honor" data-f="client.honor" aria-label="호칭"><option>귀중</option><option>귀하</option><option>님</option></select></span>
+        <span class="qt-join"><input class="tin" data-f="client.name" placeholder="예: (주)한빛상사" autocomplete="off"><select class="tin qt-honor" data-f="client.honor" aria-label="호칭"><option>귀중</option><option>귀하</option><option>님</option><option value="">(없음)</option></select></span>
       </label>
       <label class="tf"><span class="tf-label">담당자 (참조)</span><input class="tin" data-f="client.person" placeholder="예: 구매팀 김민수 과장" autocomplete="off"></label>
       <label class="tf"><span class="tf-label">사업자등록번호</span><input class="tin" data-f="client.bizno" inputmode="numeric" placeholder="123-45-67890" autocomplete="off"></label>
@@ -89,15 +145,25 @@
           <option value="none">면세·영세율 (부가세 없음)</option>
         </select>
       </label>
-      <label class="tf"><span class="tf-label">세액 원 단위 미만</span>
+      <label class="tf"><span class="tf-label">세액 <span data-show="lang-ko">원 단위</span><span data-show="lang-en" hidden>끝자리</span> 미만</span>
         <select class="tin" data-f="round">
           <option value="floor">버림 (세금계산서와 같게)</option>
           <option value="round">반올림</option>
         </select>
       </label>
+      <label class="tf" data-show="mode-build" hidden><span class="tf-label">일반관리비 (직접공사비의 %)</span><input class="tin" data-f="rate1" inputmode="decimal" placeholder="예: 5 (없으면 비워 두기)" autocomplete="off"></label>
+      <label class="tf" data-show="mode-build" hidden><span class="tf-label">이윤 (직접공사비의 %)</span><input class="tin" data-f="rate2" inputmode="decimal" placeholder="예: 10 (없으면 비워 두기)" autocomplete="off"></label>
+      <label class="tf" data-show="mode-build" hidden><span class="tf-label">끝수 정리 (단위 미만 버림)</span>
+        <select class="tin" data-f="cut">
+          <option value="0">하지 않음</option>
+          <option value="1000">천 원 미만 버림</option>
+          <option value="10000">만 원 미만 버림</option>
+          <option value="100000">십만 원 미만 버림</option>
+        </select>
+      </label>
     </div>
     <div class="qt-items" data-items>
-      <div class="qt-ih" aria-hidden="true"><span>No</span><span data-only="stmt" hidden>월일</span><span>품목</span><span>규격</span><span>단위</span><span>수량</span><span>단가</span><span>금액</span><span>비고</span><span></span></div>
+      <div class="qt-ih" aria-hidden="true"><span>No</span><span data-show="stmt" hidden>월일</span><span data-show="mode-goods">품목</span><span data-show="mode-svc" hidden>구분</span><span data-show="mode-build" hidden>품명</span><span data-show="mode-goods mode-build">규격</span><span data-show="mode-svc" hidden>내용</span><span data-show="mode-goods mode-build">단위</span><span data-show="mode-goods mode-build">수량</span><span data-show="mode-svc" hidden>인원</span><span data-show="mode-svc" hidden>기간</span><span data-show="mode-svc" hidden>기간 단위</span><span data-show="mode-goods mode-svc">단가</span><span data-show="mode-build" hidden>재료비 단가</span><span data-show="mode-build" hidden>노무비 단가</span><span data-show="mode-build" hidden>경비 단가</span><span>금액</span><span>비고</span><span></span></div>
       <div data-rows></div>
     </div>
     <div class="tool-row">
@@ -105,10 +171,14 @@
       <span class="tool-note" style="margin:0">품목 이름을 적은 뒤 ☆ 를 누르면 품목 목록에 저장돼요.</span>
     </div>
     <div class="qt-total">
+      <div data-show="mode-build" hidden><span>직접공사비</span><b data-t="direct">0</b></div>
+      <div data-show="mode-build" hidden><span>일반관리비 + 이윤</span><b data-t="extra">0</b></div>
+      <div data-show="mode-build" hidden><span>끝수 정리</span><b data-t="cut">0</b></div>
       <div><span>공급가액</span><b data-t="supply">0</b></div>
       <div><span>세액</span><b data-t="tax">0</b></div>
       <div class="qt-grand"><span>합계금액</span><b data-t="total">0</b></div>
-      <p class="qt-kor" data-t="kor">일금 영원정</p>
+      <p class="qt-kor" data-t="kor">일금 영원정 (₩0)</p>
+      <p class="qt-bal" data-show="lay-month" hidden data-t="bal">잔액 0원</p>
     </div>
   </section>
 
@@ -125,7 +195,7 @@
   </div>
   <div class="tool-row" style="margin-top:10px">
     <button type="button" class="btn line sm" data-keep>이 문서 보관함에 저장</button>
-    <button type="button" class="btn line sm" data-convert>같은 내용으로 <span data-only="quote">거래명세서</span><span data-only="stmt" hidden>견적서</span> 만들기</button>
+    <button type="button" class="btn line sm" data-convert>같은 내용으로 <span data-show="quote">거래명세서</span><span data-show="stmt" hidden>견적서</span> 만들기</button>
     <button type="button" class="btn line sm" data-new>새 문서</button>
   </div>
   <div class="qt-preview" data-preview hidden></div>
@@ -162,4 +232,5 @@
   </details>
 </div>
 <datalist id="qt-products"></datalist>
-<span class="tool-glyphs" aria-hidden="true">품목을 하나 이상 적어 주세요 받는 곳 상호를 적어 주세요 우리 회사 상호 PDF를 만들고 있어요 엑셀을 만들고 있어요 미리보기를 그리고 있어요 저장했어요 보관함에 저장했어요 불러왔어요 지웠어요 열기 복사 삭제 빼기 위로 아래로 견적서 거래명세서 공급가액 세액 합계 일금 원정 영 일이삼사오육칠팔구십백천만억조 건 개 쪽 새 번호 도장을 넣었어요 흰 바탕을 지웠어요 거래처를 저장했어요 품목을 저장했어요 백업 파일 이 파일은 백업 파일이 아니에요 덮어쓸까요 팝업이 막혀 있어요 ☆ ★ ✕ ↑ ↓ ₩ · ( ) 0123456789</span>
+{%- comment -%} 나중에 나오는 글자(알림·계산 결과)를 미리 적어 둬요. quote.js 를 고치면 아래 줄도 다시 만들어요 (CLAUDE.md "도구 메뉴") {%- endcomment -%}
+<span class="tool-glyphs" aria-hidden="true">ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 ¥²·×÷…※₩€↑↓−★☆✕「」가간강같개거건걸검게겨격견결경계고곳공과관광교구궁권귀규그근글금급기긴김까께꽉꾸꿀꿨뀔끝나날납내너넣년노누눌는늘능니닌다닥단달담당대더던덮도동돼두뒤드들듬등디딕따라락랍랑래량러레렌려로록롤료루류르를름리림립마막만말맑맞매먼메면명모목못무묶문물미민바박반받발방배백버번벤벽별보복본볼봉부북분불브블비빛빨빼사삭산상새생서설성세셀소속송쇄수숫쉬스시식신실써쓴아안않았애액약양어업없었에엑여역연열영예오온옮와완왔외요용우울원월웠위유윤율으은을음의이인일읽임입있자잔잠장재저적전점접정제져조존종좌주준줄중즌지직집짜쪽차착참찼창찾채처철첫청체쳐쳤초추출춰츠치친침칭카칸컬컵콘크클탕태터테텐토톤통트특팀파판팔팝패팩페펜폐포표품하한할함합해했행혀현형호홀홈화확환활회획효후흑흰히</span>
