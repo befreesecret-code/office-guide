@@ -114,19 +114,46 @@
 - API 키는 깃허브 저장소 Secrets 의 `ANTHROPIC_API_KEY` (사용자가 넣음). 끄기: Actions > 매일 뉴스 글 쓰기 > Disable workflow.
 - `.github/` 는 점(.)으로 시작해 Jekyll 이 사이트에 넣지 않는다.
 
-## 도구 메뉴 (2026-12-11, 사용자 요청: "직장인이 업무에 필요한 도구를 하나씩 넣는다")
-- 메뉴 `tools`, 카테고리 pdf(PDF 도구)·image(이미지 도구)·text(글자 도구)·calc(계산·변환)·ai(AI 도구). 도구 19개.
+## 도구 메뉴 (2026-12-11, 사용자 요청)
+- 처음 만든 흔한 도구 19개(AI 도구 포함)는 사용자가 "너무 뻔하다"며 모두 지웠다. 대신 시중에서 돈 받고 파는 직장인 프로그램의 기능을
+  조사해 그대로 만든다. 추천 5개 중 사용자가 고른 3개: 견적서·거래명세서, 근로계약서, PDF 서명·도장 찍기(+ PDF 합치기).
+  안 고른 후보(연차 계산·관리, 지출결의서·영수증 정리)는 사용자가 요청할 때만 만든다.
+- 메뉴 `tools`, 카테고리 docs(서류 만들기)·pdf(PDF 도구).
+  | 도구 id | 주소 | 글 |
+  |---|---|---|
+  | quote | /tools/docs/quote-invoice/ | `_posts/2026-12-11-quote-invoice.md` (09:59) |
+  | contract | /tools/docs/labor-contract/ | `_posts/2026-12-11-labor-contract.md` (09:58) |
+  | sign | /tools/pdf/pdf-sign/ | `_posts/2026-12-11-pdf-sign.md` (09:57) |
 - 도구 하나 = 글 하나 + 화면 + 움직임:
-  - `_posts/2026-12-11-<id>.md` — front matter 에 `tool: <id>` (AI 도구는 `tool_ai: true` 도). 본문은 사용법·쓰임새·주의·FAQ.
+  - `_posts/2026-12-11-<글이름>.md` — front matter 에 `tool: <id>`. 본문은 사용법·양식·기능·기준·FAQ·참고한 자료.
     날짜는 09:59 부터 1분씩 앞당김 → 목록 순서. 도구 글은 날짜·수정일을 안 보이고(관리자만), 홈 "최신 글"에서 빠진다.
-  - `_includes/tools/<id>.html` — 화면 모양(HTML). 글꼴이 미리 준비되도록 화면은 HTML 로 적고, 나중에 나올 안내 문구는 `.tool-glyphs` 에 미리 적는다.
-  - `assets/tools/<id>.js` — `OGT.def('<id>', function (el, T) { ... return 정리함수; })`. 공통 도움 함수는 `assets/tools/core.js` (전역 `OGT`).
+  - `_includes/tools/<id>.html` — 화면 모양(HTML). 글꼴이 미리 준비되도록 화면은 HTML 로 적는다.
+  - `assets/tools/<id>.js` — `OGT.def('<id>', function (el, T) { ... return 정리함수; })`. 파일 맨 위 주석에 저장 위치·계산 규칙을 적어 두었다.
+    공통 도움 함수는 `assets/tools/core.js` (전역 `OGT`: 메시지·단추·저장·PDF 열기·그림 읽기·파일 목록 등). 한글 PDF 만들기는 `paper.js`(mm 단위).
   - `_includes/tool.html` 이 섹션을 만들고 core.js 를 부른다. 페이지 바꿔 끼우기(site.js) 뒤에도 다시 붙는다.
-- 파일은 서버로 보내지 않고 브라우저 안에서만 처리(AI 도구만 예외). 외부 라이브러리는 `assets/tools/vendor/` 에 직접 둔다(라이선스는 `vendor/licenses/`):
-  pdf-lib, pdf.js(.mjs→.js 로 이름 바꿈, cmaps 포함), heic-to(LGPL), jszip, qrcode-generator, diff, onnxruntime-web(wasm), U²-Net 작은 모델 `models/u2netp.onnx`(배경 지우기, Apache-2.0).
-- AI 도구 3개(spell-check·ai-summary·ai-rewrite): 브라우저 → `_config.yml` 의 `tools_ai_endpoint` 주소 → `workers/ai-proxy`(Cloudflare Workers, 키 보관·하루 횟수 제한) → 클로드 API.
-  `tools_ai_endpoint` 가 비어 있으면 화면에 "준비 중". 서버 설정·올리는 법은 `workers/ai-proxy/README.md`. `workers/` 는 사이트에 안 들어간다(exclude).
-- 시험: 도구는 Playwright 로 실제 파일을 넣고 결과 파일을 열어 확인했다(PDF 쪽 순서·돌림, 그림 크기·EXIF, QR 디코드, 계산값). 한글 내려받기 이름을 보려면 `LANG=C.UTF-8` 로 실행.
+- **나중에 나오는 글자**(알림·점검 결과)는 화면 HTML 맨 끝 `.tool-glyphs` 에 미리 적어 둔다(글자가 늦게 바뀌어 보이지 않게).
+  JS 의 문구를 고치면 `python3 .github/scripts/tool_glyphs.py quote contract sign` 으로 다시 만든다. 작은따옴표 '…' 문자열만 모으니 문구는 작은따옴표로 적는다.
+- 양식에 따라 보이는 칸: `data-show="tpl-<양식> f-<표시> …"` 중 하나라도 맞으면 보인다(견적서·근로계약서). 처음 모양에서 숨길 칸은 HTML 에 `hidden` 을 미리 붙인다.
+- 양식 그림 `assets/tools/thumbs/<양식 id>.png`: 예시 내용으로 만든 PDF 첫 쪽(4배로 그려 폭 152px 로 줄이고 48색 PNG).
+  PDF 모양을 바꾸면 다시 찍고 화면 HTML 의 `?v=` 를 올린다.
+- 파일은 서버로 보내지 않고 브라우저 안에서만 처리. 저장은 이 기기 localStorage `officeGuide.tool.<id>.v1`(회사 정보·도장·보관함)뿐.
+- 외부 라이브러리는 `assets/tools/vendor/` 에 직접 둔다(라이선스는 `vendor/licenses/`): pdf-lib + fontkit + 나눔고딕(OFL, 쓴 글자만 넣음),
+  pdf.js(.mjs→.js 로 이름 바꿈, cmaps 포함), ExcelJS(견적서 엑셀, 수식 포함), SheetJS(엑셀 품목 불러오기), JSZip(워드 .docx), heic-to(LGPL, 아이폰 사진).
+  `lock.js`(PDF 여는 암호, AES-256)는 지금 쓰는 도구가 없다(나중 도구용으로 둠).
+- 도구별로 알아 둘 것:
+  - 견적서(quote): 양식 15가지(견적서 9·거래명세서 6), 품목 칸 3종(goods 수량×단가 / svc 인원×기간×단가 / build 공사 원가계산서). 세액은 줄마다 계산해 더한다.
+  - 근로계약서(contract): 양식 10가지(고용노동부 표준근로계약서 5가지 + 일용직·연봉제·수습·촉탁직·한영 병기) × 모양 2가지(글/표). PDF·워드·인쇄.
+    - 법 기준 점검(최저임금·근로시간·쉬는 시간·주휴일·연소자·기간제 2년·수습·고정OT). 상시 5명 미만이면 적용 안 되는 규정은 빼고 본다.
+    - **최저임금 표** `MINW`·`MINW_LAST`(contract.js 맨 위): 다음 해 최저임금이 고시되면(보통 8월) 한 줄 더하고, 글의 기준 표·예시 금액도 같이 고친다.
+    - PDF 는 서명 칸까지 한 쪽에 들어가도록 줄 간격을 자동으로 줄인다(DEN 1 → 0.93 → 0.87, 먼저 그려 보지 않고 쪽 수만 세는 dry 모드).
+    - "서명하러 가기": 만든 PDF 를 sessionStorage `officeGuide.handoff.sign` 에 넣고 서명 도구로 옮긴다. 서명 도구가 열면서 지운다(10분 지난 것은 무시).
+  - PDF 서명(sign): 찍은 것의 자리는 "화면에 보이는 쪽"(돌림 적용 뒤) 기준 pt. 저장할 때 쪽 돌림(/Rotate)을 거꾸로 계산해 본 그대로 찍는다.
+    찍은 것이 40px 보다 작으면 크기 바꾸는 네모를 바깥에 둔다(`is-small`). 합치기는 PDF 쪽을 그대로 옮기고 사진은 한 장 = 한 쪽(JPG·PNG 는 다시 압축 안 함).
+- 화면 배치: 도구 칸은 창 폭이 아니라 칸 폭(`@container`) 기준으로 바뀐다(양식 그림 줄바꿈 720px, 서명 쪽 목록·근로계약서 시간표 640px).
+  견적서 품목 표는 quote.js 가 칸 폭을 재서 `.is-table` 을 붙인다.
+  창 폭 1280·1000·390 세 가지로 본다. 근로계약서 요일별 시간표는 칸이 640~819px 이면 글자·여백을 줄여 "오전 10:00" 이 잘리지 않게 했다.
+- 시험: Playwright 로 실제 파일을 넣고 결과 파일(PDF·엑셀·워드)을 열어 글·쪽 수를 확인했다(엑셀·워드는 LibreOffice 로 다시 계산·변환해 확인).
+  한글 내려받기 이름을 보려면 `LANG=C.UTF-8` 로 실행.
 
 ## 회계 메뉴 (전자책 「경리회계실무의 정석」을 옮긴 글 80개)
 - 카테고리 10개: basics·sales·bank·tax-invoice·payroll·vat·closing·accounts(계정과목 사전 45개)·industry·reports.
@@ -155,5 +182,4 @@
 2. 카테고리별 글 채우기 (애드센스 신청 전 양질의 글 충분히)
 3. 정식 배포: 도메인 구매·연결(`url`, `baseurl: ""`, CNAME), 관리자 화면에서 검색 노출 켜기, 구글 서치 콘솔·네이버 서치어드바이저 등록
 4. 애드센스 신청 → 관리자 화면 "검색·광고 설정"에 게시자 ID 입력 (광고 코드·ads.txt 자동)
-5. AI 도구 연결 (사용자가 "나중에"라고 함, 2026-12-11): 모델부터 묻는다 — 가벼운 AI(1회 약 1원) / 똑똑한 AI(1회 약 50원).
-   그다음 Cloudflare 가입 → 서버 올리기 → Anthropic 키는 Cloudflare 비밀 값에 → `tools_ai_endpoint` 적기 (`workers/ai-proxy/README.md`).
+5. 도구 더 넣기: 사용자가 고를 때만 (후보: 연차 계산·관리, 지출결의서·영수증 정리). 해마다 근로계약서 최저임금 표 고치기(위 "도구 메뉴").

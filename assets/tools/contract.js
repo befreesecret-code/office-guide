@@ -293,7 +293,7 @@ OGT.def('contract', function (el, T) {
     if (!raw(d.place)) miss.push('근무 장소');
     if (!raw(d.job)) miss.push('업무 내용');
     if (t.annual ? !annualOf(d).month : !has(d.pay)) miss.push('임금');
-    if (miss.length) add('info', '비어 있는 칸은 빈칸으로 인쇄돼요: ' + miss.join(', ') + '. 임금·근로시간·휴일·연차휴가·근무 장소·업무는 꼭 적어서 근로자에게 줘야 해요 (근로기준법 제17조).');
+    if (miss.length) add('info', '비어 있는 칸은 빈칸으로 인쇄돼요: ' + miss.join(', ') + '. 임금·근로시간·휴일·연차휴가는 꼭 적어서 근로자에게 줘야 하고, 근무 장소·업무도 밝혀야 해요 (근로기준법 제17조).');
 
     /* 계약 기간 */
     if (t.end === 'req' && !has(d.end)) add('bad', '계약이 끝나는 날을 적어 주세요. 기간이 있는 계약은 계약 기간을 서면으로 정해야 해요 (기간제법 제17조).');
@@ -338,7 +338,7 @@ OGT.def('contract', function (el, T) {
     /* 주휴일 */
     var hol = +d.hol;
     if (S.idx.indexOf(hol) >= 0) add('bad', '주휴일(' + DAYS[hol] + '요일)이 일하는 요일과 겹쳐요. 1주에 하루는 쉬는 날이어야 해요 (근로기준법 제55조).');
-    else if (S.ok && S.week < 900) add('info', '1주 15시간 미만이라 주휴일(유급)·연차휴가·퇴직금이 적용되지 않아요 (근로기준법 제18조 제3항).');
+    else if (S.ok && S.week < 900) add('info', '1주 15시간 미만이라 주휴일(유급)·연차휴가·퇴직금이 적용되지 않아요 (근로기준법 제18조 제3항, 퇴직급여법 제4조).');
     else if (S.ok) add('ok', '주휴일(매주 ' + DAYS[hol] + '요일)은 유급이에요' + (S.week < 2400 ? '. 주휴수당 = 1주 근로시간 ÷ 40 × 8시간 × 시급' : '') + '.');
 
     /* 최저임금 */

@@ -42,10 +42,7 @@
   };
   T.stem = function (name) { return String(name || '파일').replace(/\.[^.\/\\]{1,6}$/, '') || '파일'; };
   T.ext = function (name) { var m = String(name || '').match(/\.([^.]{1,6})$/); return m ? m[1].toLowerCase() : ''; };
-  T.num = function (n) { return Number(n).toLocaleString('ko-KR'); };
   T.later = function (ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); };
-  /* 화면이 한 번 그려질 틈을 줘요 (긴 작업 중에 "처리하고 있어요"가 보이게) */
-  T.frame = function () { return new Promise(function (ok) { (w.requestAnimationFrame || setTimeout)(function () { setTimeout(ok, 0); }); }); };
 
   /* 안내 문구 (도구 칸 아래 한 줄) */
   T.msg = function (tool, text, kind) {
@@ -155,23 +152,6 @@
     a.click();
     setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 60000);
   };
-  /* 이름이 겹치면 (2), (3)… 을 붙여요 */
-  T.uniq = function () {
-    var seen = {};
-    return function (name) {
-      var n = name, k = 2, st = T.stem(name), ex = T.ext(name);
-      while (seen[n.toLowerCase()]) n = st + ' (' + (k++) + ')' + (ex ? '.' + ex : '');
-      seen[n.toLowerCase()] = 1;
-      return n;
-    };
-  };
-  T.zip = function (tool, files, zipName) {
-    return T.jszip(tool).then(function (JSZip) {
-      var z = new JSZip(), uniq = T.uniq();
-      files.forEach(function (f) { z.file(uniq(f.name), f.blob); });
-      return z.generateAsync({ type: 'blob', compression: 'STORE' });
-    }).then(function (blob) { T.save(blob, zipName); return blob; });
-  };
 
   /* ───── 파일 넣는 칸 (끌어다 놓기 + 파일 고르기) ─────
      box 안에 input[type=file] 이 있어요. opts.ok(file) 로 받을 파일을 고르고, opts.files(list) 로 넘겨요. */
@@ -276,18 +256,6 @@
     return dt.getFullYear() + '-' + p(dt.getMonth() + 1) + '-' + p(dt.getDate());
   };
 
-  T.copy = function (tool, text, okMsg) {
-    var done = function () { T.msg(tool, okMsg || '복사했어요.', 'ok'); };
-    if (navigator.clipboard && w.isSecureContext) return navigator.clipboard.writeText(text).then(done, fallback);
-    return fallback();
-    function fallback() {
-      var t = d.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
-      d.body.appendChild(t); t.select();
-      try { d.execCommand('copy'); done(); } catch (e) { T.msg(tool, '복사하지 못했어요. 직접 골라서 복사해 주세요.', 'error'); }
-      d.body.removeChild(t);
-    }
-  };
-
   /* ───── 그림 읽기 ─────
      휴대폰 사진은 돌려 찍은 정보(EXIF)를 따라 바로 세워서 읽어요. 아이폰 HEIC 는 먼저 JPG 로 풀어요. */
   T.heicToBlob = function (tool, file, type, quality) {
@@ -342,28 +310,6 @@
       im.done();
       return T.blob(c, o.type, o.quality).then(function (b) { c.width = c.height = 1; r.blob = b; return r; });
     });
-  };
-  T.TYPES = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
-  T.typeOf = function (f) {
-    var e = T.ext(f.name);
-    if (/png/i.test(f.type) || e === 'png') return 'png';
-    if (/webp/i.test(f.type) || e === 'webp') return 'webp';
-    return 'jpg';
-  };
-  /* 결과 목록 한 줄 */
-  T.resultRow = function (box, name, meta, blob) {
-    var row = T.h('div', { class: 'to-row' }, [
-      T.h('span', { class: 'to-name', text: name, title: name }),
-      T.h('span', { class: 'to-meta', html: meta }),
-      blob ? T.h('button', { type: 'button', class: 'btn line sm', text: '내려받기', onclick: function () { T.save(blob, name); } }) : null
-    ]);
-    box.appendChild(row);
-    return row;
-  };
-
-  /* 이 브라우저가 그 형식으로 저장할 수 있는지 (사파리 옛 버전은 WEBP 저장이 안 돼요) */
-  T.canEncode = function (type) {
-    try { return T.canvas(1, 1).toDataURL(type).indexOf('data:' + type) === 0; } catch (e) { return false; }
   };
 
   /* ───── 순서를 바꿀 수 있는 파일 목록 ─────
