@@ -3,6 +3,6 @@ _site/
 .jekyll-metadata
 .sass-cache/
 Gemfile.lock
-vendor/
+/vendor/
 .DS_Store
 __pycache__/
