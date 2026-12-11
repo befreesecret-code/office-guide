@@ -1,0 +1,8 @@
+{%- comment -%} 파일 넣는 칸. include 할 때 title, sub, accept, multiple, button, slim 을 넘겨요. {%- endcomment -%}
+<div class="tool-drop{% if include.slim %} is-slim{% endif %}" data-drop>
+  <p class="tool-drop-title">{{ include.title }}</p>
+  <label class="btn{% if include.slim %} line sm{% endif %}"><input class="tool-file" type="file" accept="{{ include.accept }}"{% if include.multiple %} multiple{% endif %}>{{ include.button | default: '파일 고르기' }}</label>
+  {%- if include.sub %}
+  <p class="tool-drop-sub">{{ include.sub }}</p>
+  {%- endif %}
+</div>

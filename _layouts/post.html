@@ -22,27 +22,40 @@ layout: default
       {%- if page.description %}
       <p class="article-lead">{{ page.description }}</p>
       {%- endif %}
-      <div class="article-meta">
+      <div class="article-meta{% if page.tool %} is-tool{% endif %}">
+        {%- unless page.tool %}
         <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y. %-m. %-d." }}</time>
         {%- if page.last_modified_at %}<span>수정 {{ page.last_modified_at | date: "%Y. %-m. %-d." }}</span>{% endif %}
+        {%- endunless %}
         <a class="admin-only admin-chip" href="{{ '/admin/' | relative_url }}#/posts/edit?path={{ page.path | uri_escape }}">✎ 이 글 수정</a>
       </div>
       {%- if page.image and page.image != "" %}
       <figure class="article-cover"><img src="{{ page.image | relative_url }}" alt=""></figure>
       {%- endif %}
+      {%- if page.tool %}
+      {% include tool.html id=page.tool %}
+      {%- endif %}
       <div class="article-body">
         {{ content | replace: 'src="/assets/', img_fix | replace: 'srcset="/assets/', set_fix | replace: 'href="/', href_fix }}
       </div>
       <aside class="notice">
+        {%- if page.tool_ai %}
+        이 도구는 입력한 글을 AI가 읽고 답하도록 보내요. 글은 답을 만드는 데에만 쓰고 이 사이트에 저장하지 않아요.
+        개인정보·회사 기밀은 지우고 넣어 주세요. AI가 틀릴 수 있으니 결과는 꼭 한 번 더 읽어 보세요.
+        {%- elsif page.tool %}
+        이 도구는 파일을 인터넷으로 보내지 않고, 지금 쓰고 있는 기기(컴퓨터·휴대폰) 안에서만 처리해요.
+        큰 파일은 기기 성능에 따라 시간이 조금 걸릴 수 있어요.
+        {%- else %}
         이 글은 작성일 기준 법령과 공식 자료를 바탕으로 정리했어요.
         법 개정이나 회사 규정에 따라 달라질 수 있으니, 중요한 결정 전에는 관련 기관에 꼭 확인하세요.
+        {%- endif %}
       </aside>
     </article>
 
     {%- assign related = site.categories[post_main_id] | where_exp: "p", "p.url != page.url" %}
     {%- if related.size > 0 %}
     <section class="related">
-      <h2 class="related-title">{{ pm.name }}의 다른 글</h2>
+      <h2 class="related-title">{% if page.tool %}다른 도구{% else %}{{ pm.name }}의 다른 글{% endif %}</h2>
       {% include post-list.html posts=related limit=4 show_main=false %}
     </section>
     {%- endif %}

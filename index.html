@@ -3,9 +3,10 @@ layout: default
 body_class: is-home
 ---
 {%- assign s = site.data.settings -%}
-{%- comment -%} 메뉴에서 숨긴 곳의 글은 홈 화면 목록에서 빼요 {%- endcomment -%}
+{%- comment -%} 메뉴에서 숨긴 곳의 글과 도구 화면은 홈 화면 최신 글에서 빼요 {%- endcomment -%}
 {%- assign home_posts = "" | split: "" -%}
 {%- for post in site.posts -%}
+  {%- if post.tool %}{% continue %}{% endif -%}
   {%- assign hm = site.data.menu | where: "id", post.categories[0] | first -%}
   {%- unless hm and hm.visible %}{% continue %}{% endunless -%}
   {%- assign hc = hm.categories | where: "id", post.categories[1] | first -%}

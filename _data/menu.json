@@ -98,5 +98,43 @@
         "visible": true
       }
     ]
+  },
+  {
+    "id": "tools",
+    "name": "도구",
+    "desc": "PDF 합치기, 이미지 변환, 글자수 세기, 단위 변환까지. 설치 없이 바로 쓰는 업무 도구 모음. 파일은 서버로 보내지 않고 내 기기 안에서만 처리해요.",
+    "visible": true,
+    "categories": [
+      {
+        "id": "pdf",
+        "name": "PDF 도구",
+        "desc": "PDF 합치기·나누기·페이지 정리, PDF와 이미지 서로 바꾸기",
+        "visible": true
+      },
+      {
+        "id": "image",
+        "name": "이미지 도구",
+        "desc": "사진 용량 줄이기, HEIC·PNG·JPG 변환, 배경 지우기, 개인정보 가리기, QR코드",
+        "visible": true
+      },
+      {
+        "id": "text",
+        "name": "글자 도구",
+        "desc": "글자수 세기, 두 문서 비교하기",
+        "visible": true
+      },
+      {
+        "id": "calc",
+        "name": "계산·변환",
+        "desc": "단위 변환(평·㎡ 등), 날짜 계산, 금액 한글 변환, 부가세 계산",
+        "visible": true
+      },
+      {
+        "id": "ai",
+        "name": "AI 도구",
+        "desc": "맞춤법 검사, 문서 요약, 문장 다듬기",
+        "visible": true
+      }
+    ]
   }
 ]

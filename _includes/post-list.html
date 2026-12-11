@@ -17,7 +17,9 @@
         {%- if post.description %}
         <p class="item-desc">{{ post.description }}</p>
         {%- endif %}
+        {%- unless post.tool %}
         <span class="item-date">{{ post.date | date: "%Y.%m.%d" }}</span>
+        {%- endunless %}
       </div>
       {%- if post.image and post.image != "" %}
       <div class="item-thumb"><img src="{{ post.image | relative_url }}" alt="" loading="lazy"></div>

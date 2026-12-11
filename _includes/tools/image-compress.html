@@ -1,0 +1,32 @@
+<div class="tool-sec">
+  {% include tools/_drop.html title="용량을 줄일 사진을 여기에 끌어다 놓으세요" sub="JPG·PNG·WEBP·HEIC · 여러 장을 한꺼번에 · 파일은 인터넷으로 보내지 않아요" accept="image/*,.heic,.heif" multiple=true button="사진 고르기" %}
+  <ol class="tl" data-list hidden></ol>
+</div>
+<div class="tool-sec" data-after hidden>
+  <div class="tool-opts">
+    <label class="tf"><span class="tf-label">크기 (긴 쪽 기준)</span>
+      <select class="tin" data-max>
+        <option value="0">원래 크기 그대로</option>
+        <option value="3000">3000픽셀 (인쇄용)</option>
+        <option value="1920" selected>1920픽셀 (화면·메일용)</option>
+        <option value="1280">1280픽셀 (메신저·웹용)</option>
+        <option value="800">800픽셀 (아주 가볍게)</option>
+        <option value="custom">직접 적기</option>
+      </select></label>
+    <label class="tf" data-custom hidden><span class="tf-label">긴 쪽 픽셀</span><input class="tin" data-px type="number" min="16" max="20000" value="1600" inputmode="numeric"></label>
+    <label class="tf"><span class="tf-label">화질 <b data-qv>75</b></span><input class="tin" data-q type="range" min="40" max="95" step="5" value="75"><span class="tf-help">낮을수록 가볍고, 높을수록 선명해요</span></label>
+    <label class="tf"><span class="tf-label">저장 형식</span>
+      <select class="tin" data-fmt>
+        <option value="jpg" selected>JPG (가장 무난)</option>
+        <option value="webp">WEBP (더 가벼움)</option>
+        <option value="same">원래 형식 그대로</option>
+      </select></label>
+  </div>
+  <div class="tool-row">
+    <button type="button" class="btn" data-go>용량 줄이기</button>
+    <button type="button" class="btn line" data-zip hidden>모두 내려받기(ZIP)</button>
+    <button type="button" class="btn line" data-clear>모두 지우기</button>
+  </div>
+  <div class="tool-out" data-out></div>
+</div>
+<span class="tool-glyphs" aria-hidden="true">줄이고 있어요 장 줄였어요 합계 에서 로 줄었어요 더 줄일 수 없어 원본을 그대로 뒀어요 픽셀 × WEBP JPG PNG</span>

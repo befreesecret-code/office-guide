@@ -1,0 +1,22 @@
+<div class="tool-sec">
+  {% include tools/_drop.html title="형식을 바꿀 그림을 여기에 끌어다 놓으세요" sub="HEIC(아이폰 사진)·JPG·PNG·WEBP·GIF·BMP · 여러 장을 한꺼번에 · 파일은 인터넷으로 보내지 않아요" accept="image/*,.heic,.heif" multiple=true button="그림 고르기" %}
+  <ol class="tl" data-list hidden></ol>
+</div>
+<div class="tool-sec" data-after hidden>
+  <div class="tool-opts">
+    <label class="tf"><span class="tf-label">바꿀 형식</span>
+      <select class="tin" data-fmt>
+        <option value="jpg" selected>JPG — 어디서나 열려요</option>
+        <option value="png">PNG — 화질 그대로, 투명 배경 유지</option>
+        <option value="webp">WEBP — 가볍고 선명해요</option>
+      </select></label>
+    <label class="tf" data-qbox><span class="tf-label">화질 <b data-qv>92</b></span><input class="tin" data-q type="range" min="60" max="100" step="1" value="92"></label>
+  </div>
+  <div class="tool-row">
+    <button type="button" class="btn" data-go>형식 바꾸기</button>
+    <button type="button" class="btn line" data-zip hidden>모두 내려받기(ZIP)</button>
+    <button type="button" class="btn line" data-clear>모두 지우기</button>
+  </div>
+  <div class="tool-out" data-out></div>
+</div>
+<span class="tool-glyphs" aria-hidden="true">바꾸고 있어요 장을 로 바꿨어요 HEIC 사진을 풀고 있어요 픽셀 ×</span>

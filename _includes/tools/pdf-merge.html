@@ -1,0 +1,15 @@
+<div class="tool-sec">
+  {% include tools/_drop.html title="합칠 PDF 파일을 여기에 끌어다 놓으세요" sub="여러 개를 한꺼번에 고를 수 있어요 · 파일은 인터넷으로 보내지 않아요" accept=".pdf,application/pdf" multiple=true button="PDF 고르기" %}
+  <ol class="tl" data-list hidden></ol>
+  <p class="tool-note" data-hint hidden>위에서부터 차례로 합쳐져요. 줄을 끌어서 옮기거나 ↑↓ 단추로 순서를 바꾸세요.</p>
+</div>
+<div class="tool-sec" data-after hidden>
+  <div class="tool-opts">
+    <label class="tf"><span class="tf-label">저장할 파일 이름</span><input class="tin" data-name value="합친 문서" maxlength="80"></label>
+  </div>
+  <div class="tool-row">
+    <button type="button" class="btn" data-go>PDF 합치기</button>
+    <button type="button" class="btn line" data-clear>모두 지우기</button>
+  </div>
+</div>
+<span class="tool-glyphs" aria-hidden="true">쪽짜리 PDF 2개 이상 넣어 주세요. 개를 합쳤어요. 총 쪽 · 합친 문서.pdf 내려받기를 시작했어요.</span>

@@ -1,0 +1,13 @@
+{%- comment -%}
+  도구 화면. 글 머리말에 tool: <도구 id> 가 있으면 post 레이아웃이 이 파일을 불러요.
+  화면 모양(HTML)은 _includes/tools/<id>.html, 움직임은 assets/tools/<id>.js 에 있어요.
+  화면 모양을 HTML 로 미리 적어 두는 까닭: 페이지를 바꿔 끼우기 전에 글꼴이 준비되어 글자가 흔들리지 않게 (CLAUDE.md)
+{%- endcomment -%}
+{%- capture tool_file %}tools/{{ include.id }}.html{% endcapture -%}
+<section class="tool" data-tool="{{ include.id }}" data-root="{{ '/assets/tools/' | relative_url }}" data-v="{{ site.time | date: '%s' }}"{% if page.tool_ai %} data-ai="{{ site.tools_ai_endpoint }}"{% endif %} aria-label="{{ page.title }}">
+  {% include {{ tool_file }} %}
+  <p class="tool-msg" role="status" aria-live="polite"></p>
+  <noscript><p class="tool-msg is-error">이 도구는 브라우저의 자바스크립트를 켜야 쓸 수 있어요.</p></noscript>
+  <span class="tool-glyphs" aria-hidden="true">처리하고 있어요… 잠시만 기다려 주세요. 다 됐어요! 내려받기 모두 내려받기(ZIP) 다시 하기 지우기 위로 아래로 파일을 고르지 않았어요. 이 파일은 열 수 없어요. 암호가 걸린 PDF 손상된 파일 쪽 장 개 KB MB GB 바이트 원본 결과 줄었어요 늘었어요 % → ← ↑ ↓ ✕ 0123456789</span>
+</section>
+<script src="{{ '/assets/tools/core.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

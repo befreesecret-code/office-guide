@@ -1,0 +1,18 @@
+<div class="tool-sec">
+  {% include tools/_drop.html title="정리할 PDF 파일을 여기에 끌어다 놓으세요" sub="PDF 1개 · 쪽 순서 바꾸기, 돌리기, 지우기 · 파일은 인터넷으로 보내지 않아요" accept=".pdf,application/pdf" button="PDF 고르기" %}
+</div>
+<div class="tool-sec" data-after hidden>
+  <div class="tool-row" style="margin-top:0">
+    <span class="grow tool-note" style="margin:0" data-info></span>
+    <button type="button" class="btn line sm" data-all="-90">모두 왼쪽으로 돌리기</button>
+    <button type="button" class="btn line sm" data-all="90">모두 오른쪽으로 돌리기</button>
+  </div>
+  <p class="tool-note">컴퓨터에서는 쪽 그림을 끌어서 옮기고, 휴대폰에서는 ← → 단추로 옮겨요. ✕ 를 누르면 그 쪽을 빼요(다시 누르면 되살려요).</p>
+  <div class="thumbs" data-thumbs></div>
+  <div class="tool-row">
+    <button type="button" class="btn" data-go>바꾼 대로 PDF 저장</button>
+    <button type="button" class="btn line" data-reset>처음대로</button>
+    <button type="button" class="btn line" data-clear>다른 파일 고르기</button>
+  </div>
+</div>
+<span class="tool-glyphs" aria-hidden="true">왼쪽으로 돌리기 오른쪽으로 돌리기 앞으로 뒤로 빼기 되살리기 ⟲ ⟳ 남은 쪽이 없어요 쪽 중 쪽을 저장했어요 쪽 그림을 그리고 있어요</span>

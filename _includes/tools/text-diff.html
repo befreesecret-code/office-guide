@@ -1,0 +1,25 @@
+<div class="tool-sec">
+  <div class="tool-opts" style="grid-template-columns:1fr 1fr;margin-top:0">
+    <label class="tf"><span class="tf-label">원래 글</span><textarea class="tin" data-a rows="9" placeholder="고치기 전 글을 붙여 넣으세요"></textarea></label>
+    <label class="tf"><span class="tf-label">고친 글</span><textarea class="tin" data-b rows="9" placeholder="고친 뒤 글을 붙여 넣으세요"></textarea></label>
+  </div>
+  <div class="tool-opts">
+    <label class="tf"><span class="tf-label">비교 단위</span>
+      <select class="tin" data-unit>
+        <option value="chars" selected>글자 하나하나</option>
+        <option value="words">낱말(띄어쓰기) 단위</option>
+        <option value="lines">줄 단위</option>
+      </select></label>
+  </div>
+  <div class="tool-row">
+    <button type="button" class="btn" data-go>비교하기</button>
+    <button type="button" class="btn line" data-swap>두 글 바꾸기</button>
+    <button type="button" class="btn line" data-clear>지우기</button>
+  </div>
+</div>
+<div class="tool-sec" data-after hidden>
+  <p class="tool-diff-sum" data-sum></p>
+  <div class="tool-diff" data-out></div>
+  <p class="tool-note"><del style="color:#b3261e">빨간 줄</del>은 지운 부분, <ins style="color:#0d5c2e;text-decoration:none;background:#e3f2e7">초록 바탕</ins>은 새로 넣은 부분이에요.</p>
+</div>
+<span class="tool-glyphs" aria-hidden="true">두 글이 똑같아요 바뀐 곳 군데 넣은 글자 지운 글자 자 두 칸에 글을 넣어 주세요</span>
