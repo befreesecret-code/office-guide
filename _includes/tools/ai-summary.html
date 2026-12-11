@@ -1,0 +1,26 @@
+{% include tools/_ai-wait.html %}
+<div class="tool-sec">
+  <label class="tf"><span class="tf-label">요약할 글을 붙여 넣으세요</span>
+    <textarea class="tin" data-text rows="12" placeholder="회의록, 보고서, 공문, 긴 메일 등을 붙여 넣으세요. (PDF는 글을 복사해서 붙여 넣어요)"></textarea></label>
+  <p class="tool-count" data-count>0 / 8,000자</p>
+  <div class="tool-opts">
+    <label class="tf"><span class="tf-label">요약 방식</span>
+      <select class="tin" data-style>
+        <option value="lines3" selected>세 줄 요약</option>
+        <option value="points">핵심 항목 정리 (5개 이하)</option>
+        <option value="para">한 문단 요약</option>
+        <option value="action">할 일·기한만 뽑기 (회의록)</option>
+      </select></label>
+  </div>
+  <div class="tool-row">
+    <button type="button" class="btn" data-go>요약하기</button>
+    <button type="button" class="btn line" data-clear>지우기</button>
+  </div>
+</div>
+<div class="tool-sec" data-after hidden>
+  <div class="tool-answer" data-out></div>
+  <div class="tool-row">
+    <button type="button" class="btn" data-copy>요약 복사</button>
+  </div>
+</div>
+<span class="tool-glyphs" aria-hidden="true">요약하고 있어요 요약했어요 요약을 복사했어요 답이 길어서 중간에 끊겼어요 글을 넣어 주세요 글이 너무 길어요 자까지 넣을 수 있어요 답이 너무 늦어요 인터넷 연결을 확인하고 다시 눌러 주세요 AI 서버에 연결하지 못했어요 AI가 지금 바빠요 오늘 쓸 수 있는 사용량을 다 썼어요 내일 다시 써 주세요 한 사람이 하루에 쓸 수 있는 횟수 번 이 사이트에서만 쓸 수 있어요 답이 너무 길어져서 끝내지 못했어요 나눠서 다룰 수 없어요 내용을 바꿔서 잠시 뒤 다시 준비 중 직접 골라서 복사하지 못했어요 미정 해야 할 일이 적혀 있지 않아요</span>

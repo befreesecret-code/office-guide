@@ -469,6 +469,15 @@ textarea.tin { min-height: 220px; padding: 12px 14px; line-height: 1.75; resize:
 
 /* AI 도구 */
 .tool-answer { margin-top: 18px; padding: 18px 20px; background: #fbfbf9; border: 1px solid var(--line); border-top: 1px solid var(--ink); font-size: 15.5px; line-height: 1.85; white-space: pre-wrap; }
+.tool-count { margin: 6px 0 0; font-size: 13px; color: var(--sub); text-align: right; font-variant-numeric: tabular-nums; }
+.tool-count.is-over { color: #b3261e; font-weight: 600; }
+.tool-sub { margin: 0 0 12px; font-size: 14.5px; line-height: 1.7; }
+.tool-wait a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.tool-table.is-fix th { width: auto; }
+.tool-table.is-fix th:nth-child(1), .tool-table.is-fix th:nth-child(2) { width: 24%; }
+.tool-table.is-fix td { word-break: keep-all; overflow-wrap: anywhere; vertical-align: top; }
+.tool-table del { color: #b3261e; text-decoration: line-through; }
+.tool-table ins { color: #0d5c2e; text-decoration: none; font-weight: 600; }
 .tool-wait { padding: 14px 16px; background: var(--soft); font-size: 14px; line-height: 1.7; color: var(--sub); }
 
 @media (max-width: 860px) {

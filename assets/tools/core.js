@@ -204,6 +204,74 @@
     return /^image\//i.test(f.type) || T.isHeic(f) || /^(jpe?g|png|webp|gif|bmp|avif|hei[cf])$/.test(T.ext(f.name));
   };
 
+  /* ───── AI 도구 ─────
+     data-ai 에 적힌 중계 서버로 글을 보내고 답을 받아요. 서버 주소가 비어 있으면 "준비 중". */
+  T.aiReady = function (tool) { return !!tool.getAttribute('data-ai'); };
+  T.ai = function (tool, payload) {
+    var url = tool.getAttribute('data-ai');
+    if (!url) return Promise.reject(new Error('AI 기능은 준비 중이에요. 곧 열어 드릴게요.'));
+    var ctl = w.AbortController ? new AbortController() : null;
+    var tm = setTimeout(function () { if (ctl) ctl.abort(); }, 75000);
+    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) {
+        return r.json().then(null, function () { return {}; }).then(function (j) {
+          if (!r.ok || j.error) throw Object.assign(new Error(j.error || 'AI에게 묻지 못했어요. 잠시 뒤 다시 눌러 주세요.'), { known: true });
+          return j;
+        });
+      })
+      .then(function (j) { clearTimeout(tm); return j; }, function (e) {
+        clearTimeout(tm);
+        if (e && e.known) throw e;
+        if (e && e.name === 'AbortError') throw new Error('답이 너무 늦어요. 글을 줄여서 다시 해 주세요.');
+        throw new Error('AI 서버에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.');
+      });
+  };
+  /* AI 도구 공통 틀: 글 칸·글자수·[실행]·[지우기]·준비 중 안내.
+     o = { max, busy: '…하고 있어요', payload: function (text) {}, show: function (json) {} } */
+  T.aiTool = function (el, o) {
+    var $ = function (s) { return T.$(s, el); };
+    var ta = $('[data-text]'), go = $('[data-go]'), after = $('[data-after]'), wait = $('[data-wait]');
+    var count = T.counter(ta, $('[data-count]'), o.max), busy = false;
+    if (!T.aiReady(el)) { wait.hidden = false; go.disabled = true; }
+    function run() {
+      if (busy || !T.aiReady(el)) return;
+      var text = ta.value.trim(), n = count();
+      if (!text) { T.msg(el, '글을 넣어 주세요.', 'error'); ta.focus(); return; }
+      if (n > o.max) { T.msg(el, '글이 너무 길어요. ' + T.num(o.max) + '자까지 넣을 수 있어요 (지금 ' + T.num(n) + '자).', 'error'); return; }
+      busy = true; T.busy(go, true, o.busy); T.msg(el, o.busy + ' 보통 5~20초 걸려요.', 'busy');
+      T.ai(el, o.payload(text)).then(function (j) {
+        after.hidden = false; o.show(j, text);
+      }, function (e) { T.msg(el, e.message, 'error'); })
+        .then(function () { busy = false; T.busy(go, false); });
+    }
+    go.addEventListener('click', run);
+    ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); } });
+    $('[data-clear]').addEventListener('click', function () { ta.value = ''; count(); after.hidden = true; T.msg(el, ''); ta.focus(); });
+    return { run: run, ta: ta, count: count };
+  };
+  /* 글자수 세기 칸 (최대 글자수 넘으면 빨갛게) */
+  T.counter = function (ta, box, max) {
+    function upd() {
+      var n = Array.from(ta.value).length;
+      box.textContent = T.num(n) + ' / ' + T.num(max) + '자';
+      box.classList.toggle('is-over', n > max);
+      return n;
+    }
+    ta.addEventListener('input', upd); upd();
+    return upd;
+  };
+  T.copy = function (tool, text, okMsg) {
+    var done = function () { T.msg(tool, okMsg || '복사했어요.', 'ok'); };
+    if (navigator.clipboard && w.isSecureContext) return navigator.clipboard.writeText(text).then(done, fallback);
+    return fallback();
+    function fallback() {
+      var t = d.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      d.body.appendChild(t); t.select();
+      try { d.execCommand('copy'); done(); } catch (e) { T.msg(tool, '복사하지 못했어요. 직접 골라서 복사해 주세요.', 'error'); }
+      d.body.removeChild(t);
+    }
+  };
+
   /* ───── 그림 읽기 ─────
      휴대폰 사진은 돌려 찍은 정보(EXIF)를 따라 바로 세워서 읽어요. 아이폰 HEIC 는 먼저 JPG 로 풀어요. */
   T.heicToBlob = function (tool, file, type, quality) {
