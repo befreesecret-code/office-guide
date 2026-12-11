@@ -367,7 +367,8 @@
   };
 
   /* ───── 순서를 바꿀 수 있는 파일 목록 ─────
-     items: [{ name, meta, … }] · 끌어서 옮기기(컴퓨터) + ↑↓ 단추(휴대폰) + ✕ 빼기 */
+     items: [{ name, meta, … }] · 끌어서 옮기기(컴퓨터) + ↑↓ 단추(휴대폰) + ✕ 빼기
+     opts.extra(item, i) 가 칸(요소)을 돌려주면 줄 맨 끝에 붙여요 (쪽 고르기 칸 등. 자리는 CSS 로) */
   T.list = function (ul, opts) {
     var api = { items: [] }, dragFrom = -1;
     function move(from, to) {
@@ -390,7 +391,8 @@
             T.h('button', { type: 'button', class: 'tl-btn tl-del', 'aria-label': '빼기', title: '빼기', text: '✕', onclick: function () {
               api.items.splice(i, 1); render(); if (opts.change) opts.change();
             } })
-          ])
+          ]),
+          opts.extra ? opts.extra(it, i) : null
         ]);
         li.addEventListener('dragstart', function (e) {
           dragFrom = i; li.classList.add('is-drag');

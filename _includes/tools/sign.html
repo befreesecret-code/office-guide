@@ -1,0 +1,194 @@
+{%- comment -%}
+  PDF 서명·도장 찍기 + PDF 합치기 화면. 움직임은 assets/tools/sign.js.
+  탭 두 개: 서명·도장 찍기(data-pane="sign") · PDF 합치기(data-pane="merge").
+  나중에 나오는 안내 문구는 맨 아래 .tool-glyphs 에 미리 적어 둬요(.github/scripts/tool_glyphs.py sign 으로 다시 만들어요).
+{%- endcomment -%}
+<div class="sg" data-sg>
+  <div class="tool-tabs" role="tablist" aria-label="할 일">
+    <button type="button" class="tool-tab on" role="tab" aria-selected="true" data-tab="sign">서명·도장 찍기</button>
+    <button type="button" class="tool-tab" role="tab" aria-selected="false" data-tab="merge">PDF 합치기</button>
+  </div>
+
+  <div class="sg-pane" data-pane="sign" role="tabpanel">
+    <div data-open-box>
+      {% include tools/_drop.html title="서명할 PDF를 여기에 끌어다 놓으세요" sub="계약서·동의서 PDF나 사진(JPG·PNG·HEIC)을 넣으면 서명·도장·날짜를 찍어 PDF로 저장해요. 파일은 이 기기 안에서만 처리돼요." accept=".pdf,application/pdf,image/*,.heic,.heif" button="PDF 고르기" %}
+    </div>
+
+    <div class="sg-ed" data-ed hidden>
+      <div class="sg-file">
+        <p class="sg-file-t"><b data-file-name></b><span data-file-meta></span></p>
+        <label class="btn line sm"><input class="tool-file" type="file" accept=".pdf,application/pdf,image/*,.heic,.heif" data-reopen>다른 파일 열기</label>
+      </div>
+
+      <section class="tool-sec">
+        <h3 class="tool-h">1. 찍을 것 고르기</h3>
+        <p class="tool-note sg-lead">아래 서명·도장을 누르면 지금 보고 있는 쪽 가운데에 들어가요. 만든 서명·도장은 이 기기에 저장돼서 다음에도 바로 쓸 수 있어요.</p>
+        <div class="sg-lib" data-lib>
+          <p class="sg-lib-empty" data-lib-empty>아직 저장한 서명·도장이 없어요. 아래 단추로 만들어 보세요.</p>
+        </div>
+        <div class="sg-adds">
+          <button type="button" class="sg-add" data-make="draw" aria-expanded="false">서명 그리기</button>
+          <button type="button" class="sg-add" data-make="seal" aria-expanded="false">이름 도장 만들기</button>
+          <label class="sg-add"><input class="tool-file" type="file" accept="image/*,.heic,.heif" data-upload>도장·서명 사진 올리기</label>
+          <button type="button" class="sg-add" data-make="text" aria-expanded="false">글자·날짜</button>
+          <button type="button" class="sg-add sg-mark" data-mark="check" title="체크 표시 넣기" aria-label="체크 표시 넣기"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3.6 10.6l4.3 4.2L16.6 5.2"/></svg></button>
+          <button type="button" class="sg-add sg-mark" data-mark="cross" title="엑스 표시 넣기" aria-label="엑스 표시 넣기"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+          <button type="button" class="sg-add sg-mark" data-mark="circle" title="동그라미 넣기" aria-label="동그라미 넣기"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><ellipse cx="10" cy="10" rx="7.4" ry="6"/></svg></button>
+        </div>
+
+        <div class="sg-maker" data-maker="draw" hidden>
+          <h4 class="tool-sub-h">서명 그리기</h4>
+          <div class="sg-pad" data-pad>
+            <span class="sg-pad-line" aria-hidden="true"></span>
+            <span class="sg-pad-hint" data-pad-hint>여기에 마우스나 손가락으로 서명하세요</span>
+            <canvas data-pad-canvas aria-label="서명 그리는 칸"></canvas>
+          </div>
+          <div class="sg-opts">
+            <span class="sg-seg" role="group" aria-label="펜 색">
+              <button type="button" class="on" data-pen-color="#111111">검정</button>
+              <button type="button" data-pen-color="#1c3f94">파랑</button>
+            </span>
+            <span class="sg-seg" role="group" aria-label="펜 굵기">
+              <button type="button" data-pen-width="1.7">가늘게</button>
+              <button type="button" class="on" data-pen-width="2.6">보통</button>
+              <button type="button" data-pen-width="3.8">굵게</button>
+            </span>
+          </div>
+          <div class="tool-row">
+            <button type="button" class="btn" data-pad-save>이 서명 저장하고 찍기</button>
+            <button type="button" class="btn line" data-pad-undo>한 획 지우기</button>
+            <button type="button" class="btn line" data-pad-clear>모두 지우기</button>
+            <button type="button" class="btn line" data-close>닫기</button>
+          </div>
+        </div>
+
+        <div class="sg-maker" data-maker="seal" hidden>
+          <h4 class="tool-sub-h">이름 도장 만들기</h4>
+          <div class="sg-seal">
+            <div class="sg-seal-view checker"><canvas data-seal-canvas width="480" height="480" aria-label="도장 미리보기"></canvas></div>
+            <div class="sg-seal-f">
+              <span class="sg-seg sg-seg-wrap" role="group" aria-label="도장 모양">
+                <button type="button" class="on" data-seal-shape="round">동그란 이름 도장</button>
+                <button type="button" data-seal-shape="square">네모 도장</button>
+                <button type="button" data-seal-shape="corp">법인 도장</button>
+              </span>
+              <label class="tf"><span class="tf-label"><span data-seal-for="round">새길 이름</span><span data-seal-for="square" hidden>새길 글자</span><span data-seal-for="corp" hidden>회사 이름 (둘레에 들어가요)</span></span><input class="tin" data-seal-text maxlength="16" placeholder="예: 홍길동" autocomplete="off"></label>
+              <label class="tf" data-seal-for="corp" hidden><span class="tf-label">가운데 글자</span><input class="tin" data-seal-mid maxlength="8" value="대표이사인" autocomplete="off"></label>
+              <p class="tool-note">
+                <span data-seal-for="round">이름이 네 글자면 두 줄로, 세 글자 이하는 한 줄로 세워서 새겨요. 끝에 '인'을 붙여도 좋아요 (예: 홍길동인).</span>
+                <span data-seal-for="square" hidden>글자를 오른쪽 줄부터 위에서 아래로 새겨요. 네 글자가 가장 보기 좋아요 (예: 홍길동인, 생활백서).</span>
+                <span data-seal-for="corp" hidden>둘레에 회사 이름, 가운데에 "대표이사인"을 새긴 둥근 법인 도장 모양이에요.</span>
+              </p>
+            </div>
+          </div>
+          <p class="tool-note">만든 도장은 그림 도장이에요. 인감 증명이 필요한 서류에는 등록한 실제 인감을 찍어야 해요.</p>
+          <div class="tool-row">
+            <button type="button" class="btn" data-seal-save>이 도장 저장하고 찍기</button>
+            <button type="button" class="btn line" data-close>닫기</button>
+          </div>
+        </div>
+
+        <div class="sg-maker" data-maker="text" hidden>
+          <h4 class="tool-sub-h">글자·날짜 넣기</h4>
+          <label class="tf"><span class="tf-label">넣을 글자</span><input class="tin" data-text-in maxlength="80" placeholder="예: 홍길동, 서울시 마포구, 2026. 12. 11." autocomplete="off"></label>
+          <div class="sg-chips" data-chips>
+            <button type="button" class="sg-chip" data-chip="d1"></button>
+            <button type="button" class="sg-chip" data-chip="d2"></button>
+            <button type="button" class="sg-chip" data-chip="d3"></button>
+          </div>
+          <div class="tool-opts sg-text-opts">
+            <label class="tf"><span class="tf-label">글자 크기</span>
+              <select class="tin" data-text-size>
+                <option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12" selected>12</option><option value="14">14</option><option value="16">16</option><option value="20">20</option><option value="24">24</option>
+              </select>
+            </label>
+            <label class="tf"><span class="tf-label">색</span>
+              <select class="tin" data-text-color>
+                <option value="#111111">검정</option><option value="#1c3f94">파랑</option><option value="#c62828">빨강</option>
+              </select>
+            </label>
+            <label class="tchk sg-bold"><input type="checkbox" data-text-bold> 굵게</label>
+          </div>
+          <div class="tool-row">
+            <button type="button" class="btn" data-text-add>이 글자 찍기</button>
+            <button type="button" class="btn line" data-close>닫기</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tool-sec">
+        <h3 class="tool-h">2. 자리 잡기</h3>
+        <p class="tool-note sg-lead">찍은 것을 끌어서 옮기고, 오른쪽 아래 검은 네모를 끌어서 크기를 바꿔요. 누른 뒤 키보드 화살표로 조금씩 옮길 수도 있어요.</p>
+        <div class="sg-view">
+          <div class="sg-thumbs" data-thumbs aria-label="쪽 고르기"></div>
+          <div class="sg-main">
+            <div class="sg-nav">
+              <button type="button" class="tl-btn" data-prev aria-label="이전 쪽" title="이전 쪽">‹</button>
+              <span class="sg-nav-no"><b data-pg-no>1</b> / <span data-pg-total>1</span>쪽</span>
+              <button type="button" class="tl-btn" data-next aria-label="다음 쪽" title="다음 쪽">›</button>
+            </div>
+            <div class="sg-stage" data-stage>
+              <div class="sg-page" data-page>
+                <canvas data-canvas></canvas>
+                <div class="sg-layer" data-layer></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sg-sel" data-sel hidden>
+          <p class="sg-sel-h"><b data-sel-name>서명</b><span data-sel-where></span></p>
+          <div class="sg-sel-text" data-sel-textbox hidden>
+            <input class="tin" data-sel-text maxlength="80" aria-label="글자 고치기" autocomplete="off">
+            <select class="tin" data-sel-size aria-label="글자 크기">
+              <option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="14">14</option><option value="16">16</option><option value="20">20</option><option value="24">24</option><option value="32">32</option>
+            </select>
+            <label class="tchk"><input type="checkbox" data-sel-bold> 굵게</label>
+          </div>
+          <div class="sg-sel-btns">
+            <select class="tin sg-sel-color" data-sel-color aria-label="색" hidden>
+              <option value="#111111">검정</option><option value="#1c3f94">파랑</option><option value="#c62828">빨강</option>
+            </select>
+            <button type="button" class="btn line sm" data-sel-smaller>작게</button>
+            <button type="button" class="btn line sm" data-sel-bigger>크게</button>
+            <button type="button" class="btn line sm" data-sel-all>모든 쪽 같은 자리에</button>
+            <button type="button" class="btn line sm" data-sel-del>지우기</button>
+            <button type="button" class="btn line sm" data-sel-delall hidden>모든 쪽에서 지우기</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="tool-row sg-save-row">
+        <button type="button" class="btn" data-save>서명한 PDF 저장</button>
+        <button type="button" class="btn line" data-undo disabled>되돌리기</button>
+        <span class="grow"></span>
+        <span class="sg-count" data-count>찍은 것 0개</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sg-pane" data-pane="merge" role="tabpanel" hidden>
+    {% include tools/_drop.html title="합칠 PDF·사진을 여기에 끌어다 놓으세요" sub="여러 개를 한꺼번에 넣어도 돼요. 사진(JPG·PNG·HEIC)은 한 장이 한 쪽이 돼요." accept=".pdf,application/pdf,image/*,.heic,.heif" multiple=true button="파일 고르기" %}
+    <ul class="tl sg-mlist" data-mlist hidden></ul>
+    <div data-mbox hidden>
+      <div class="tool-opts">
+        <label class="tf"><span class="tf-label">사진 쪽 크기</span>
+          <select class="tin" data-mfit>
+            <option value="a4">A4 종이에 맞추기 (여백 10mm)</option>
+            <option value="img">사진 크기 그대로</option>
+          </select>
+        </label>
+        <label class="tf"><span class="tf-label">저장할 파일 이름</span><input class="tin" data-mname autocomplete="off"></label>
+      </div>
+      <p class="tool-note" data-msum></p>
+      <div class="tool-row">
+        <button type="button" class="btn" data-merge>PDF 합치기</button>
+        <button type="button" class="btn line" data-merge-sign hidden>합친 PDF에 서명하기</button>
+        <span class="grow"></span>
+        <button type="button" class="btn line sm" data-mclear>모두 빼기</button>
+      </div>
+    </div>
+  </div>
+
+  <span class="tool-glyphs" aria-hidden="true">ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 ·—…↑↓✕가같개거것결고골국그글금기길까꼴꿔뀌끌나내넣넷년누눌는다단대도동됐되두둔뒤든들듬따라러려로록르른를름리림마만맞먼명모목못미바받백번보볼불비빠사살상새생서세손수순스슷시식쓰쓸씩아않알았어없었에엑여연열예오옮외요우울워월위으은을의이인일읽있자잡장저적전져조종주준중지직진짜쪽찍찾체추춘치친칸크키탕터파표하한할합해했호홍화확활회흰</span>
+</div>

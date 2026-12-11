@@ -584,6 +584,125 @@ textarea.tin { min-height: 220px; padding: 12px 14px; line-height: 1.75; resize:
   .qt-tpls { flex-wrap: wrap; overflow: visible; padding-bottom: 2px; }
 }
 
+/* PDF 서명·도장 찍기 + PDF 합치기 (assets/tools/sign.js)
+   좁은 화면이 기본 모양이고, 도구 칸이 640px 이상이면(@container) 쪽 목록이 왼쪽 세로 줄이 돼요. */
+.sg { container-type: inline-size; }
+.sg-lead { margin: -4px 0 12px; }
+.sg-file { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.sg-file-t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-width: 0; margin: 0; }
+.sg-file-t b { font-size: 16px; color: var(--ink); word-break: break-all; }
+.sg-file-t span { font-size: 13px; color: var(--mute); }
+.sg .tool-drop.is-slim .tool-drop-sub { display: none; }
+
+/* 서명·도장 목록 */
+.sg-lib { display: flex; flex-wrap: wrap; gap: 12px; }
+.sg-lib-empty { width: 100%; margin: 0; padding: 14px 16px; font-size: 14px; color: var(--sub); background: var(--soft); }
+.sg-li { position: relative; }
+.sg-li-pick { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 112px; padding: 8px 8px 6px; background: #fff; border: 1px solid #d6d6d2; cursor: pointer; }
+.sg-li-pick:hover { border-color: var(--ink); }
+.sg-li-pick img { width: 88px; height: 56px; object-fit: contain; }
+.sg-li-pick span { font-size: 12px; color: var(--sub); }
+.sg-li-del { position: absolute; top: -9px; right: -9px; width: 24px; height: 24px; padding: 0; font-size: 11px; line-height: 22px; color: var(--sub); background: #fff; border: 1px solid #d6d6d2; border-radius: 50%; cursor: pointer; }
+.sg-li-del:hover { color: #fff; background: var(--ink); border-color: var(--ink); }
+
+/* 만들기 단추·칸 */
+.sg-adds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.sg-add { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; font-size: 14px; font-weight: 600; color: var(--ink); background: #fff; border: 1px solid #cfcfcb; cursor: pointer; }
+.sg-add:hover { border-color: var(--ink); }
+.sg-add.on { color: #fff; background: var(--ink); border-color: var(--ink); }
+.sg-add:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.sg-mark { width: 44px; padding: 0; }
+.sg-mark svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.sg-maker { margin-top: 16px; padding: 16px 18px 18px; background: #fafaf8; border: 1px solid var(--line); border-top: 2px solid var(--ink); }
+.sg-maker .tool-sub-h { margin: 0 0 12px; }
+.sg-maker .tool-row { margin-top: 14px; }
+.sg-pad { position: relative; height: 200px; max-width: 620px; background: #fff; border: 1px solid #cfcfcb; touch-action: none; }
+.sg-pad canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
+.sg-pad-line { position: absolute; left: 24px; right: 24px; bottom: 52px; border-bottom: 1px dashed #c9c9c4; }
+.sg-pad-hint { position: absolute; left: 0; right: 0; bottom: 62px; font-size: 14px; color: #a3a39e; text-align: center; pointer-events: none; }
+.sg-opts { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 12px; }
+.sg-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid #cfcfcb; background: #fff; }
+.sg-seg button { min-height: 36px; padding: 0 14px; font-size: 13.5px; color: var(--sub); background: #fff; border: 0; border-left: 1px solid #cfcfcb; cursor: pointer; }
+.sg-seg button:first-child { border-left: 0; }
+.sg-seg button.on { color: #fff; background: var(--ink); }
+.sg-seal { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.sg-seal-view { display: flex; align-items: center; justify-content: center; width: 180px; height: 180px; border: 1px solid var(--line); }
+.sg-seal-view canvas { width: 160px; height: 160px; }
+.sg-seal-f { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-width: 0; }
+.sg-seal-f .tf { align-self: stretch; }
+.sg-seal-f .tool-note { margin: 0; }
+.sg-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.sg-chip { min-height: 32px; padding: 0 12px; font-size: 13.5px; color: var(--ink); background: #fff; border: 1px solid #d6d6d2; border-radius: 16px; cursor: pointer; }
+.sg-chip:hover { border-color: var(--ink); }
+.sg-text-opts { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); align-items: end; }
+.sg-bold { min-height: 44px; }
+
+/* 쪽 보기: 쪽 목록 + 큰 쪽 */
+.sg-view { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.sg-thumbs { position: relative; display: flex; gap: 8px; padding: 2px 2px 8px; overflow-x: auto; overflow-y: hidden; }
+.sg-th { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; background: #fff; border: 1px solid var(--line); cursor: pointer; }
+.sg-th:hover { border-color: #9a9a96; }
+.sg-th.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.sg-th-img { display: block; background: #f6f6f3; }
+.sg-th-img canvas { display: block; width: 100%; height: 100%; }
+.sg-th-no { font-size: 12px; color: var(--mute); font-variant-numeric: tabular-nums; }
+.sg-th.on .sg-th-no { font-weight: 700; color: var(--ink); }
+.sg-th-n { position: absolute; top: 2px; right: 2px; min-width: 18px; padding: 0 5px; font-size: 11px; line-height: 18px; color: #fff; text-align: center; background: var(--ink); border-radius: 9px; }
+.sg-main { min-width: 0; }
+.sg-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 10px; }
+.sg-nav-no { font-size: 14px; color: var(--sub); font-variant-numeric: tabular-nums; }
+.sg-nav-no b { color: var(--ink); }
+.sg-stage { padding: 10px; background: #ecece8; }
+.sg-page { position: relative; margin: 0 auto; background: #fff; box-shadow: 0 1px 6px rgba(0, 0, 0, .16); }
+.sg-page canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.sg-layer { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+
+/* 찍은 것: 끌어서 옮기기, 오른쪽 아래 네모로 크기 바꾸기 (손가락으로도 잡기 쉽게 잡는 곳을 넓혀요)
+   지우기(✕)는 찍은 것 바깥 위에 둬요(쪽 맨 위면 아래). 작은 것(40px 아래, .is-small — 휴대폰에서는 거의 다)은
+   ✕ 를 숨기고(아래 "지우기" 단추·Delete 키) 크기 네모를 아래로 빼요. 안쪽에 겹치면 작은 것을 옮기려고 눌렀을 때
+   지워지거나 크기가 바뀌어요. 잡는 곳이 쪽 밖으로 18px 넘게 나가면 휴대폰에서 화면이 옆으로 밀려요. (자리 계산은 sign.js 의 pos) */
+.sg-it { position: absolute; cursor: move; touch-action: none; user-select: none; -webkit-user-select: none; }
+.sg-it::before { content: ""; position: absolute; top: -6px; right: -6px; bottom: -6px; left: -6px; }
+.sg-it > img, .sg-it > svg { position: relative; display: block; width: 100%; height: 100%; pointer-events: none; }
+.sg-it::after { content: ""; position: absolute; top: -3px; right: -3px; bottom: -3px; left: -3px; border: 1px dashed transparent; pointer-events: none; }
+.sg-it:hover::after { border-color: rgba(17, 17, 17, .4); }
+.sg-it.on::after { border-color: var(--ink); }
+.sg-it:focus { outline: none; }
+.sg-it:focus-visible::after { border: 2px solid var(--ink); }
+.sg-h { display: none; position: absolute; right: -8px; bottom: -8px; z-index: 2; width: 14px; height: 14px; background: var(--ink); border: 2px solid #fff; cursor: nwse-resize; touch-action: none; }
+.sg-h::before { content: ""; position: absolute; top: -10px; right: -10px; bottom: -10px; left: -10px; }
+.sg-it.is-small .sg-h { right: -7px; bottom: -22px; }
+.sg-it.is-small .sg-h::before { top: -6px; right: -8px; }
+.sg-x { display: none; position: absolute; top: -32px; right: 0; z-index: 2; width: 24px; height: 24px; padding: 0; font-size: 11px; line-height: 24px; color: #fff; text-align: center; background: var(--ink); border: 0; border-radius: 50%; cursor: pointer; }
+.sg-it.x-down .sg-x { top: auto; right: auto; bottom: -32px; left: 0; }
+.sg-it.on .sg-h, .sg-it.on .sg-x { display: block; }
+.sg-it.on.is-small .sg-x { display: none; }
+
+/* 고른 것 칸: 화면 아래에 붙어 따라와요.
+   바탕색을 지우면 안 되고(글자가 흐리게 그려져요), z-index 는 흰 막(3)보다 낮게(2) 둬요. */
+.sg-sel { position: sticky; bottom: 0; z-index: 2; margin-top: 12px; padding: 10px 0 12px; background: #fff; border-top: 2px solid var(--ink); }
+.sg-sel-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0 0 8px; font-size: 14px; }
+.sg-sel-h b { color: var(--ink); }
+.sg-sel-h span { font-size: 13px; color: var(--mute); }
+.sg-sel-text { display: grid; grid-template-columns: minmax(0, 1fr) 84px auto; align-items: center; gap: 8px; margin-bottom: 8px; }
+.sg-sel-text .tin { min-height: 38px; font-size: 15px; }
+.sg-sel-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sg-sel-color { width: auto; min-height: 36px; font-size: 13.5px; }
+.sg-save-row { padding-top: 18px; border-top: 1px solid var(--line); }
+.sg-count { font-size: 13.5px; color: var(--sub); font-variant-numeric: tabular-nums; }
+
+/* 합치기 목록: 줄마다 "넣을 쪽" 칸 */
+.sg-mlist .tl-extra { grid-column: 2 / -1; display: flex; align-items: center; gap: 8px; margin-top: -2px; }
+.sg-mlist .tl-extra span { flex: none; font-size: 12.5px; color: var(--sub); }
+.sg-mlist .tl-extra .tin { max-width: 280px; min-height: 34px; padding: 0 10px; font-size: 14px; }
+
+@container (min-width: 640px) {
+  .sg-seal { grid-template-columns: 180px minmax(0, 1fr); align-items: start; }
+  .sg-view { grid-template-columns: 112px minmax(0, 1fr); align-items: start; }
+  .sg-thumbs { position: sticky; top: 12px; flex-direction: column; align-items: center; max-height: calc(100vh - 40px); padding: 2px 4px 2px 2px; overflow-x: hidden; overflow-y: auto; }
+  .sg-stage { padding: 14px; }
+}
+
 @media (max-width: 860px) {
   .tool { padding: 20px 0 18px; }
   .tool-drop { padding: 26px 14px; }

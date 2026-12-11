@@ -74,53 +74,11 @@
     return null;
   }
 
-  T.paperKit = function (PDFLib, fontkit, regBytes, boldBytes) {
-    var K = { PDFLib: PDFLib, MM: MM };
-
-    K.create = function (meta) {
-      meta = meta || {};
-      return PDFLib.PDFDocument.create({ updateMetadata: false }).then(function (pdf) {
-        pdf.registerFontkit(fontkit);
-        return Promise.all([
-          pdf.embedFont(regBytes, { subset: true }),
-          pdf.embedFont(boldBytes, { subset: true })
-        ]).then(function (f) {
-          fixSubset(f[0]); fixSubset(f[1]);
-          return new Doc(K, pdf, f[0], f[1], meta);
-        });
-      });
-    };
-    return K;
-  };
-
-  /* ───── 문서 ───── */
-  function Doc(K, pdf, reg, bold, meta) {
-    this.K = K; this.pdf = pdf; this.fonts = [reg, bold];
-    this.safeCache = {};
-    var fk = reg.embedder.font;
-    this.fk = fk;
-    var upm = fk.unitsPerEm || 1000;
-    /* 한글이 칸 가운데에 보이도록: '가' 글자 모양의 위아래 가운데를 기준으로 */
-    var g = fk.glyphForCodePoint(0xAC00), bb = g && g.bbox;
-    this.vmid = bb ? (bb.minY + bb.maxY) / 2 / upm : 0.36;
-    this.asc = (fk.ascent || upm * 0.8) / upm;
-    this.desc = (fk.descent || -upm * 0.2) / upm;
-    if (meta.title) pdf.setTitle(meta.title, { showInWindowTitleBar: true });
-    if (meta.author) pdf.setAuthor(meta.author);
-    if (meta.subject) pdf.setSubject(meta.subject);
-    pdf.setCreator('직장인 생활백서');
-    pdf.setProducer('직장인 생활백서');
-    pdf.setLanguage('ko-KR');
-    var now = new Date();
-    pdf.setCreationDate(now); pdf.setModificationDate(now);
-  }
-  Doc.prototype.font = function (bold) { return this.fonts[bold ? 1 : 0]; };
-
-  /* 글꼴에 없는 글자를 바꾼 글 */
-  Doc.prototype.safe = function (s) {
+  /* 글꼴(fk = fontkit 글꼴)에 없는 글자를 바꾼 글. cache 에 글자별 결과를 모아 둬요. */
+  function safeText(fk, cache, s) {
     s = String(s == null ? '' : s);
     if (s.normalize) s = s.normalize('NFC');
-    var out = '', cache = this.safeCache, fk = this.fk;
+    var out = '';
     for (var i = 0; i < s.length; i++) {
       var c = s.codePointAt(i), ch = String.fromCodePoint(c);
       if (c > 0xffff) i++;
@@ -141,7 +99,70 @@
       out += r;
     }
     return out;
+  }
+
+  T.paperKit = function (PDFLib, fontkit, regBytes, boldBytes) {
+    var K = { PDFLib: PDFLib, MM: MM, fontBytes: [regBytes, boldBytes] };   /* fontBytes: 화면에서 같은 글꼴로 보여 줄 때 (FontFace) */
+
+    K.create = function (meta) {
+      meta = meta || {};
+      return PDFLib.PDFDocument.create({ updateMetadata: false }).then(function (pdf) {
+        pdf.registerFontkit(fontkit);
+        return Promise.all([
+          pdf.embedFont(regBytes, { subset: true }),
+          pdf.embedFont(boldBytes, { subset: true })
+        ]).then(function (f) {
+          fixSubset(f[0]); fixSubset(f[1]);
+          return new Doc(K, pdf, f[0], f[1], meta);
+        });
+      });
+    };
+    /* 글꼴에 없는 글자를 바꾼 글 (PDF 를 만들기 전에 화면에서 미리 맞춰 볼 때) */
+    var fk0 = null, cache0 = {};
+    K.safe = function (s) {
+      if (!fk0) fk0 = fontkit.create(regBytes);
+      return safeText(fk0, cache0, s);
+    };
+    /* 이미 있는 PDF(pdf-lib 문서)에 한글 글꼴을 붙여요. 문서 정보(제목·만든 날짜 등)는 그대로 둬요. */
+    K.attach = function (pdf) {
+      pdf.registerFontkit(fontkit);
+      return Promise.all([
+        pdf.embedFont(regBytes, { subset: true }),
+        pdf.embedFont(boldBytes, { subset: true })
+      ]).then(function (f) {
+        fixSubset(f[0]); fixSubset(f[1]);
+        return new Doc(K, pdf, f[0], f[1], null);
+      });
+    };
+    return K;
   };
+
+  /* ───── 문서 ───── */
+  function Doc(K, pdf, reg, bold, meta) {
+    this.K = K; this.pdf = pdf; this.fonts = [reg, bold];
+    this.safeCache = {};
+    var fk = reg.embedder.font;
+    this.fk = fk;
+    var upm = fk.unitsPerEm || 1000;
+    /* 한글이 칸 가운데에 보이도록: '가' 글자 모양의 위아래 가운데를 기준으로 */
+    var g = fk.glyphForCodePoint(0xAC00), bb = g && g.bbox;
+    this.vmid = bb ? (bb.minY + bb.maxY) / 2 / upm : 0.36;
+    this.asc = (fk.ascent || upm * 0.8) / upm;
+    this.desc = (fk.descent || -upm * 0.2) / upm;
+    if (!meta) return;                       /* attach: 있던 PDF 의 문서 정보는 건드리지 않아요 */
+    if (meta.title) pdf.setTitle(meta.title, { showInWindowTitleBar: true });
+    if (meta.author) pdf.setAuthor(meta.author);
+    if (meta.subject) pdf.setSubject(meta.subject);
+    pdf.setCreator('직장인 생활백서');
+    pdf.setProducer('직장인 생활백서');
+    pdf.setLanguage('ko-KR');
+    var now = new Date();
+    pdf.setCreationDate(now); pdf.setModificationDate(now);
+  }
+  Doc.prototype.font = function (bold) { return this.fonts[bold ? 1 : 0]; };
+
+  /* 글꼴에 없는 글자를 바꾼 글 */
+  Doc.prototype.safe = function (s) { return safeText(this.fk, this.safeCache, s); };
 
   /* 글자 폭 (mm) */
   Doc.prototype.width = function (s, size, bold) {
