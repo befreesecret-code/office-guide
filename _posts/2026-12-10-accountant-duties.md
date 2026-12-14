@@ -71,7 +71,7 @@ thumb_text: "경리 업무"
 <div class="tbox">
 <table>
 <thead><tr><th>구분</th><th colspan="2">과세대상기간</th><th>신고기한</th><th>신고대상자</th></tr></thead>
-<tbody><tr><td rowspan="2">1기</td><td>예정신고</td><td>01.01.~03.31</td><td>4월25일까지</td><td>법인</td></tr><tr><td>확정신고</td><td>01.01~06.30<br>(예정신고한 법인은 04.01~06.30)</td><td>7월25일까지</td><td>법인 및 개인</td></tr><tr><td rowspan="2">2기</td><td>예정신고</td><td>07.01~09.30</td><td>10월25일까지</td><td>법인</td></tr><tr><td>확정신고</td><td>07.01~12.31<br>(예정신고한 법인은 10.01~12.31)</td><td>1월25일까지</td><td>법인 및 개인</td></tr></tbody>
+<tbody><tr><td rowspan="2">1기</td><td>예정신고</td><td>01.01~03.31</td><td>4월25일까지</td><td>법인</td></tr><tr><td>확정신고</td><td>01.01~06.30<br>(예정신고한 법인은 04.01~06.30)</td><td>7월25일까지</td><td>법인 및 개인</td></tr><tr><td rowspan="2">2기</td><td>예정신고</td><td>07.01~09.30</td><td>10월25일까지</td><td>법인</td></tr><tr><td>확정신고</td><td>07.01~12.31<br>(예정신고한 법인은 10.01~12.31)</td><td>1월25일까지</td><td>법인 및 개인</td></tr></tbody>
 </table></div>
 
 개인 일반과세자와 직전 과세기간 공급가액이 1억 5천만 원 미만인 작은 법인은 예정신고 대신 세무서가 보내는 예정고지서로 직전 과세기간 세액의 절반을 냅니다. 신고 방법은 [부가세 신고·납부 방법과 수정신고](/accounting/vat/vat-filing/) 글에 있습니다.

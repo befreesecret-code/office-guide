@@ -305,13 +305,15 @@ button, input, select, textarea { font: inherit; }
   .article-body h2 { font-size: 22px; }
   .article-body table { font-size: 14px; }
   .article-body th, .article-body td { padding: 10px 8px; }
-  .article-body .je { padding: 14px 12px 4px; }
+  .article-body .je { padding: 14px 10px 4px; }
   .article-body .je table { font-size: 13px; }
-  .article-body .je th, .article-body .je td { padding: 9px 6px; }
+  .article-body .je th, .article-body .je td { padding: 9px 4px; }
   .article-body .je th:nth-child(1), .article-body .je td:nth-child(1) { width: 25%; }
   .article-body .je th:nth-child(n+2), .article-body .je td:nth-child(n+2) { width: 25%; }
   .article-body .je td:nth-child(4) { font-size: 12px; }
   .article-body .je ul { font-size: 14.5px; }
+  .article-body .tbox table { font-size: 13.5px; }
+  .article-body .tbox th, .article-body .tbox td { padding: 9px 6px; }
   .article-body .nohead td:first-child { width: 30%; min-width: 5.5em; }
 
   .page-wrap { padding: 36px 20px 72px; }
