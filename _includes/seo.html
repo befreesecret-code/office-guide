@@ -20,6 +20,12 @@
   {%- capture full_title %}{{ s.title }}{% endcapture -%}
 {%- else -%}
   {%- capture full_title %}{{ page_title }} | {{ s.title }}{% endcapture -%}
+{%- endif -%}
+{%- assign og_img = page.image -%}
+{%- if og_img == nil or og_img == "" -%}
+  {%- if page.layout == "post" and page.content contains 'src="/assets/uploads/' -%}
+    {%- assign og_img = page.content | split: 'src="/assets/uploads/' | slice: 1 | first | split: '"' | first | prepend: "/assets/uploads/" -%}
+  {%- endif -%}
 {%- endif %}
   <title>{{ full_title | strip }}</title>
   <meta name="description" content="{{ page_desc | escape }}">
@@ -30,8 +36,8 @@
   <meta property="og:title" content="{{ full_title | strip | escape }}">
   <meta property="og:description" content="{{ page_desc | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  {%- if page.image and page.image != "" %}
-  <meta property="og:image" content="{{ page.image | absolute_url }}">
+  {%- if og_img and og_img != "" %}
+  <meta property="og:image" content="{{ og_img | absolute_url }}">
   <meta name="twitter:card" content="summary_large_image">
   {%- else %}
   <meta name="twitter:card" content="summary">
@@ -47,7 +53,7 @@
   {%- endif %}
   {%- if page.layout == "post" %}
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"description":{{ page_desc | jsonify }},"datePublished":"{{ page.date | date_to_xmlschema }}","dateModified":"{{ page.last_modified_at | default: page.date | date_to_xmlschema }}","mainEntityOfPage":"{{ page.url | absolute_url }}"{% if page.image and page.image != "" %},"image":"{{ page.image | absolute_url }}"{% endif %},"publisher":{"@type":"Organization","name":{{ s.title | jsonify }}}}
+  {"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"description":{{ page_desc | jsonify }},"datePublished":"{{ page.date | date_to_xmlschema }}","dateModified":"{{ page.last_modified_at | default: page.date | date_to_xmlschema }}","mainEntityOfPage":"{{ page.url | absolute_url }}"{% if og_img and og_img != "" %},"image":{{ og_img | absolute_url | jsonify }}{% endif %},"publisher":{"@type":"Organization","name":{{ s.title | jsonify }}}}
   </script>
   {%- endif %}
   {%- if s.ga_id != "" %}
