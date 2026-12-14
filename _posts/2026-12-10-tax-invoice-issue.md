@@ -39,7 +39,7 @@ thumb_text: "세금계산서"
 
 4. 내용입력하기 : 공급자/공급받는자의 정보 ,거래금액을 입력합니다.
 
-<img src="/assets/uploads/ebook/tax-invoice-issue-5.png" alt="홈택스 전자세금계산서 건별발급 입력 화면(공급자·공급받는자 정보, 품목과 금액)" width="759" height="665" loading="lazy">
+<img src="/assets/uploads/ebook/tax-invoice-issue-5.png?v=2" alt="홈택스 전자세금계산서 건별발급 입력 화면(공급자·공급받는자 정보, 품목과 금액)" width="759" height="665" loading="lazy">
 
 - 공급자 / 공급받는자 / 금액을 입력합니다
 - 영세율 세금계산서로 발급이 필요한 경우 좌측상단 종류에 영세율을 선택합니다

@@ -15,7 +15,7 @@ thumb_text: "수정 발행"
 
 1\. 홈택스 로그인 후 조회/발급 클릭
 
-<img src="/assets/uploads/ebook/amended-tax-invoice-1.png" alt="홈택스 첫 화면에서 조회/발급 메뉴를 누르는 화면" width="1250" height="683" loading="lazy">
+<img src="/assets/uploads/ebook/amended-tax-invoice-1.png?v=2" alt="홈택스 첫 화면에서 조회/발급 메뉴를 누르는 화면" width="1250" height="683" loading="lazy">
 
 2\. \[전자세금계산서-발급\] - 수정발급 클릭
 
@@ -27,7 +27,7 @@ thumb_text: "수정 발행"
 
 세금계산서 조회하기를 클릭하면 이미 발행한 세금계산서 내역을 조회할 수 있습니다.
 
-<img src="/assets/uploads/ebook/amended-tax-invoice-4.png" alt="홈택스에서 발급한 세금계산서를 기간으로 조회해 고른 뒤 수정세금계산서발급을 누르는 화면" width="1004" height="916" loading="lazy">
+<img src="/assets/uploads/ebook/amended-tax-invoice-4.png?v=2" alt="홈택스에서 발급한 세금계산서를 기간으로 조회해 고른 뒤 수정세금계산서발급을 누르는 화면" width="1004" height="916" loading="lazy">
 
 발행한 월별을 선택 후 조회하기를 클릭해주세요.
 
@@ -41,7 +41,7 @@ thumb_text: "수정 발행"
 
 5\. 취소내역 확인 및 새롭게 내용 작성
 
-<img src="/assets/uploads/ebook/amended-tax-invoice-6.png" alt="홈택스 수정세금계산서 작성 화면. 처음 발급분의 취소 내역과 새로 작성하는 세금계산서" width="833" height="945" loading="lazy">
+<img src="/assets/uploads/ebook/amended-tax-invoice-6.png?v=2" alt="홈택스 수정세금계산서 작성 화면. 처음 발급분의 취소 내역과 새로 작성하는 세금계산서" width="833" height="945" loading="lazy">
 
 이렇게 발행을 하면 기존에 발급되었던 금액의 마이너스 금액에 대한 세금계산서가 발행되고 새롭게 작성한 금액에 대한 세금계산서도 발행이 되는 것을 확인할 수 있습니다.
 
