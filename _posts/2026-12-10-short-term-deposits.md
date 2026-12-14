@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 11:31:00 +0900
 thumb_text: "예적금"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/short-term-deposits-1-m.png?v=1" width="1240" height="1728"><img src="/assets/uploads/ebook/short-term-deposits-1.png?v=1" alt="만기에 따라 나누는 현금성자산, 단기금융상품, 장기금융상품" width="2800" height="1380" loading="lazy"></picture>
+
 ## 단기금융상품 {#short-term-financial-instrument}
 
 <p class="acc-kind">자산 계정</p>

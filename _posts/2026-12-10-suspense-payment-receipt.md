@@ -20,6 +20,8 @@ thumb_text: "가지급금"
 
 </div>
 
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/suspense-payment-receipt-1-m.png?v=1" width="1240" height="2790"><img src="/assets/uploads/ebook/suspense-payment-receipt-1.png?v=1" alt="가지급금과 가수금을 임시로 적었다가 맞는 계정으로 옮기는 순서" width="2800" height="2242" loading="lazy"></picture>
+
 ## 가지급금 {#suspense-payment}
 
 <p class="acc-kind">자산 계정</p>

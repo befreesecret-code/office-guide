@@ -62,6 +62,8 @@ thumb_text: "재고 손실"
 
 수입 업무의 전체 흐름은 [수입업무에 대한 회계처리](/accounting/industry/import-accounting/) 글에 있습니다.
 
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/inventory-losses-1-m.png?v=1" width="1240" height="1660"><img src="/assets/uploads/ebook/inventory-losses-1.png?v=1" alt="재고자산감모손실(수량 감소)과 재고자산평가손실(값 하락) 비교" width="2800" height="1732" loading="lazy"></picture>
+
 ## 재고자산감모손실 {#inventory-shrinkage-loss}
 
 <p class="acc-kind">비용 계정</p>

@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 11:02:00 +0900
 thumb_text: "여비·접대비"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/travel-entertainment-1-m.png?v=1" width="1240" height="2112"><img src="/assets/uploads/ebook/travel-entertainment-1.png?v=1" alt="여비교통비와 기업업무추진비 비교" width="2800" height="1714" loading="lazy"></picture>
+
 ## 여비교통비 {#travel-expense}
 
 <p class="acc-kind">비용 계정</p>

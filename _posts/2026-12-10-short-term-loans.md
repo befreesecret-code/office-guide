@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 11:32:00 +0900
 thumb_text: "대여·차입"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/short-term-loans-1-m.png?v=1" width="1240" height="1504"><img src="/assets/uploads/ebook/short-term-loans-1.png?v=1" alt="1년 기준으로 나누는 단기·장기 대여금과 차입금" width="2800" height="1760" loading="lazy"></picture>
+
 ## 단기대여금 {#short-term-loan}
 
 <p class="acc-kind">자산 계정</p>

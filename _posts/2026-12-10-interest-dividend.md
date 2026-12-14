@@ -7,6 +7,8 @@ thumb_text: "이자"
 ---
 이자수익·배당금수익·이자비용은 회사의 본업(물건 팔기)과 직접 관계없는 금융 거래에서 생기므로, 손익계산서에서 **영업외수익**과 **영업외비용**에 들어갑니다.
 
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/interest-dividend-1-m.png?v=1" width="1240" height="2008"><img src="/assets/uploads/ebook/interest-dividend-1.png?v=1" alt="예금 이자 100,000에서 원천징수 15,400을 떼고 84,600 입금" width="2800" height="1672" loading="lazy"></picture>
+
 ## 이자수익 {#interest-income}
 
 <p class="acc-kind">수익 계정</p>

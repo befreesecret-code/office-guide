@@ -19,6 +19,8 @@ thumb_text: "할인·에누리"
 
 </div>
 
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/discounts-returns-1-m.png?v=1" width="1240" height="2246"><img src="/assets/uploads/ebook/discounts-returns-1.png?v=1" alt="순매출액 48,800,000 = 총매출액 50,000,000 − 매출할인 200,000 − 매출환입 및 에누리 1,000,000" width="2800" height="1518" loading="lazy"></picture>
+
 ## 매출할인 {#sales-discount}
 
 <p class="acc-kind">수익(매출) 차감 계정</p>

@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 11:10:00 +0900
 thumb_text: "처분손익"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/disposal-gain-loss-1-m.png?v=1" width="1240" height="1998"><img src="/assets/uploads/ebook/disposal-gain-loss-1.png?v=1" alt="장부가액 4,000,000과 판 금액을 비교한 처분이익과 처분손실" width="2800" height="1618" loading="lazy"></picture>
+
 ## 유형자산처분이익 {#gain-on-disposal-of-ppe}
 
 <p class="acc-kind">수익 계정</p>

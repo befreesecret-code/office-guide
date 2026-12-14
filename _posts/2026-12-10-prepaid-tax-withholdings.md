@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 11:20:00 +0900
 thumb_text: "선납·예수"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/prepaid-tax-withholdings-1-m.png?v=1" width="1240" height="2554"><img src="/assets/uploads/ebook/prepaid-tax-withholdings-1.png?v=1" alt="선납세금과 미지급세금, 예수금과 실지급액 계산" width="2800" height="1898" loading="lazy"></picture>
+
 ## 선납세금 {#prepaid-tax}
 
 <p class="acc-kind">자산 계정</p>
