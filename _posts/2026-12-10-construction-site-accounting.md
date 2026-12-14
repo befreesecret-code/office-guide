@@ -56,21 +56,12 @@ thumb_text: "건설업"
 
 이렇게 모든 전표에 현장명을 붙여 두면 아래처럼 현장별 손익표를 뽑을 수 있습니다.
 
-<div class="tbox" markdown="1">
-
+<div class="tbox stack">
 <p class="tbox-title">현장별 손익표 (예시)</p>
-
-| 구분 | 합계 | 중앙도서관현장 | 햇살아파트현장 |
-|:--|--:|--:|--:|
-| 1. 공사매출 | 36,500,000 | 20,000,000 | 16,500,000 |
-| 2. 공사원가 | 8,950,000 | 5,280,000 | 3,670,000 |
-|   재료비 | 5,000,000 | 3,000,000 | 2,000,000 |
-|   노무비 | 3,500,000 | 2,000,000 | 1,500,000 |
-|   현장경비(복리후생비·지급수수료 등) | 450,000 | 280,000 | 170,000 |
-| 3. 현장 이익(1 − 2) | 27,550,000 | 14,720,000 | 12,830,000 |
-| 현장 이익률 | 75.5% | 73.6% | 77.8% |
-
-</div>
+<table>
+<thead><tr><th>구분</th><th style="text-align: right">합계</th><th style="text-align: right">중앙도서관현장</th><th style="text-align: right">햇살아파트현장</th></tr></thead>
+<tbody><tr><td data-label="구분">1. 공사매출</td><td data-label="합계" style="text-align: right">36,500,000</td><td data-label="중앙도서관현장" style="text-align: right">20,000,000</td><td data-label="햇살아파트현장" style="text-align: right">16,500,000</td></tr><tr><td data-label="구분">2. 공사원가</td><td data-label="합계" style="text-align: right">8,950,000</td><td data-label="중앙도서관현장" style="text-align: right">5,280,000</td><td data-label="햇살아파트현장" style="text-align: right">3,670,000</td></tr><tr><td data-label="구분">재료비</td><td data-label="합계" style="text-align: right">5,000,000</td><td data-label="중앙도서관현장" style="text-align: right">3,000,000</td><td data-label="햇살아파트현장" style="text-align: right">2,000,000</td></tr><tr><td data-label="구분">노무비</td><td data-label="합계" style="text-align: right">3,500,000</td><td data-label="중앙도서관현장" style="text-align: right">2,000,000</td><td data-label="햇살아파트현장" style="text-align: right">1,500,000</td></tr><tr><td data-label="구분">현장경비(복리후생비·지급수수료 등)</td><td data-label="합계" style="text-align: right">450,000</td><td data-label="중앙도서관현장" style="text-align: right">280,000</td><td data-label="햇살아파트현장" style="text-align: right">170,000</td></tr><tr><td data-label="구분">3. 현장 이익(1 − 2)</td><td data-label="합계" style="text-align: right">27,550,000</td><td data-label="중앙도서관현장" style="text-align: right">14,720,000</td><td data-label="햇살아파트현장" style="text-align: right">12,830,000</td></tr><tr><td data-label="구분">현장 이익률</td><td data-label="합계" style="text-align: right">75.5%</td><td data-label="중앙도서관현장" style="text-align: right">73.6%</td><td data-label="햇살아파트현장" style="text-align: right">77.8%</td></tr></tbody>
+</table></div>
 
 본사 직원 급여·사무실 임차료 같은 본사 관리비는 어느 한 현장의 비용이 아니므로 현장 손익과 따로 봅니다. 회사에 따라 매출 비율 같은 기준으로 각 현장에 나누어 보기도 합니다. 출력물 모양은 회사마다 다르지만, 현장별로 모든 회계 내역을 정리해 최종적으로 각 현장의 손익을 뽑는 것이 건설업 회계의 목표입니다.
 

@@ -93,17 +93,12 @@ thumb_text: "관·항·목"
 
 비영리단체는 한 해가 시작되기 전에 과목별로 쓸 돈을 미리 정해(예산) 승인을 받고, 한 해가 끝나면 실제로 쓴 돈(결산)과 비교합니다.
 
-<div class="tbox" markdown="1">
-
+<div class="tbox stack">
 <p class="tbox-title">예산 대비 집행 예 (단위: 원)</p>
-
-| 관 | 항 | 목 | 예산 | 집행 | 남은 돈 |
-|:--|:--|:--|--:|--:|--:|
-| 사무비 | 인건비 | 급여 | 120,000,000 | 118,500,000 | 1,500,000 |
-| 사무비 | 운영비 | 공공요금 | 6,000,000 | 5,400,000 | 600,000 |
-| 사무비 | 운영비 | 차량비 | 3,000,000 | 3,200,000 | −200,000 |
-
-</div>
+<table>
+<thead><tr><th>관</th><th>항</th><th>목</th><th style="text-align: right">예산</th><th style="text-align: right">집행</th><th style="text-align: right">남은 돈</th></tr></thead>
+<tbody><tr><td data-label="관">사무비</td><td data-label="항">인건비</td><td data-label="목">급여</td><td data-label="예산" style="text-align: right">120,000,000</td><td data-label="집행" style="text-align: right">118,500,000</td><td data-label="남은 돈" style="text-align: right">1,500,000</td></tr><tr><td data-label="관">사무비</td><td data-label="항">운영비</td><td data-label="목">공공요금</td><td data-label="예산" style="text-align: right">6,000,000</td><td data-label="집행" style="text-align: right">5,400,000</td><td data-label="남은 돈" style="text-align: right">600,000</td></tr><tr><td data-label="관">사무비</td><td data-label="항">운영비</td><td data-label="목">차량비</td><td data-label="예산" style="text-align: right">3,000,000</td><td data-label="집행" style="text-align: right">3,200,000</td><td data-label="남은 돈" style="text-align: right">−200,000</td></tr></tbody>
+</table></div>
 
 위 예처럼 차량비가 예산보다 200,000원 더 나갔다면, 다른 과목에서 돈을 옮겨 오는 절차(전용)를 거쳐야 합니다. 과목끼리 돈을 옮기는 규칙은 엄격하게 정해져 있으므로, 기관의 규정과 승인 절차를 먼저 확인한 뒤 처리해야 합니다.
 

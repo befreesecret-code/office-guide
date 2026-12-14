@@ -76,18 +76,12 @@ thumb_text: "비영리"
 
 단식부기에서는 보통 현금출납부(또는 통장별 수입·지출부)에 날짜 순서로 적고, 줄마다 남은 돈을 계산합니다.
 
-<div class="tbox" markdown="1">
-
+<div class="tbox stack">
 <p class="tbox-title">수입·지출부 예 (단위: 원)</p>
-
-| 날짜 | 과목 | 내용 | 수입 | 지출 | 잔액 |
-|:--|:--|:--|--:|--:|--:|
-| 3월 1일 | 이월금 | 2월에서 넘어온 돈 |  |  | 2,000,000 |
-| 3월 2일 | 후원금수입 | 개인 후원금 | 500,000 |  | 2,500,000 |
-| 3월 5일 | 차량비 | 행사용 차량 주유비 |  | 50,000 | 2,450,000 |
-| 3월 10일 | 공공요금 | 2월분 전기요금 |  | 180,000 | 2,270,000 |
-
-</div>
+<table>
+<thead><tr><th>날짜</th><th>과목</th><th>내용</th><th style="text-align: right">수입</th><th style="text-align: right">지출</th><th style="text-align: right">잔액</th></tr></thead>
+<tbody><tr><td data-label="날짜">3월 1일</td><td data-label="과목">이월금</td><td data-label="내용">2월에서 넘어온 돈</td><td data-label="수입" style="text-align: right"></td><td data-label="지출" style="text-align: right"></td><td data-label="잔액" style="text-align: right">2,000,000</td></tr><tr><td data-label="날짜">3월 2일</td><td data-label="과목">후원금수입</td><td data-label="내용">개인 후원금</td><td data-label="수입" style="text-align: right">500,000</td><td data-label="지출" style="text-align: right"></td><td data-label="잔액" style="text-align: right">2,500,000</td></tr><tr><td data-label="날짜">3월 5일</td><td data-label="과목">차량비</td><td data-label="내용">행사용 차량 주유비</td><td data-label="수입" style="text-align: right"></td><td data-label="지출" style="text-align: right">50,000</td><td data-label="잔액" style="text-align: right">2,450,000</td></tr><tr><td data-label="날짜">3월 10일</td><td data-label="과목">공공요금</td><td data-label="내용">2월분 전기요금</td><td data-label="수입" style="text-align: right"></td><td data-label="지출" style="text-align: right">180,000</td><td data-label="잔액" style="text-align: right">2,270,000</td></tr></tbody>
+</table></div>
 
 장부의 마지막 잔액이 통장 잔액과 같은지 매달 맞춰 보는 것이 가장 기본적인 점검입니다.
 

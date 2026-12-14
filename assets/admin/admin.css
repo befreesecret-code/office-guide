@@ -273,6 +273,19 @@ ul, ol { margin: 0; padding: 0; }
 .preview .je tbody tr:nth-last-child(2) td { border-bottom-color: var(--ink); }
 .preview .je tbody tr:last-child strong { box-shadow: none; }
 .preview .je ul { margin: .8em 0; font-size: 14.5px; line-height: 1.75; color: #444; }
+
+/* 칸이 많은 표(tbox stack): 휴대폰에서는 줄마다 카드처럼 세로로 쌓는다. 칸 이름은 td 의 data-label */
+@media (max-width: 640px) {
+  .preview .tbox.stack { overflow-x: visible; }
+  .preview .tbox.stack table, .preview .tbox.stack tbody, .preview .tbox.stack tr, .preview .tbox.stack td { display: block; width: auto; }
+  .preview .tbox.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .preview .tbox.stack tr { padding: 10px 2px; border-bottom: 1px solid var(--line); }
+  .preview .tbox.stack td { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 3px 0; border: 0; text-align: right !important; }
+  .preview .tbox.stack td::before { content: attr(data-label); flex: none; max-width: 45%; text-align: left; font-size: 13px; color: var(--sub); }
+  .preview .tbox.stack td:first-child { display: block; padding: 0 0 4px; text-align: left !important; font-weight: 700; color: var(--ink); }
+  .preview .tbox.stack td:first-child::before { content: none; }
+  .preview .tbox.stack td:empty { display: none; }
+}
 .preview .cap { margin: 1.4em 0 .6em; text-align: center; font-size: 13.5px; color: #777; }
 .preview p:has(> img) + .cap { margin: -1em 0 1.4em; }
 .preview .qline { margin: 1.2em 0 .5em; font-weight: 700; color: var(--ink); }
