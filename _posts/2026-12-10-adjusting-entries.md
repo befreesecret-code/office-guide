@@ -178,7 +178,7 @@ thumb_text: "수정분개"
 
 <div class="tbox nohead" markdown="1">
 
-<p class="tbox-title">제 12기 2023/12/31 현재</p>
+<p class="tbox-title">제 12기 2026/12/31 현재</p>
 
 |   |   |   |
 |:--|:--|:--|
@@ -206,7 +206,7 @@ thumb_text: "수정분개"
 
 <p class="cap">포괄손익계산서</p>
 
-<p class="cap">2023년 01월1일부터 ~ 2023년 12월31일까지</p>
+<p class="cap">2026년 1월 1일부터 ~ 2026년 12월 31일까지</p>
 
 <div class="tbox" markdown="1">
 
