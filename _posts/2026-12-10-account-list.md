@@ -1,12 +1,12 @@
 ---
 title: "회계 계정과목 한눈에 보기 (계정 목록)"
-description: "회계 계정에 대한 설명과 분개 내용을 담았습니다. 우리가 이미 배웠던 여러 업무내용과 중복되는 항목이 있습니다. 업무내용에서 해당 부분을 충분히 익혔다면 가볍게 넘어가 주시고 새로운 계정 및 복습이 필요하"
+description: "계정과목 100여 개를 자산·부채·자본·수익·비용으로 나누어 한 표에 모았습니다. 계정 이름을 누르면 뜻과 분개 예시가 있는 글로 바로 이동합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:36:00 +0900
 last_modified_at: 2026-12-14 22:46:00 +0900
 thumb_text: "계정 목록"
 ---
-회계 계정에 대한 설명과 분개 내용을 담았습니다. 우리가 이미 배웠던 여러 업무내용과 중복되는 항목이 있습니다. 업무내용에서 해당 부분을 충분히 익혔다면 가볍게 넘어가 주시고 새로운 계정 및 복습이 필요하다면 계정 설명서에 내용을 한 번 더 참고해 주세요.
+회계에서 쓰는 계정의 뜻을 한곳에 모았습니다. 매출·매입, 통장, 급여 같은 다른 글에서 이미 본 계정도 있으니, 익숙한 계정은 가볍게 넘기고 처음 보는 계정이나 다시 볼 계정만 골라 읽어도 됩니다.
 
 모든 계정을 외우기 어렵다면 계정 목록표를 출력해 두고, 필요할 때마다 찾아보며 익히는 것을 권합니다.
 
@@ -35,7 +35,7 @@ thumb_text: "계정 목록"
 | 자산 | [보통예금](/accounting/accounts/cash-ordinary-deposit/#ordinary-deposit) | 입출금 통장을 의미 |
 | 자산 | [가지급금](/accounting/accounts/suspense-payment-receipt/#suspense-payment) | 거래의 성격이 분명하지 않거나 때로는 금액이 확정되지 않은 채 지급해야 하는 경우에 사용 |
 | 자산 | [외상매출금](/accounting/accounts/accounts-receivable/#accounts-receivable) | 우리 회사 상품(제품)을 판매하고 대금을 받지 못했을 때 사용하는 계정 |
-| 자산 | [미수금](/accounting/accounts/accounts-receivable/#non-trade-receivable) | 외상매출금은 우리 회사 상품(제품)을 판매하고 못 받은 대금을 말하고 미수금은 상품 이 외의 자산을 판매 또는 매각하고 못 받은 대금을 의미 |
+| 자산 | [미수금](/accounting/accounts/accounts-receivable/#non-trade-receivable) | 외상매출금은 우리 회사 상품(제품)을 판매하고 못 받은 대금을 말하고 미수금은 상품 이외의 자산을 판매 또는 매각하고 못 받은 대금을 의미 |
 | 자산 | [단기대여금](/accounting/accounts/short-term-loans/#short-term-loan) | 회사가 타인, 거래처에게 빌려준 금전으로 1년 이내에 만기가 도래하는 것 |
 | 자산 | [단기금융상품](/accounting/accounts/short-term-deposits/#short-term-financial-instrument) | 만기가 1년 이내에 돌아오는 정기예적금, CD 등의 금융상품 |
 | 자산 | [단기매매증권](/accounting/accounts/trading-securities/#trading-securities) | 단기간 내에 매매차익을 목적으로 취득한 유가증권 |
@@ -58,9 +58,9 @@ thumb_text: "계정 목록"
 | 자산(차감) | [감가상각누계액](/accounting/accounts/depreciation/#accumulated-depreciation) | 감가상각비의 상대계정으로 계상되는 금액 |
 | 자산 | [미착품](/accounting/accounts/inventory-losses/#goods-in-transit) | 회사 재고자산 중 아직 목적지에 도착하지 않은 상품을 처리하는 계정과목 |
 | 자산 | [영업권](/accounting/accounts/goodwill/#goodwill) | 다른 회사 인수 등에 의하여 유상으로 취득한 것 중 물리적 형체가 없는 무형자산 |
-| 자산 | [선급급여](/accounting/accounts/salaries/#advance-salary) | 급여를 선지급 하는 경우 |
+| 자산 | [선급급여](/accounting/accounts/salaries/#advance-salary) | 급여를 선지급하는 경우 |
 | 부채 | [가수금](/accounting/accounts/suspense-payment-receipt/#suspense-receipt) | 돈은 들어왔지만 무엇 때문인지(계정·금액) 아직 확정되지 않았을 때 임시로 쓰는 계정. 대표·임원이 개인 돈을 잠시 넣을 때도 쓰고, 빌린 돈으로 확정되면 단기차입금으로 옮김 |
-| 부채 | [지급어음](/accounting/accounts/notes-accounts/#notes-payable) | 어음 (만기일이라는 정해진 날짜가 도래하면 대금을 꼭 지급하겠다는 것을 약속한 증서) 을 지급했을 때 |
+| 부채 | [지급어음](/accounting/accounts/notes-accounts/#notes-payable) | 어음 (만기일이라는 정해진 날짜가 도래하면 대금을 꼭 지급하겠다는 것을 약속한 증서)을 지급했을 때 |
 | 부채 | [부가세예수금](/accounting/accounts/vat-accounts/#vat-received) | 상품, 제품을 판매하거나 서비스를 제공하고 받은 부가세금액 |
 | 부채 | [선수금](/accounting/accounts/advances/#advance-received) | 상품, 제품 등의 매출이 발생할 때 미리 받은 금액 |
 | 부채 | [임대보증금](/accounting/accounts/rental-deposits/#rental-deposit-received) | 상대방의 자산을 월세 등의 조건으로 사용하기 위하여 계약에 따라 임차인이 임대인에게 지급하는 보증금 (임대인 기준) |
@@ -69,7 +69,7 @@ thumb_text: "계정 목록"
 | 부채 | [사채](/accounting/accounts/bonds/#bonds) | 장기자금을 목적으로 발행한 채권 |
 | 부채 | [선수수익](/accounting/accounts/accruals-deferrals/#unearned-revenue) | 수익이 실현되기 전에 현금을 받음으로 인해 생겨나는 부채로써 회사가 상품을 인도하거나 용역(서비스)를 제공하기 전에 그 대가를 미리 받은 것 |
 | 부채 | [외상매입금](/accounting/accounts/accounts-payable/#accounts-payable) | 회사 상품(제품)을 매입하고 대금을 지급하지 못했을 때 사용하는 계정 |
-| 부채 | [미지급금](/accounting/accounts/accounts-payable/#non-trade-payable) | 외상매입금은 우리 회사 상품(원재료)을 구매하고 지급하지 못한 대금을 말하고 미지급금은 상품(원재료) 이 외의 것들을 구매 하고 지급하지 못한 대금 |
+| 부채 | [미지급금](/accounting/accounts/accounts-payable/#non-trade-payable) | 외상매입금은 우리 회사 상품(원재료)을 구매하고 지급하지 못한 대금을 말하고 미지급금은 상품(원재료) 이외의 것들을 구매하고 지급하지 못한 대금 |
 | 부채 | [퇴직급여충당부채](/accounting/accounts/retirement-accounts/#retirement-allowance) | 보고 기간 말 현재 기업의 임직원이 일시에 퇴직할 경우 지급하여야 할 퇴직급여에 상당하는 금액(퇴직급여 추계액) |
 | 부채 | [예수금](/accounting/accounts/prepaid-tax-withholdings/#withholdings) | 급여지급시 공제되는 금액 (소득세, 지방소득세, 국민연금, 건강보험료, 고용보험료, 장기요양보험료) |
 | 자본 | [매도가능증권평가손익](/accounting/accounts/available-for-sale-securities/#afs-valuation-gain-loss) | 매도가능증권의 기말평가로 인한 매도가능증권 평가액 |
@@ -123,9 +123,9 @@ thumb_text: "계정 목록"
 | 비용 | [도서인쇄비](/accounting/accounts/training-books/#books-printing) | 회사의 도서를 구입하거나, 회사 직원 명함 인쇄, 신문 및 잡지 구독료 등 |
 | 비용 | [운반비](/accounting/accounts/fees-freight-storage/#freight) | 회사 상품/제품을 교통수단 등을 이용하여 이동할 때 발생하는 비용. 항공운임, 상하차비, 택배비, 퀵서비스 비용 등 |
 | 비용 | [이자비용](/accounting/accounts/interest-dividend/#interest-expense) | 거래처에 현금을 빌려 쓰거나 금융기관으로부터 대출을 받고 지불하는 이자금액 |
-| 비용 | [기부금](/accounting/accounts/donations/#donations) | 타인에게 사업과 직접 관련 없이 우리회사 재산을 무상으로 주는 것 |
-| 비용 | [재고자산감모손실](/accounting/accounts/inventory-losses/#inventory-shrinkage-loss) | 실제 우리회사 재고수량이 장부상의 재고수량 보다 작은 경우 차액 |
-| 비용 | [재고자산평가손실](/accounting/accounts/inventory-losses/#inventory-valuation-loss) | 수량기준이 아닌 금액기준으로 우리회사 재고자산이 노후화로 인하여 그 가치가 하락했을 경우 반영하는 회계계정 |
+| 비용 | [기부금](/accounting/accounts/donations/#donations) | 타인에게 사업과 직접 관련 없이 우리 회사 재산을 무상으로 주는 것 |
+| 비용 | [재고자산감모손실](/accounting/accounts/inventory-losses/#inventory-shrinkage-loss) | 실제 우리 회사 재고수량이 장부상의 재고수량 보다 작은 경우 차액 |
+| 비용 | [재고자산평가손실](/accounting/accounts/inventory-losses/#inventory-valuation-loss) | 수량기준이 아닌 금액기준으로 우리 회사 재고자산이 노후화로 인하여 그 가치가 하락했을 경우 반영하는 회계계정 |
 | 비용 | [수출제비용](/accounting/accounts/fees-freight-storage/#export-expenses) | 우리 회사 상품, 제품 등을 수출하는 경우에 수출 과정에서 발생하는 비용. 운반비, 보관료, 선적 비용, 통관비 등 |
 | 비용 | [재해손실](/accounting/accounts/inventory-losses/#disaster-loss) | 회사 자산을 매각하거나 철거하는 등 자발적으로 처분하는 경우가 아닌 화재, 지진 등 천재지변의 사유로 회사 자산이 손상되어 어쩔 수 없이 자산을 처분하게 되는 경우 사용하는 계정 |
 | 비용 | [보관료](/accounting/accounts/fees-freight-storage/#storage-fees) | 회사 재고자산을 창고에 일시적으로 보관하면서 발생하는 창고료, 보관 수수료 등을 처리하는 계정 |

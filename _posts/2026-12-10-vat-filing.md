@@ -52,7 +52,7 @@ thumb_text: "부가세 신고"
 
 <img src="/assets/uploads/ebook/vat-filing-4.png" alt="부가가치세 신고의 입력서식 선택 화면" width="781" height="675" loading="lazy">
 
-우리회사에 해당하는 항목에 체크 합니다.
+우리 회사에 해당하는 항목에 체크합니다.
 
 5. 매출내역 입력
 
