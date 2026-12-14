@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 10:56:00 +0900
 thumb_text: "차량유지비"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/insurance-vehicle-1-m.png?v=1" width="1240" height="1930"><img src="/assets/uploads/ebook/insurance-vehicle-1.png?v=1" alt="1년치 보험료 중 올해 몫만 비용으로 적기" width="2800" height="1530" loading="lazy"></picture>
+
 ## 보험료 {#insurance}
 
 <p class="acc-kind">비용 계정</p>

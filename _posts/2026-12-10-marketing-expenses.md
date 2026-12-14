@@ -20,6 +20,8 @@ thumb_text: "광고선전비"
 
 </div>
 
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/marketing-expenses-1-m.png?v=1" width="1240" height="1358"><img src="/assets/uploads/ebook/marketing-expenses-1.png?v=1" alt="견본비·광고선전비·판매촉진비 구분" width="2800" height="1532" loading="lazy"></picture>
+
 ## 견본비 {#sample-expense}
 
 <p class="acc-kind">비용 계정</p>

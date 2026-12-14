@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 11:04:00 +0900
 thumb_text: "세금과공과"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/taxes-and-dues-1-m.png?v=1" width="1240" height="1676"><img src="/assets/uploads/ebook/taxes-and-dues-1.png?v=1" alt="세금마다 쓰는 계정" width="2800" height="1740" loading="lazy"></picture>
+
 ## 세금과공과 {#taxes-and-dues}
 
 <p class="acc-kind">비용 계정</p>

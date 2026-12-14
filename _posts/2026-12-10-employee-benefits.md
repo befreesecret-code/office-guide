@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 11:03:00 +0900
 thumb_text: "복리후생비"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/employee-benefits-1-m.png?v=1" width="1240" height="1992"><img src="/assets/uploads/ebook/employee-benefits-1.png?v=1" alt="누구를 위해 썼는지로 복리후생비 고르기" width="2800" height="1764" loading="lazy"></picture>
+
 ## 복리후생비 {#employee-benefits}
 
 <p class="acc-kind">비용 계정</p>

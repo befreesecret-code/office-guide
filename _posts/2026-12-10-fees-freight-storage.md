@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 10:55:00 +0900
 thumb_text: "수수료"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/fees-freight-storage-1-m.png?v=1" width="1240" height="2204"><img src="/assets/uploads/ebook/fees-freight-storage-1.png?v=1" alt="지급수수료·운반비·수출제비용·보관료 구분" width="2800" height="1756" loading="lazy"></picture>
+
 ## 지급수수료 {#fees-paid}
 
 <p class="acc-kind">비용 계정</p>

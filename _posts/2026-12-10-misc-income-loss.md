@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 11:09:00 +0900
 thumb_text: "잡이익"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/misc-income-loss-1-m.png?v=1" width="1240" height="2110"><img src="/assets/uploads/ebook/misc-income-loss-1.png?v=1" alt="잡이익과 잡손실" width="2800" height="1740" loading="lazy"></picture>
+
 ## 잡이익 {#misc-income}
 
 <p class="acc-kind">수익 계정</p>

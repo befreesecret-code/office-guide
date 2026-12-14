@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 11:00:00 +0900
 thumb_text: "연구개발비"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/rnd-expense-1-m.png?v=1" width="1240" height="1690"><img src="/assets/uploads/ebook/rnd-expense-1.png?v=1" alt="연구·개발에 쓴 돈의 처리" width="2800" height="1464" loading="lazy"></picture>
+
 ## 경상연구개발비 {#rnd-expense}
 
 <p class="acc-kind">비용 계정</p>

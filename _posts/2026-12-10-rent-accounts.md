@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 11:07:00 +0900
 thumb_text: "임대료"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/rent-accounts-1-m.png?v=1" width="1240" height="1770"><img src="/assets/uploads/ebook/rent-accounts-1.png?v=1" alt="수입임대료와 지급임차료" width="2800" height="1582" loading="lazy"></picture>
+
 ## 수입임대료 {#rental-income}
 
 <p class="acc-kind">수익 계정</p>

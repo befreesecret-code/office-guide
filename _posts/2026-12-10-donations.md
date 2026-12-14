@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 10:54:00 +0900
 thumb_text: "기부금"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/donations-1-m.png?v=1" width="1240" height="1934"><img src="/assets/uploads/ebook/donations-1.png?v=1" alt="무상으로 준 돈·물건의 계정과 법인세 기부금 종류" width="2800" height="1924" loading="lazy"></picture>
+
 ## 기부금 {#donations}
 
 <p class="acc-kind">비용 계정</p>
