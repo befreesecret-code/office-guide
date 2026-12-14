@@ -202,6 +202,12 @@ DB형 퇴직연금은 회사가 부담금을 매년 외부 금융사에 적립�
 
 남아있는 퇴직급여충당부채의 잔액이 부족할 경우 차액은 퇴직급여로 회계 처리합니다.
 
+## 함께 읽으면 좋은 글
+
+- [퇴직급여충당부채·퇴직급여 계정의 뜻과 분개 예시](/accounting/accounts/retirement-accounts/)
+- [원천징수의 개념과 처리 방법](/accounting/payroll/withholding-tax/)
+- [급여·선급급여 계정의 뜻과 분개 예시](/accounting/accounts/salaries/)
+
 ## 참고한 기준
 
 *2026년 12월 기준 법령과 공식 안내로 정리했습니다.*

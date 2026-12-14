@@ -108,3 +108,9 @@ thumb_text: "국고보조금"
 - 보조금 전용 통장이나 별도 장부로 쓴 내역을 구분했나요?
 - 정산 보고 때 낼 증빙(세금계산서·이체 내역)을 모아 두었나요?
 - 갚아야 하는 지원금을 수익으로 적지 않았나요?
+
+## 함께 읽으면 좋은 글
+
+- [감가상각비·감가상각누계액 계정의 뜻과 분개 예시](/accounting/accounts/depreciation/)
+- [경상연구개발비 계정의 뜻과 분개 예시](/accounting/accounts/rnd-expense/)
+- [잡이익·잡손실 계정의 뜻과 분개 예시](/accounting/accounts/misc-income-loss/)

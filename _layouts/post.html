@@ -49,7 +49,14 @@ layout: default
       </aside>
     </article>
 
-    {%- assign related = site.categories[post_main_id] | where_exp: "p", "p.url != page.url" %}
+    {%- comment -%} 다른 글: 같은 카테고리에서 이 글 바로 다음 글들 → 바로 앞 글들 → 같은 메뉴의 다른 카테고리 글 순서 {%- endcomment -%}
+    {%- assign rel_cat = page.categories[1] %}
+    {%- assign rel_all = site.categories[post_main_id] | where_exp: "p", "p.url != page.url" %}
+    {%- assign rel_same = rel_all | where_exp: "p", "p.categories[1] == rel_cat" %}
+    {%- assign rel_after = rel_same | where_exp: "p", "p.date < page.date" %}
+    {%- assign rel_before = rel_same | where_exp: "p", "p.date > page.date" | reverse %}
+    {%- assign rel_other = rel_all | where_exp: "p", "p.categories[1] != rel_cat" %}
+    {%- assign related = rel_after | concat: rel_before | concat: rel_other %}
     {%- if related.size > 0 %}
     <section class="related">
       <h2 class="related-title">{% if page.tool %}다른 도구{% else %}{{ pm.name }}의 다른 글{% endif %}</h2>

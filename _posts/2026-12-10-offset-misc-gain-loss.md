@@ -90,3 +90,9 @@ thumb_text: "상계"
 - 보통예금은 자산계정이고 자산의 감소는 대변에 기록합니다
 
 </div>
+
+## 함께 읽으면 좋은 글
+
+- [잡이익·잡손실 계정의 뜻과 분개 예시](/accounting/accounts/misc-income-loss/)
+- [외상매출금·미수금·외상매입금·미지급금](/accounting/sales/receivables-payables/)
+- [외상매입금·미지급금 계정의 뜻과 분개 예시](/accounting/accounts/accounts-payable/)

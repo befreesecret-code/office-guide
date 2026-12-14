@@ -105,6 +105,12 @@ thumb_text: "기부금"
 - 거래처에 준 선물을 기부금으로 잘못 적지 않았나요?
 - 물건으로 기부했다면 재고 수량표에서도 뺐나요?
 
+## 함께 읽으면 좋은 글
+
+- [여비교통비·접대비(기업업무추진비) 계정의 뜻과 분개 예시](/accounting/accounts/travel-entertainment/)
+- [견본비·광고선전비·판매촉진비 계정의 뜻과 분개 예시](/accounting/accounts/marketing-expenses/)
+- [자산수증이익·채무면제이익 계정의 뜻과 분개 예시](/accounting/accounts/donated-assets-debt-forgiveness/)
+
 ## 참고한 기준
 
 *2026년 12월 기준 법령과 공식 안내로 정리했습니다.*

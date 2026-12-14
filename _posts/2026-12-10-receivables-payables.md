@@ -155,3 +155,9 @@ thumb_text: "외상 대금"
 ### 거래처 원장 실무 예시
 
 <img src="/assets/uploads/ebook/receivables-payables-1.png" alt="거래처원장 예시. 날짜별 판매, 수금, 잔액" width="1184" height="513" loading="lazy">
+
+## 함께 읽으면 좋은 글
+
+- [외상매출금·미수금 계정의 뜻과 분개 예시](/accounting/accounts/accounts-receivable/)
+- [외상매입금·미지급금 계정의 뜻과 분개 예시](/accounting/accounts/accounts-payable/)
+- [상계처리와 잡이익·잡손실 처리](/accounting/sales/offset-misc-gain-loss/)

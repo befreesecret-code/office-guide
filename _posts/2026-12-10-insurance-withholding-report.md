@@ -155,6 +155,12 @@ ERP 프로그램을 쓰는 회사라면 프로그램에서 급여 내역을 만�
 
 </div>
 
+## 함께 읽으면 좋은 글
+
+- [원천징수의 개념과 처리 방법](/accounting/payroll/withholding-tax/)
+- [선납세금·예수금 계정의 뜻과 분개 예시](/accounting/accounts/prepaid-tax-withholdings/)
+- [연말정산 용어 정리](/accounting/reports/year-end-tax-terms/)
+
 ## 참고한 기준
 
 *2026년 12월 기준 법령과 공식 안내로 정리했습니다.*

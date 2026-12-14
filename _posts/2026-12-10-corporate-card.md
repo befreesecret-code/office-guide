@@ -95,3 +95,9 @@ ERP 프로그램이나 엑셀로 법인카드 사용분에 대한 회계처리�
 </div>
 
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/corporate-card-1-m.png?v=1" width="1240" height="1244"><img src="/assets/uploads/ebook/corporate-card-1.png?v=2" alt="법인카드 회계 처리 그림. 우리 회사는 매일 카드 사용분을 처리하고, 카드사에는 카드 대금을 결제한다" width="2800" height="1196" loading="lazy"></picture>
+
+## 함께 읽으면 좋은 글
+
+- [가지급금·가수금 계정의 뜻과 분개 예시](/accounting/accounts/suspense-payment-receipt/)
+- [여비교통비·접대비(기업업무추진비) 계정의 뜻과 분개 예시](/accounting/accounts/travel-entertainment/)
+- [유형별 적격증빙 관리 방법과 증빙불비가산세](/accounting/tax-invoice/evidence-management/)

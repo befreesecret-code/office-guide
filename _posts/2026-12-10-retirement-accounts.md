@@ -135,3 +135,9 @@ thumb_text: "퇴직급여"
 </div>
 
 퇴직급여로 처리한 부분에 대해서는 원래 퇴직급여충당부채 잔액이 남아있는 경우 퇴직급여충당부채를 먼저 상계하고 나머지 금액을 퇴직급여로 처리하지만 위 경우는 남아있는 퇴직급여충당부채의 잔액이 없다고 가정하고 회계 처리 한 것입니다.
+
+## 함께 읽으면 좋은 글
+
+- [퇴직금: 지급·세금·퇴직연금·회계처리](/accounting/payroll/severance-pay/)
+- [급여·선급급여 계정의 뜻과 분개 예시](/accounting/accounts/salaries/)
+- [수정분개 익히기와 결산보고서 작성](/accounting/closing/adjusting-entries/)

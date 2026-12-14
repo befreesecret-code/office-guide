@@ -154,3 +154,9 @@ thumb_text: "외환"
 - 외상매출금은 자산계정. 자산의 감소는 대변에 기록
 
 </div>
+
+## 함께 읽으면 좋은 글
+
+- [수입업무에 대한 회계처리](/accounting/industry/import-accounting/)
+- [외상매출금·미수금 계정의 뜻과 분개 예시](/accounting/accounts/accounts-receivable/)
+- [잡이익·잡손실 계정의 뜻과 분개 예시](/accounting/accounts/misc-income-loss/)

@@ -104,3 +104,9 @@ thumb_text: "매출·매입"
 ### 면세 물건은 부가가치세가 없습니다
 
 쌀·채소 같은 가공하지 않은 농산물, 책 등 부가가치세가 면제되는 물건을 사고팔 때는 매출세액·매입세액이 없습니다. 이때는 세금계산서 대신 **계산서**를 주고받고, 분개에도 부가세예수금·부가세대급금이 들어가지 않습니다.
+
+## 함께 읽으면 좋은 글
+
+- [매출·매입 업무 정리와 거래명세서](/accounting/sales/sales-purchase-basics/)
+- [부가세대급금·부가세예수금 계정의 뜻과 분개 예시](/accounting/accounts/vat-accounts/)
+- [유통·제조업 재고자산의 개념과 종류](/accounting/industry/inventory-concept/)

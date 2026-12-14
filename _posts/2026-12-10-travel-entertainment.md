@@ -141,6 +141,12 @@ thumb_text: "여비·접대비"
 
 </div>
 
+## 함께 읽으면 좋은 글
+
+- [유형별 적격증빙 관리 방법과 증빙불비가산세](/accounting/tax-invoice/evidence-management/)
+- [법인카드 업무와 회계처리](/accounting/bank/corporate-card/)
+- [복리후생비 계정의 뜻과 분개 예시](/accounting/accounts/employee-benefits/)
+
 ## 참고한 기준
 
 *2026년 12월 기준 법령과 공식 안내로 정리했습니다.*

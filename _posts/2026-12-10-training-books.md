@@ -124,3 +124,9 @@ thumb_text: "교육훈련비"
 </div>
 
 책은 부가가치세가 붙지 않는 면세 재화라 세금계산서가 아니라 계산서를 받습니다. 인쇄물은 부가가치세가 붙으므로 세금계산서를 받으면 매입세액을 공제받을 수 있습니다.
+
+## 함께 읽으면 좋은 글
+
+- [복리후생비 계정의 뜻과 분개 예시](/accounting/accounts/employee-benefits/)
+- [유형별 적격증빙 관리 방법과 증빙불비가산세](/accounting/tax-invoice/evidence-management/)
+- [경상연구개발비 계정의 뜻과 분개 예시](/accounting/accounts/rnd-expense/)

@@ -112,3 +112,9 @@ thumb_text: "관·항·목"
 - 보조금으로 쓴 돈과 후원금으로 쓴 돈을 구분해 기록했나요?
 - 예산을 넘긴 과목은 전용 승인을 받았나요?
 - 지출결의서에 관·항·목과 쓴 내용, 증빙(영수증·세금계산서)을 함께 붙였나요?
+
+## 함께 읽으면 좋은 글
+
+- [비영리 회계의 개념](/accounting/industry/nonprofit-accounting/)
+- [회계 계정과목 한눈에 보기 (계정 목록)](/accounting/accounts/account-list/)
+- [회계 계정의 개념](/accounting/basics/account-concept/)

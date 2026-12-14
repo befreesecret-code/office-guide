@@ -92,3 +92,9 @@ thumb_text: "결산"
 <thead><tr><th colspan="2">차변</th><th rowspan="2">계정과목</th><th colspan="2">대변</th></tr><tr><th>잔액</th><th>합계</th><th>합계</th><th>잔액</th></tr></thead>
 <tbody><tr><td>500</td><td>1,700</td><td>현 금</td><td>1,200</td><td></td></tr><tr><td>100</td><td>200</td><td>매출채권 (외상매출금)</td><td>100</td><td></td></tr><tr><td>100</td><td>300</td><td>상 품</td><td>200</td><td></td></tr><tr><td></td><td>450</td><td>매입채무 (외상매입금)</td><td>700</td><td>250</td></tr><tr><td></td><td></td><td>차 입 금</td><td>450</td><td>450</td></tr><tr><td>700</td><td>2,650</td><td></td><td>2,650</td><td>700</td></tr></tbody>
 </table></div>
+
+## 함께 읽으면 좋은 글
+
+- [수정분개 익히기와 결산보고서 작성](/accounting/closing/adjusting-entries/)
+- [경리·회계 필수 보고서의 종류와 개념](/accounting/reports/essential-reports/)
+- [미수수익·선급비용·선수수익·미지급비용 계정의 뜻과 분개 예시](/accounting/accounts/accruals-deferrals/)

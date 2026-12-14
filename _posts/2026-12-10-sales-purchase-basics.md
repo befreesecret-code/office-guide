@@ -194,6 +194,12 @@ thumb_text: "매출·매입"
 
 ERP 프로그램을 쓰지 않는다면 거래명세서를 먼저 발급하고, 8월 31일에 홈택스에서 세금계산서를 발행한 뒤 매출 분개를 직접 해야 합니다. ERP 프로그램을 쓴다면 매출 전표를 입력하면서 프로그램에서 세금계산서를 바로 발행할 수 있습니다.
 
+## 함께 읽으면 좋은 글
+
+- [매출·매입 계정의 뜻과 분개 예시](/accounting/accounts/sales-purchases-accounts/)
+- [세금계산서의 개념과 발행 방법·발행 시기](/accounting/tax-invoice/tax-invoice-issue/)
+- [매출할인·매출에누리·매입할인·매입에누리 계정](/accounting/accounts/discounts-returns/)
+
 ## 참고한 기준
 
 *2026년 12월 기준 법령과 공식 안내로 정리했습니다.*

@@ -164,3 +164,9 @@ thumb_text: "통장"
 - 단기차입금은 부채계정. 부채의 증가는 대변에 기록
 
 </div>
+
+## 함께 읽으면 좋은 글
+
+- [현금·보통예금 계정의 뜻과 분개 예시](/accounting/accounts/cash-ordinary-deposit/)
+- [당좌예금 계정의 뜻과 분개 예시](/accounting/accounts/checking-account/)
+- [단기대여금·단기차입금 계정의 뜻과 분개 예시](/accounting/accounts/short-term-loans/)

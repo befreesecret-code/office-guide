@@ -156,3 +156,9 @@ A 회사에서 받을 외상매출금이 1,000,000원 있습니다. 그중 10%�
 - 대손충당금은 자산(채권)의 차감계정. 차감계정의 증가는 대변에 기록
 
 </div>
+
+## 함께 읽으면 좋은 글
+
+- [대손처리: 대손상각비와 대손충당금](/accounting/sales/bad-debt/)
+- [외상매출금·미수금 계정의 뜻과 분개 예시](/accounting/accounts/accounts-receivable/)
+- [받을어음·지급어음·부도어음과수표 계정의 뜻과 분개 예시](/accounting/accounts/notes-accounts/)

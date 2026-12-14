@@ -83,6 +83,12 @@ thumb_text: "적격증빙"
 
 거래명세서는 회사에서 내부관리용 목적으로 만드는 서식이며, 적격증빙 자료가 아닙니다.
 
+## 함께 읽으면 좋은 글
+
+- [유형별 적격증빙 관리 방법과 증빙불비가산세](/accounting/tax-invoice/evidence-management/)
+- [세금계산서의 개념과 발행 방법·발행 시기](/accounting/tax-invoice/tax-invoice-issue/)
+- [사업자 유형 구분: 개인·법인, 과세·면세, 일반·간이](/accounting/tax-invoice/business-types/)
+
 ## 참고한 기준
 
 *2026년 12월 기준 법령과 공식 안내로 정리했습니다.*

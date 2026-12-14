@@ -151,3 +151,9 @@ thumb_text: "어음"
 </div>
 
 갖고 있던 받을어음은 없어지고, 같은 금액을 부도어음과수표 계정으로 옮겼습니다. 이렇게 자산으로 남아 있는 부도어음과수표는 나중에 못 받는 것이 확정되면 대손 처리하고, 드물지만 대금을 받게 되면 이 계정을 지웁니다.
+
+## 함께 읽으면 좋은 글
+
+- [회사 어음 업무: 받을어음·지급어음·할인·배서·부도](/accounting/bank/promissory-notes/)
+- [당좌예금 계정의 뜻과 분개 예시](/accounting/accounts/checking-account/)
+- [대손충당금·대손상각비 계정의 뜻과 분개 예시](/accounting/accounts/bad-debt-accounts/)

@@ -118,3 +118,9 @@ thumb_text: "통신비"
 - 통신·전기 요금 세금계산서가 회사 사업자번호로 나오고 있나요?
 - 공장 전기 요금과 사무실 전기 요금을 나누어 적었나요?
 - 연말에 12월 사용분이 비용에 들어갔는지 확인했나요?
+
+## 함께 읽으면 좋은 글
+
+- [유형별 적격증빙 관리 방법과 증빙불비가산세](/accounting/tax-invoice/evidence-management/)
+- [부가세대급금·부가세예수금 계정의 뜻과 분개 예시](/accounting/accounts/vat-accounts/)
+- [세금과공과 계정의 뜻과 분개 예시](/accounting/accounts/taxes-and-dues/)

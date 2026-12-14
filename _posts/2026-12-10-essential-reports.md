@@ -60,3 +60,9 @@ thumb_text: "보고서"
 이 보고서도 회계 프로그램을 쓰면 자동으로 만들어집니다. 다만 일반 중소기업에서 합계잔액시산표를 보고서로 쓰는 일은 거의 없고, 대표나 임원이 찾는 경우도 드뭅니다. 그래도 주요 출력물에 들어가는 보고서이므로 개념 정도만 이해해 두면 됩니다.
 
 <img src="/assets/uploads/ebook/essential-reports-6.png" alt="합계잔액시산표 예시. 계정과목별 차변·대변의 합계와 잔액" width="600" height="492" loading="lazy">
+
+## 함께 읽으면 좋은 글
+
+- [결산의 개념과 절차, 시산표](/accounting/closing/closing-concept/)
+- [수정분개 익히기와 결산보고서 작성](/accounting/closing/adjusting-entries/)
+- [자산·부채·자본·수익·비용의 개념](/accounting/basics/accounting-elements/)

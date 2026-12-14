@@ -103,3 +103,9 @@ thumb_text: "복리후생비"
 - 직원에게 현금·상품권으로 준 것은 급여에 넣어 원천징수했나요?
 - 경조사 규정에 정한 금액 안에서 지급했나요?
 - 건강보험·고용보험 회사 부담분을 매달 같은 계정으로 처리했나요?
+
+## 함께 읽으면 좋은 글
+
+- [급여·선급급여 계정의 뜻과 분개 예시](/accounting/accounts/salaries/)
+- [여비교통비·접대비(기업업무추진비) 계정의 뜻과 분개 예시](/accounting/accounts/travel-entertainment/)
+- [유형별 적격증빙 관리 방법과 증빙불비가산세](/accounting/tax-invoice/evidence-management/)
