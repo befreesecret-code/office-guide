@@ -7,7 +7,7 @@ thumb_text: "계정 목록"
 ---
 회계 계정에 대한 설명과 분개 내용을 담았습니다. 우리가 이미 배웠던 여러 업무내용과 중복되는 항목이 있습니다. 업무내용에서 해당 부분을 충분히 익혔다면 가볍게 넘어가 주시고 새로운 계정 및 복습이 필요하다면 계정 설명서에 내용을 한 번 더 참고해 주세요.
 
-모든 계정에 대한 암기가 힘들다면 해당 계정 목록표를 별도 출력해 페이지를 보면서 필요할 때 학습하는 것을 권장 드립니다.
+모든 계정을 외우기 어렵다면 계정 목록표를 출력해 두고, 필요할 때마다 찾아보며 익히는 것을 권합니다.
 
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/account-list-1-m.png?v=1" width="1240" height="1844"><img src="/assets/uploads/ebook/account-list-1.png?v=1" alt="계정의 다섯 묶음과 차변·대변" width="2800" height="1994" loading="lazy"></picture>
 
