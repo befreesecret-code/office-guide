@@ -3,6 +3,7 @@ title: "유형자산·투자자산 처분손익 계정의 뜻과 분개 예시"
 description: "유형자산 처분이익은 우리회사 유형자산 (대표적 : 기계장치, 토지 등)을 처분할 때 감가상각 후 남아있는 잔존가치보다 높은 금액으로 자산을 처분할 때 발생하는 이익을 말합니다"
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:10:00 +0900
+last_modified_at: 2026-12-14 23:13:00 +0900
 thumb_text: "처분손익"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/disposal-gain-loss-1-m.png?v=1" width="1240" height="1998"><img src="/assets/uploads/ebook/disposal-gain-loss-1.png?v=1" alt="장부가액 4,000,000과 판 금액을 비교한 처분이익과 처분손실" width="2800" height="1618" loading="lazy"></picture>

@@ -3,6 +3,7 @@ title: "지급수수료·운반비·수출제비용·보관료 계정의 뜻과 
 description: "지급수수료는 서비스를 받고 내는 수수료, 운반비는 물건을 옮기는 비용, 수출제비용은 수출 과정에서 드는 비용, 보관료는 재고를 맡겨 두는 비용입니다. 세금계산서·원천징수가 있는 경우와, 사들일 때 든 운반비를 상품 원가에 더하는 경우를 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 10:55:00 +0900
+last_modified_at: 2026-12-14 22:28:00 +0900
 thumb_text: "수수료"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/fees-freight-storage-1-m.png?v=1" width="1240" height="2204"><img src="/assets/uploads/ebook/fees-freight-storage-1.png?v=1" alt="지급수수료·운반비·수출제비용·보관료 구분" width="2800" height="1756" loading="lazy"></picture>

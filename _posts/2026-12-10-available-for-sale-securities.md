@@ -3,6 +3,7 @@ title: "매도가능증권과 평가·처분손익 계정의 뜻과 분개 예�
 description: "매도가능증권은 장기투자를 목적으로 가진 유가증권입니다. 수수료를 포함한 취득원가, 자본으로 적는 평가손익, 팔 때의 처분손익을 분개 예시로 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:27:00 +0900
+last_modified_at: 2026-12-14 22:42:00 +0900
 thumb_text: "매도가능"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/available-for-sale-securities-1-m.png?v=1" width="1240" height="1996"><img src="/assets/uploads/ebook/available-for-sale-securities-1.png?v=1" alt="매도가능증권의 취득원가와 평가손익" width="2800" height="1530" loading="lazy"></picture>

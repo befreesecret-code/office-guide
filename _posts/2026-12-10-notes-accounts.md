@@ -3,6 +3,7 @@ title: "받을어음·지급어음·부도어음과수표 계정의 뜻과 분�
 description: "어음은 만기일에 대금을 꼭 주겠다고 약속한 증서입니다. 받을어음·지급어음·부도어음과수표 계정과 어음할인·배서·부도의 분개를 예시로 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:23:00 +0900
+last_modified_at: 2026-12-14 23:13:00 +0900
 thumb_text: "어음"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/notes-accounts-1-m.png?v=1" width="1240" height="1922"><img src="/assets/uploads/ebook/notes-accounts-1.png?v=1" alt="받을어음과 지급어음" width="2800" height="1582" loading="lazy"></picture>

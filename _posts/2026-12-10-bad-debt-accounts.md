@@ -3,6 +3,7 @@ title: "대손충당금·대손상각비 계정의 뜻과 분개 예시"
 description: "대손충당금은 받을 돈 중 받지 못할 것으로 예상되는 금액을 미리 적어 두는 계정입니다. 쌓아 둔 잔액별 결산 처리와 대손상각비, 다시 받았을 때의 처리를 분개 예시로 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:28:00 +0900
+last_modified_at: 2026-12-14 23:13:00 +0900
 thumb_text: "대손"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/bad-debt-accounts-1-m.png?v=1" width="1240" height="1702"><img src="/assets/uploads/ebook/bad-debt-accounts-1.png?v=1" alt="대손충당금 잔액에 따른 결산 처리" width="2800" height="1756" loading="lazy"></picture>

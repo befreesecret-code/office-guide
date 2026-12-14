@@ -3,6 +3,7 @@ title: "미수수익·선급비용·선수수익·미지급비용 계정의 뜻�
 description: "미수수익은 이번 기간에 이미 생긴 수익(이자·임대료 등)인데 결산일까지 아직 받을 날이 오지 않아 받지 못한 금액입니다. 주로 일반적인 상거래(상품, 제품) 이외의 거래에서 생깁니다"
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:24:00 +0900
+last_modified_at: 2026-12-14 23:21:00 +0900
 thumb_text: "미수·선급"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/accruals-deferrals-1-m.png?v=1" width="1240" height="1432"><img src="/assets/uploads/ebook/accruals-deferrals-1.png?v=1" alt="미수수익·선수수익·미지급비용·선급비용 네 가지 계정 비교" width="2800" height="1760" loading="lazy"></picture>

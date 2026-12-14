@@ -3,6 +3,7 @@ title: "기부금 계정의 뜻과 분개 예시"
 description: "기부금은 사업과 직접 관계없이 회사 재산을 남에게 무상으로 주는 것입니다. 분개 방법, 기업업무추진비·광고선전비와 구분하는 법, 법인세 한도, 부가가치세 처리까지 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 10:54:00 +0900
+last_modified_at: 2026-12-14 23:13:00 +0900
 thumb_text: "기부금"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/donations-1-m.png?v=1" width="1240" height="1934"><img src="/assets/uploads/ebook/donations-1.png?v=1" alt="무상으로 준 돈·물건의 계정과 법인세 기부금 종류" width="2800" height="1924" loading="lazy"></picture>

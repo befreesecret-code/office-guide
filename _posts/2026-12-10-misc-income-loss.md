@@ -3,6 +3,7 @@ title: "잡이익·잡손실 계정의 뜻과 분개 예시"
 description: "잡이익·잡손실은 따로 계정을 만들 만큼 중요하지 않은 작은 이익과 손실을 처리하는 계정입니다. 대금 끝자리 차이, 현금 차이, 폐품 판매 분개 예시와 쓸 때 주의할 점을 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:09:00 +0900
+last_modified_at: 2026-12-14 22:28:00 +0900
 thumb_text: "잡이익"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/misc-income-loss-1-m.png?v=1" width="1240" height="2110"><img src="/assets/uploads/ebook/misc-income-loss-1.png?v=1" alt="잡이익과 잡손실" width="2800" height="1740" loading="lazy"></picture>

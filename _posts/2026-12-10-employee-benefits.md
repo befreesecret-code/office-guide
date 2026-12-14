@@ -3,6 +3,7 @@ title: "복리후생비 계정의 뜻과 분개 예시"
 description: "복리후생비는 회사 직원의 복지를 위해 쓰는 비용입니다. 회식비·간식비·경조사비 분개 예시와 함께, 기업업무추진비·급여와 구분하는 법, 세금 문제, 증빙 기준을 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:03:00 +0900
+last_modified_at: 2026-12-14 23:13:00 +0900
 thumb_text: "복리후생비"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/employee-benefits-1-m.png?v=1" width="1240" height="1992"><img src="/assets/uploads/ebook/employee-benefits-1.png?v=1" alt="누구를 위해 썼는지로 복리후생비 고르기" width="2800" height="1764" loading="lazy"></picture>

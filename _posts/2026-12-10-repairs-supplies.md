@@ -3,6 +3,7 @@ title: "수선비·소모품비·사무용품비 계정의 뜻과 분개 예시"
 description: "수선비는 자산을 고쳐 쓰는 비용, 소모품비·사무용품비는 쓰면 없어지는 물품을 사는 비용입니다. 수선비와 자산(자본적 지출)을 나누는 기준, 100만 원 이하 비품 처리, 세금계산서를 받은 경우의 분개를 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 10:57:00 +0900
+last_modified_at: 2026-12-14 22:18:00 +0900
 thumb_text: "소모품비"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/repairs-supplies-1-m.png?v=1" width="1240" height="1392"><img src="/assets/uploads/ebook/repairs-supplies-1.png?v=1" alt="수익적 지출(수선비)과 자본적 지출(자산에 더함) 비교" width="2800" height="1574" loading="lazy"></picture>

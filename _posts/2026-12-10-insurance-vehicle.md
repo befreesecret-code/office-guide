@@ -3,6 +3,7 @@ title: "보험료·차량유지비 계정의 뜻과 분개 예시"
 description: "보험료는 회사 자산·재고에 드는 화재·자동차·운송보험 등의 비용, 차량유지비는 회사 차량을 굴리는 데 드는 주유·수리·주차비입니다. 분개 예시와 1년치 보험료 결산 처리, 부가가치세 공제가 안 되는 차량 비용을 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 10:56:00 +0900
+last_modified_at: 2026-12-14 22:28:00 +0900
 thumb_text: "차량유지비"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/insurance-vehicle-1-m.png?v=1" width="1240" height="1930"><img src="/assets/uploads/ebook/insurance-vehicle-1.png?v=1" alt="1년치 보험료 중 올해 몫만 비용으로 적기" width="2800" height="1530" loading="lazy"></picture>

@@ -3,6 +3,7 @@ title: "단기대여금·단기차입금 계정의 뜻과 분개 예시"
 description: "단기대여금은 1년 안에 돌려받기로 하고 빌려준 돈, 단기차입금은 1년 안에 갚기로 하고 빌린 돈입니다. 빌려줄 때·빌릴 때·이자를 주고받을 때의 분개와 원천징수, 유동성장기부채, 주의할 점을 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:32:00 +0900
+last_modified_at: 2026-12-14 22:18:00 +0900
 thumb_text: "대여·차입"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/short-term-loans-1-m.png?v=1" width="1240" height="1504"><img src="/assets/uploads/ebook/short-term-loans-1.png?v=1" alt="1년 기준으로 나누는 단기·장기 대여금과 차입금" width="2800" height="1760" loading="lazy"></picture>

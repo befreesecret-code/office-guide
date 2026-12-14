@@ -3,6 +3,7 @@ title: "당좌예금 계정의 뜻과 분개 예시"
 description: "당좌예금은 은행과 당좌거래 계약을 맺고, 돈을 찾을 때는 수표나 어음을 발행해서만 쓰는 예금입니다. 보통예금과의 차이, 잔액을 넘겨 쓴 당좌차월, 당좌개설보증금, 수표 부도 주의점을 분개 예시와 함께 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:29:00 +0900
+last_modified_at: 2026-12-14 22:22:00 +0900
 thumb_text: "당좌예금"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/checking-account-1-m.png?v=1" width="1240" height="1794"><img src="/assets/uploads/ebook/checking-account-1.png?v=1" alt="당좌수표 1,300,000 = 당좌예금 잔액 1,000,000 + 당좌차월 300,000" width="2800" height="1428" loading="lazy"></picture>

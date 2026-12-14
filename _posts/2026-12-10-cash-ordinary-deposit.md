@@ -3,6 +3,7 @@ title: "현금·보통예금 계정의 뜻과 분개 예시"
 description: "현금은 지폐·동전과 바로 돈으로 바꿀 수 있는 수표 등을, 보통예금은 언제든 넣고 뺄 수 있는 입출금 통장을 말합니다. 분개 예시, 현금으로 보는 것과 아닌 것, 이자 받을 때의 원천징수, 시재 관리법을 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:35:00 +0900
+last_modified_at: 2026-12-14 22:42:00 +0900
 thumb_text: "현금"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/cash-ordinary-deposit-1-m.png?v=1" width="1240" height="2028"><img src="/assets/uploads/ebook/cash-ordinary-deposit-1.png?v=1" alt="회계에서 현금으로 보는 것과 현금이 아닌 것" width="2800" height="1676" loading="lazy"></picture>

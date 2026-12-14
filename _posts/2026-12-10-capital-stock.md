@@ -3,6 +3,7 @@ title: "자본금·감자차익·감자차손 계정의 뜻과 분개 예시"
 description: "자본금의 뜻과 계산(발행주식 수 × 액면금액), 감자차익·감자차손, 유상증자 때 쓰는 보통주·우선주자본금과 주식발행초과금을 분개 예시로 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:12:00 +0900
+last_modified_at: 2026-12-14 23:13:00 +0900
 thumb_text: "자본금"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/capital-stock-1-m.png?v=1" width="1240" height="2028"><img src="/assets/uploads/ebook/capital-stock-1.png?v=1" alt="감자차익과 감자차손" width="2800" height="1582" loading="lazy"></picture>

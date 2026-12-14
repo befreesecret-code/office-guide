@@ -3,6 +3,7 @@ title: "단기매매증권과 평가손익 계정의 뜻과 분개 예시"
 description: "단기매매증권은 짧은 기간 안에 사고팔아 차익을 얻으려고 산 유가증권입니다. 취득 때 수수료 처리, 기말 평가손익, 처분손익을 분개 예시로 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:30:00 +0900
+last_modified_at: 2026-12-14 22:42:00 +0900
 thumb_text: "증권"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/trading-securities-1-m.png?v=1" width="1240" height="2002"><img src="/assets/uploads/ebook/trading-securities-1.png?v=1" alt="단기매매증권의 평가손익과 처분손익" width="2800" height="1530" loading="lazy"></picture>

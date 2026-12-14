@@ -3,6 +3,7 @@ title: "선납세금·예수금 계정의 뜻과 분개 예시"
 description: "선납세금은 이자 원천징수·중간예납처럼 미리 낸 법인세(자산), 예수금은 급여에서 떼어 잠시 맡아 둔 세금과 4대보험 직원 몫(부채)입니다. 결산 때 선납세금 정리, 급여 때 예수금 계산과 납부 분개를 2026년 요율로 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:20:00 +0900
+last_modified_at: 2026-12-14 22:18:00 +0900
 thumb_text: "선납·예수"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/prepaid-tax-withholdings-1-m.png?v=1" width="1240" height="2554"><img src="/assets/uploads/ebook/prepaid-tax-withholdings-1.png?v=1" alt="선납세금과 미지급세금, 예수금과 실지급액 계산" width="2800" height="1898" loading="lazy"></picture>

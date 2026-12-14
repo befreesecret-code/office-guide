@@ -3,6 +3,7 @@ title: "경상연구개발비 계정의 뜻과 분개 예시"
 description: "경상연구개발비는 연구비와 자산 요건을 채우지 못한 개발비를 비용으로 처리하는 계정입니다. 연구비·경상개발비·개발비의 차이, 개발비(무형자산) 인식 요건 6가지, 분개 예시를 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:00:00 +0900
+last_modified_at: 2026-12-14 23:13:00 +0900
 thumb_text: "연구개발비"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/rnd-expense-1-m.png?v=1" width="1240" height="1690"><img src="/assets/uploads/ebook/rnd-expense-1.png?v=1" alt="연구·개발에 쓴 돈의 처리" width="2800" height="1464" loading="lazy"></picture>

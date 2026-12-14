@@ -3,6 +3,7 @@ title: "여비교통비·접대비(기업업무추진비) 계정의 뜻과 분�
 description: "여비교통비는 출장·업무 이동에 드는 비용, 기업업무추진비(옛 접대비)는 거래처를 위해 쓰는 비용입니다. 분개 예시와 출장비 정산, 부가가치세 공제, 기업업무추진비 증빙 기준과 법인세 한도를 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:02:00 +0900
+last_modified_at: 2026-12-14 23:13:00 +0900
 thumb_text: "여비·접대비"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/travel-entertainment-1-m.png?v=1" width="1240" height="2112"><img src="/assets/uploads/ebook/travel-entertainment-1.png?v=1" alt="여비교통비와 기업업무추진비 비교" width="2800" height="1714" loading="lazy"></picture>

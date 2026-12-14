@@ -3,6 +3,7 @@ title: "외상매출금·미수금 계정의 뜻과 분개 예시"
 description: "외상매출금은 상품·제품을 팔고 아직 받지 못한 대금, 미수금은 상품이 아닌 자산을 팔고 받지 못한 대금입니다. 두 계정의 차이와 분개를 예시로 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:33:00 +0900
+last_modified_at: 2026-12-14 22:59:00 +0900
 thumb_text: "외상매출금"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/accounts-receivable-1-m.png?v=1" width="1240" height="1280"><img src="/assets/uploads/ebook/accounts-receivable-1.png?v=1" alt="외상매출금(상품·제품 판매)과 미수금(그 밖의 것 판매) 비교" width="2800" height="1416" loading="lazy"></picture>

@@ -3,6 +3,7 @@ title: "단기금융상품·정기예적금 계정의 뜻과 분개 예시"
 description: "단기금융상품은 결산일로부터 1년 안에 만기가 오는 정기예금·적금·CD·RP 같은 금융상품입니다. 현금성자산·장기금융상품과 나누는 기준, 이자에서 떼는 원천징수(15.4%), 결산 때 미수이자 처리를 분개 예시로 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:31:00 +0900
+last_modified_at: 2026-12-14 22:18:00 +0900
 thumb_text: "예적금"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/short-term-deposits-1-m.png?v=1" width="1240" height="1728"><img src="/assets/uploads/ebook/short-term-deposits-1.png?v=1" alt="만기에 따라 나누는 현금성자산, 단기금융상품, 장기금융상품" width="2800" height="1380" loading="lazy"></picture>

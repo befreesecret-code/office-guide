@@ -3,6 +3,7 @@ title: "수입임대료·지급임차료 계정의 뜻과 분개 예시"
 description: "수입임대료는 부동산 등을 빌려주고 받는 임대료, 지급임차료는 사무실·창고·차량 등을 빌려 쓰고 내는 사용료입니다. 부가가치세를 포함한 분개 예시, 보증금과의 구분, 간주임대료, 결산 때 주의점을 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:07:00 +0900
+last_modified_at: 2026-12-14 22:28:00 +0900
 thumb_text: "임대료"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/rent-accounts-1-m.png?v=1" width="1240" height="1770"><img src="/assets/uploads/ebook/rent-accounts-1.png?v=1" alt="수입임대료와 지급임차료" width="2800" height="1582" loading="lazy"></picture>

@@ -3,6 +3,7 @@ title: "자산수증이익·채무면제이익 계정의 뜻과 분개 예시"
 description: "자산수증이익은 돈이나 재산을 무상으로 받아 생긴 이익, 채무면제이익은 갚을 빚을 면제받아 생긴 이익입니다. 분개 예시와 매입할인·에누리와의 차이, 이월결손금 보전 등 법인세 처리를 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:06:00 +0900
+last_modified_at: 2026-12-14 22:33:00 +0900
 thumb_text: "수증이익"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/donated-assets-debt-forgiveness-1-m.png?v=1" width="1240" height="2132"><img src="/assets/uploads/ebook/donated-assets-debt-forgiveness-1.png?v=1" alt="자산수증이익과 채무면제이익" width="2800" height="1740" loading="lazy"></picture>

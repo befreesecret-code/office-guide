@@ -3,6 +3,7 @@ title: "세금과공과 계정의 뜻과 분개 예시"
 description: "세금과공과는 회사가 낸 각종 세금과 공과금입니다. 자동차세·재산세·협회비·과태료 등이 해당합니다. 세금마다 쓰는 계정, 법인세에서 비용으로 인정되지 않는 것까지 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:04:00 +0900
+last_modified_at: 2026-12-14 22:28:00 +0900
 thumb_text: "세금과공과"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/taxes-and-dues-1-m.png?v=1" width="1240" height="1676"><img src="/assets/uploads/ebook/taxes-and-dues-1.png?v=1" alt="세금마다 쓰는 계정" width="2800" height="1740" loading="lazy"></picture>

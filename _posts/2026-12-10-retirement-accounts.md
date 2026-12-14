@@ -3,6 +3,7 @@ title: "퇴직급여충당부채·퇴직급여 계정의 뜻과 분개 예시"
 description: "퇴직급여충당부채란 보고 기간 말 현재 기업의 임직원이 일시에 퇴직할 경우 지급하여야 할 퇴직급여에 상당하는 금액(퇴직급여 추계액)을 부채로 계상하는 것을 말합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 10:52:00 +0900
+last_modified_at: 2026-12-14 23:21:00 +0900
 thumb_text: "퇴직급여"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/retirement-accounts-1-m.png?v=1" width="1240" height="2008"><img src="/assets/uploads/ebook/retirement-accounts-1.png?v=1" alt="퇴직급여충당부채 설정과 지급" width="2800" height="1530" loading="lazy"></picture>
