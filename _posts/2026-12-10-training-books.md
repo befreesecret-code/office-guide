@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 10:58:00 +0900
 thumb_text: "교육훈련비"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/training-books-1-m.png?v=1" width="1240" height="2386"><img src="/assets/uploads/ebook/training-books-1.png?v=1" alt="교육훈련비·도서인쇄비 구분과 개인 강사료 원천징수" width="2800" height="1848" loading="lazy"></picture>
+
 ## 교육훈련비 {#training}
 
 <p class="acc-kind">비용 계정</p>
