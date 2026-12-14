@@ -21,6 +21,8 @@ thumb_text: "사업자 유형"
 
 </div>
 
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/business-types-1-m.png?v=1" width="1240" height="2240"><img src="/assets/uploads/ebook/business-types-1.png?v=1" alt="사업자 유형(개인·법인, 과세·면세, 일반·간이)과 거래처별로 받는 증빙" width="2800" height="1706" loading="lazy"></picture>
+
 ## 사업의 형태에 따른 구분
 
 사업 형태에 따라 개인사업자와 법인사업자로 나뉩니다.

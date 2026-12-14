@@ -29,6 +29,8 @@ thumb_text: "결산"
 
 위의 과정을 모두 하지 않더라도 필수적으로 진행하는 단계가 2. 기말 수정 분개를 한다입니다.
 
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/closing-concept-1-m.png?v=1" width="1240" height="2358"><img src="/assets/uploads/ebook/closing-concept-1.png?v=1" alt="결산의 절차 5단계: 수정전시산표, 기말수정분개, 수정후시산표, 장부 마감, 재무제표 작성" width="2800" height="1548" loading="lazy"></picture>
+
 ## 시산표의 정의
 
 시산표는 한 회계기간 동안 또는 일정 기간 동안 총계정원장에 기록한 결과를 집계한 표로서 복식부기의 대차평균의 원리가 적용됩니다. 이제 차변의 금액과 대변의 금액은 반드시 일치해야 한다는 내용을 모르는 분은 없으실 텐데요 이 금액이 일치하지 않으면 즉 대차평균의 원리에 맞지 않으면 어떤 회계상의 오류가 있음을 암시하는 것이 됩니다.

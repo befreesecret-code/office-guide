@@ -159,10 +159,10 @@
 - 카테고리 10개: basics·sales·bank·tax-invoice·payroll·vat·closing·accounts(계정과목 사전 45개)·industry·reports.
   글 날짜는 2026-12-10 12:00 부터 1분씩 앞당겨 넣었다 → 목록이 책 순서대로 보인다. 그림은 `assets/uploads/ebook/<글이름>-N.png`(원본 해상도).
 - 그림 스타일(사용자가 고름, 2026-12): 설명 그림은 "모노 에디토리얼" — 흰 바탕, 검은 선(위 2px·아래 2px, 안쪽 1px), 명조 제목 + 작은 회색 영문 라벨,
-  중요한 말은 노란 밑줄(`#f1e7c4`), 01·02·03 번호 줄, 검은 화살표. 1400px 폭 HTML 을 2배로 찍은 PNG(폭 2800). 이 모양으로 11장을 다시 그렸다.
+  중요한 말은 노란 밑줄(`#f1e7c4`), 01·02·03 번호 줄, 검은 화살표. 1400px 폭 HTML 을 2배로 찍은 PNG(폭 2800). 이 모양으로 11장을 다시 그렸고, 그림이 없던 글 10개에 새 그림을 1장씩 더했다(2026-12-14: closing-concept·business-types·promissory-notes·import-accounting·accruals-deferrals·bad-debt·depreciation·voucher-concept·accountant-duties·job-titles, 이름은 `<글이름>-1.png`). 그림에 쓰는 숫자는 글에 있는 숫자만 쓴다.
   홈택스·4대보험 화면, 서식, 재무제표 같은 캡처 사진은 그대로 둔다. 새 설명 그림도 같은 모양으로 그린다.
 - 그림을 같은 이름으로 바꿔 올리면 브라우저가 옛 그림을 보여 준다. 글 속 주소 끝에 `?v=2`(다음엔 3…)를 붙여 바꾼다.
-- 휴대폰용 그림(사용자 요청, 2026-12): 설명 그림 11장마다 `<글이름>-N-m.png`(620px 폭 세로 배치 HTML 을 2배 → 폭 1240). 글 속에서 한 줄로
+- 휴대폰용 그림(사용자 요청, 2026-12): 설명 그림마다 `<글이름>-N-m.png`(620px 폭 세로 배치 HTML 을 2배 → 폭 1240). 글 속에서 한 줄로
   `<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/X-m.png?v=1" width="1240" height="H"><img src="…X.png?v=2" … width height loading="lazy"></picture>`.
   두 그림 다 바꾸면 각각 `?v=` 를 올린다. post·page 레이아웃이 `srcset="/assets/` 에도 baseurl 을 붙이고, 관리자 미리보기(`previewHtml`)도 `source[srcset]` 주소를 고친다.
 - 계정 글은 `## 현금 {#cash}` 처럼 제목 뒤에 주소 조각을 달았다. 계정 목록 글이 `/accounting/accounts/<글>/#<id>` 로 연결한다. 바꾸지 않는다.

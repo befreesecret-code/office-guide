@@ -21,6 +21,8 @@ thumb_text: "수입 회계"
 
 </div>
 
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/import-accounting-1-m.png?v=1" width="1240" height="2282"><img src="/assets/uploads/ebook/import-accounting-1.png?v=1" alt="수입 업무의 순서: 계약, 송금, 통관, 관세사·운송사, 창고 도착" width="2800" height="1454" loading="lazy"></picture>
+
 ## 해외 업체와의 거래 발생 시
 
 우리 회사가 해외 거래처 글로벌테크에서 휴대폰을 사 와 국내에서 파는 회사라고 해 봅시다. 국내 거래에서는 거래명세서를 받지만, 해외 거래에서는 **인보이스**(Invoice)를 받습니다. 인보이스가 해외 거래의 거래명세서라고 생각하면 됩니다.

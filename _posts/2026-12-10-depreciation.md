@@ -35,6 +35,8 @@ thumb_text: "감가상각"
 
 정률법의 상각률 0.451은 법인세법 시행규칙 별표4에 정해진 내용연수 5년의 값입니다.
 
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/depreciation-1-m.png?v=1" width="1240" height="1494"><img src="/assets/uploads/ebook/depreciation-1.png?v=1" alt="정액법 감가상각으로 5년 동안 줄어드는 장부가액 막대그림" width="2800" height="1706" loading="lazy"></picture>
+
 ### 해 중간에 산 자산
 
 자산을 해 중간에 샀다면 쓴 달만큼만 감가상각합니다. 7월 1일에 위 화물차를 샀다면 첫해 정액법 감가상각비는 6,000,000 × 6/12 = **3,000,000원**입니다.

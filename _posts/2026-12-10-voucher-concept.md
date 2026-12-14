@@ -87,6 +87,8 @@ thumb_text: "전표"
 3. 팀장 등 결재권자가 내용을 확인하고 승인합니다.
 4. 승인된 전표와 증빙을 날짜 순서로 묶어 보관합니다.
 
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/voucher-concept-1-m.png?v=1" width="1240" height="2504"><img src="/assets/uploads/ebook/voucher-concept-1.png?v=1" alt="전표 처리 순서와 입금·출금·대체전표" width="2800" height="1546" loading="lazy"></picture>
+
 ## 전표가 모이면
 
 여러분이 쓰는 전표가 모여 회사의 **손익계산서와 재무상태표**가 만들어집니다. 전표를 빠짐없이 써야 회사의 모든 거래를 한눈에 파악할 수 있고, 그 자료를 바탕으로 다음 달 자금 계획이나 내년 예산을 세울 수 있습니다. 전표는 하루 이틀 미루면 기억이 흐려지니, 가능하면 **거래가 있던 날 바로** 입력하는 습관을 들이세요.

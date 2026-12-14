@@ -21,6 +21,8 @@ thumb_text: "호칭"
 
 </div>
 
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/job-titles-1-m.png?v=1" width="1240" height="1892"><img src="/assets/uploads/ebook/job-titles-1.png?v=1" alt="직위·직급·직책의 차이: 대리, G2, 팀장 예시" width="2800" height="1438" loading="lazy"></picture>
+
 ### 직위
 
 직위는 회사 안에서 그 사람이 어느 위치에 있는지를 나타냅니다. 우리가 흔히 부르는 사원, 대리, 과장, 부장이 여기에 해당합니다. 보통 경력과 근속 기간이 쌓이면 한 단계씩 올라갑니다.
