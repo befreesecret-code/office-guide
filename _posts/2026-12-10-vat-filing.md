@@ -35,39 +35,39 @@ thumb_text: "부가세 신고"
 
 1. 홈택스 로그인 후 신고/납부 의 부가가치세 클릭
 
-<img src="/assets/uploads/ebook/vat-filing-1.png" alt="부가세 신고·납부 방법과 수정신고 설명 그림 1" width="1518" height="536" loading="lazy">
+<img src="/assets/uploads/ebook/vat-filing-1.png" alt="홈택스 신고/납부 메뉴에서 부가가치세를 누르는 화면" width="1518" height="536" loading="lazy">
 
 2. 정기신고(확정/예정) 클릭
 
-<img src="/assets/uploads/ebook/vat-filing-2.png" alt="부가세 신고·납부 방법과 수정신고 설명 그림 2" width="1823" height="620" loading="lazy">
+<img src="/assets/uploads/ebook/vat-filing-2.png" alt="홈택스 부가가치세 신고 화면에서 일반과세자 정기신고(확정/예정)를 고르는 화면" width="1823" height="620" loading="lazy">
 
 3. 기본정보 입력
 
-<img src="/assets/uploads/ebook/vat-filing-3.png" alt="부가세 신고·납부 방법과 수정신고 설명 그림 3" width="746" height="585" loading="lazy">
+<img src="/assets/uploads/ebook/vat-filing-3.png" alt="부가가치세 신고의 기본정보 입력 화면(사업자등록번호 입력 후 확인)" width="746" height="585" loading="lazy">
 
 사업자 번호를 입력하고 확인을 클릭하면 나머지 정보들은 자동 입력됩니다. 입력된 정보가 맞는지 확인 후 다음 이동으로 클릭해 주세요.
 
 4\. 입력서식 선택
 
-<img src="/assets/uploads/ebook/vat-filing-4.png" alt="부가세 신고·납부 방법과 수정신고 설명 그림 4" width="781" height="675" loading="lazy">
+<img src="/assets/uploads/ebook/vat-filing-4.png" alt="부가가치세 신고의 입력서식 선택 화면" width="781" height="675" loading="lazy">
 
 우리회사에 해당하는 항목에 체크 합니다.
 
 5. 매출내역 입력
 
-<img src="/assets/uploads/ebook/vat-filing-5.png" alt="부가세 신고·납부 방법과 수정신고 설명 그림 5" width="1063" height="593" loading="lazy">
+<img src="/assets/uploads/ebook/vat-filing-5.png" alt="부가가치세 신고의 과세표준 및 매출세액 입력 화면" width="1063" height="593" loading="lazy">
 
 과세 세금계산서 발급분에 대한 내용은 작성하기를 클릭하고 전자세금계산서 불러오기를 통해 발행된 세금계산서 내역을 불러와 간편하게 입력가능합니다.
 
-<img src="/assets/uploads/ebook/vat-filing-6.png" alt="부가세 신고·납부 방법과 수정신고 설명 그림 6" width="781" height="448" loading="lazy">
+<img src="/assets/uploads/ebook/vat-filing-6.png" alt="매출처별 세금계산서 합계표 화면에서 전자세금계산서 불러오기를 누르는 화면" width="781" height="448" loading="lazy">
 
-<img src="/assets/uploads/ebook/vat-filing-7.png" alt="부가세 신고·납부 방법과 수정신고 설명 그림 7" width="781" height="260" loading="lazy">
+<img src="/assets/uploads/ebook/vat-filing-7.png" alt="종이세금계산서 등 직접 입력하는 매출처별 세금계산서 합계표 칸" width="781" height="260" loading="lazy">
 
 종이세금계산서에 대한 내역은 정보를 불러올 수 없기 때문에 아래 쪽에 직접 입력을 해주셔야 합니다.
 
 6. 매입내역 입력
 
-<img src="/assets/uploads/ebook/vat-filing-8.png" alt="부가세 신고·납부 방법과 수정신고 설명 그림 8" width="1061" height="560" loading="lazy">
+<img src="/assets/uploads/ebook/vat-filing-8.png" alt="부가가치세 신고의 매입세액 입력 화면과 납부(환급)세액" width="1061" height="560" loading="lazy">
 
 세금계산서 및 카드매입 등 에 대한 내역을 입력합니다. 매입내역 도 세금계산서 발행 분을 조회해서 입력가능합니다.
 

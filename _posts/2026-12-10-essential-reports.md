@@ -9,7 +9,7 @@ thumb_text: "보고서"
 
 재무상태표는 어느 한 시점에 회사가 가진 재산과 빚의 상태를 보여 주는 보고서입니다. 앞에서 배운 자산, 부채, 자본 계정의 금액이 재무상태표에 나옵니다.
 
-<img src="/assets/uploads/ebook/essential-reports-1.png" alt="경리·회계 필수 보고서의 종류와 개념 설명 그림 1" width="774" height="684" loading="lazy">
+<img src="/assets/uploads/ebook/essential-reports-1.png" alt="재무상태표 예시. 자산(유동·비유동), 부채, 자본 항목과 연도별 금액" width="774" height="684" loading="lazy">
 
 위 사진을 보면 현금 및 현금성자산(현금과 보통예금), 매출채권(외상매출금) 등이 자산항목에 표기가 되고 자본금이 자본항목에 표기되는 것을 볼 수 있습니다.
 
@@ -23,7 +23,7 @@ thumb_text: "보고서"
 
 손익계산서는 일정 기간 동안 회사가 이익을 냈는지 손실을 냈는지, 곧 경영 성과를 보여 주는 보고서입니다. 앞에서 배운 수익, 비용 계정의 금액이 손익계산서에 나옵니다.
 
-<img src="/assets/uploads/ebook/essential-reports-2.png" alt="경리·회계 필수 보고서의 종류와 개념 설명 그림 2" width="769" height="740" loading="lazy">
+<img src="/assets/uploads/ebook/essential-reports-2.png" alt="손익계산서 예시. 매출액, 매출원가, 영업이익, 당기순이익 등 연도별 금액" width="769" height="740" loading="lazy">
 
 지금까지 살펴본 여러 케이스 들 중 수익, 비용에 해당하는 금액이 손익계산서에 표시가 됩니다. 직원들 경비처리 한 계정들은 우리 회사 비용 항목인 판매비와 관리비 항목으로 들어갑니다. 매출에서 매출원가를 차감한 금액이 매출 총이익이 되고 여기서 우리 회사 경비 등을 모두 차감하면 영업이익이 됩니다. 그리고 여기서 영업외수익을 더하고 영업외비용을 빼면 법인세비용차감전순이익이 되고, 다시 법인세비용을 빼면 최종 당기순이익(우리 회사가 벌어들인 순이익)이 됩니다.
 
@@ -33,7 +33,7 @@ thumb_text: "보고서"
 
 이런 거래 내역이 하나하나 자금일보에 나타납니다. 분개한 내용 그대로 돈의 들어오고 나간 금액이 반영되기 때문입니다. 자금일보는 대부분의 회사에서 매일 뽑아 보는 기본 자료입니다.
 
-<img src="/assets/uploads/ebook/essential-reports-3.png" alt="경리·회계 필수 보고서의 종류와 개념 설명 그림 3" width="753" height="702" loading="lazy">
+<img src="/assets/uploads/ebook/essential-reports-3.png" alt="자금일보 양식 예시. 현금·통장별 전일 잔액, 입금, 출금, 금일 잔액과 입출금 내역" width="753" height="702" loading="lazy">
 
 ## 일계표 / 월계표
 
@@ -45,13 +45,13 @@ thumb_text: "보고서"
 
 회계 프로그램을 사용한다면 일계표/월계 표는 자동으로 작성되어 검색만 하면 조회가 가능하고 우리 회사가 엑셀로 모든 회계업무를 처리한다고 한다면 직접 만들어야 합니다. 보통 현장에서는 각각의 금액을 합산해서 다시 작성하지 않고 간단한 함수를 통해 일계표를 엑셀로 구현해서 작성합니다.
 
-<img src="/assets/uploads/ebook/essential-reports-4.png" alt="경리·회계 필수 보고서의 종류와 개념 설명 그림 4" width="802" height="383" loading="lazy">
+<img src="/assets/uploads/ebook/essential-reports-4.png" alt="회계 프로그램의 일계표·월계표 조회 화면. 계정과목별 차변·대변 합계" width="802" height="383" loading="lazy">
 
 ## 현금흐름표
 
 현금흐름표는 현금과 현금성 자산이 영업활동, 투자활동, 재무활동에서 얼마나 늘고 줄었는지 적은 보고서입니다. 현금 흐름은 회사 경영에서 매우 중요하므로, 회사의 현금과 통장 같은 현금성 자산의 움직임을 한눈에 보려고 만듭니다. 회계 프로그램을 쓰면 자동으로 만들어지고, 엑셀로 관리한다면 간단한 함수로 직접 만들어야 합니다.
 
-<img src="/assets/uploads/ebook/essential-reports-5.png" alt="경리·회계 필수 보고서의 종류와 개념 설명 그림 5" width="878" height="1160" loading="lazy">
+<img src="/assets/uploads/ebook/essential-reports-5.png" alt="현금흐름표 예시. 영업활동, 투자활동, 재무활동 현금흐름" width="878" height="1160" loading="lazy">
 
 ## 합계잔액시산표
 
@@ -59,4 +59,4 @@ thumb_text: "보고서"
 
 이 보고서도 회계 프로그램을 쓰면 자동으로 만들어집니다. 다만 일반 중소기업에서 합계잔액시산표를 보고서로 쓰는 일은 거의 없고, 대표나 임원이 찾는 경우도 드뭅니다. 그래도 주요 출력물에 들어가는 보고서이므로 개념 정도만 이해해 두면 됩니다.
 
-<img src="/assets/uploads/ebook/essential-reports-6.png" alt="경리·회계 필수 보고서의 종류와 개념 설명 그림 6" width="600" height="492" loading="lazy">
+<img src="/assets/uploads/ebook/essential-reports-6.png" alt="합계잔액시산표 예시. 계정과목별 차변·대변의 합계와 잔액" width="600" height="492" loading="lazy">

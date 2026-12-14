@@ -94,4 +94,4 @@ ERP 프로그램이나 엑셀로 법인카드 사용분에 대한 회계처리�
 
 </div>
 
-<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/corporate-card-1-m.png?v=1" width="1240" height="1244"><img src="/assets/uploads/ebook/corporate-card-1.png?v=2" alt="법인카드 업무와 회계처리 설명 그림 1" width="2800" height="1196" loading="lazy"></picture>
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/corporate-card-1-m.png?v=1" width="1240" height="1244"><img src="/assets/uploads/ebook/corporate-card-1.png?v=2" alt="법인카드 회계 처리 그림. 우리 회사는 매일 카드 사용분을 처리하고, 카드사에는 카드 대금을 결제한다" width="2800" height="1196" loading="lazy"></picture>

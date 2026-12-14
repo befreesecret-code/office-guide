@@ -154,4 +154,4 @@ thumb_text: "외상 대금"
 
 ### 거래처 원장 실무 예시
 
-<img src="/assets/uploads/ebook/receivables-payables-1.png" alt="외상매출금·미수금·외상매입금·미지급금 설명 그림 1" width="1184" height="513" loading="lazy">
+<img src="/assets/uploads/ebook/receivables-payables-1.png" alt="거래처원장 예시. 날짜별 판매, 수금, 잔액" width="1184" height="513" loading="lazy">

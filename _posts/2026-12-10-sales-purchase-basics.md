@@ -15,7 +15,7 @@ thumb_text: "매출·매입"
 
 거래명세서는 세금계산서처럼 정해진 양식이 없습니다. 품목, 수량, 단가는 대부분 넣고, 필요하면 미수금 잔액, 입금 계좌번호, 특이사항도 넣어 회사에 맞게 만들어 씁니다. 법으로 정한 서류는 아니지만, 나중에 거래처와 납품 여부나 지연 문제로 다툼이 생기면 중요한 증거가 됩니다. 영업부서가 직접 관리하는 회사도 있지만, 매출과 바로 이어지는 서류라 대부분 경리 담당자가 맡습니다.
 
-<img src="/assets/uploads/ebook/sales-purchase-basics-1.png" alt="매출·매입 업무 정리와 거래명세서 설명 그림 1" width="725" height="536" loading="lazy">
+<img src="/assets/uploads/ebook/sales-purchase-basics-1.png" alt="거래명세서 양식(공급자, 공급받는자, 품목, 규격, 수량, 단가, 공급가액, 세액)" width="725" height="536" loading="lazy">
 
 <p class="cap">거래명세서 양식 예시</p>
 
@@ -188,7 +188,7 @@ thumb_text: "매출·매입"
 
 </div>
 
-<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/sales-purchase-basics-2-m.png?v=1" width="1240" height="1260"><img src="/assets/uploads/ebook/sales-purchase-basics-2.png?v=2" alt="매출·매입 업무 정리와 거래명세서 설명 그림 2" width="2800" height="1582" loading="lazy"></picture>
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/sales-purchase-basics-2-m.png?v=1" width="1240" height="1260"><img src="/assets/uploads/ebook/sales-purchase-basics-2.png?v=2" alt="매출·매입 업무 정리 그림. 매출은 거래명세서 발급, 매출전표 입력, 세금계산서 발급, 매입은 그 반대" width="2800" height="1582" loading="lazy"></picture>
 
 앞에서 본 매출·매입 분개는 실무에서 보통 세금계산서를 발행하거나 받은 날에 기록합니다. 예를 들어 8월 1일에 상품을 넘기며 거래명세서를 바로 발급하고, 한 달 치를 모아 8월 31일에 세금계산서를 발행했다면, 많은 회사는 8월 31일에 매출 분개를 합니다. 원칙상 공급한 날은 8월 1일이지만, 같은 달 안의 일이라 월별 매출과 부가세 금액에는 차이가 없습니다.
 

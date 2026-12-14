@@ -15,7 +15,7 @@ thumb_text: "원천징수"
 
 연말정산을 통해 개개인별로 총 급여액에서 각종 소득공제 등을 차감하고 정확한 세금을 산정해 납부한 세금에서 더 내야 하는지 덜 내야 하는지를 판단하여 연말정산 처리 합니다.
 
-<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/withholding-tax-1-m.png?v=1" width="1240" height="1896"><img src="/assets/uploads/ebook/withholding-tax-1.png?v=2" alt="원천징수의 개념과 처리 방법 설명 그림 1" width="2800" height="1410" loading="lazy"></picture>
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/withholding-tax-1-m.png?v=1" width="1240" height="1896"><img src="/assets/uploads/ebook/withholding-tax-1.png?v=2" alt="원천징수의 흐름 그림. 회사가 직원에게 급여를 줄 때 세금을 떼고, 다음 달 10일까지 세무서에 신고·납부한다" width="2800" height="1410" loading="lazy"></picture>
 
 이렇게 원천징수를 하는 이유는 근로자 입장에서 복잡하고 번거로운 세금계산을 피할 수 있게 해주기 위해서이고 국가입장에서 세금을 미리 걷어 재정에 사용하기 위해서입니다.
 
@@ -27,13 +27,13 @@ thumb_text: "원천징수"
 
 1\. 홈택스 > 통합검색에 간이세액표 검색
 
-<img src="/assets/uploads/ebook/withholding-tax-2.png" alt="원천징수의 개념과 처리 방법 설명 그림 2" width="1926" height="858" loading="lazy">
+<img src="/assets/uploads/ebook/withholding-tax-2.png" alt="홈택스 통합검색에 간이세액표를 검색하는 화면" width="1926" height="858" loading="lazy">
 
 2\. 간이세액표 직접 다운로드 가능
 
-<img src="/assets/uploads/ebook/withholding-tax-3.png" alt="원천징수의 개념과 처리 방법 설명 그림 3" width="1926" height="855" loading="lazy">
+<img src="/assets/uploads/ebook/withholding-tax-3.png" alt="홈택스 근로소득 간이세액표 내려받기 화면(한글·엑셀·PDF)" width="1926" height="855" loading="lazy">
 
-<img src="/assets/uploads/ebook/withholding-tax-4.png" alt="원천징수의 개념과 처리 방법 설명 그림 4" width="1398" height="732" loading="lazy">
+<img src="/assets/uploads/ebook/withholding-tax-4.png" alt="근로소득 간이세액표 일부. 월급여액과 공제대상가족 수별 세액" width="1398" height="732" loading="lazy">
 
 사업소득의 원천징수는 사업자등록증이 있는 사업자의 소득 이야기가 아닙니다. 원천징수 대상 사업소득은 정해진 인적용역, 곧 프로선수나 보험모집인처럼 개인이 독립된 자격으로 제공하는 용역의 대가입니다. 세법에 대상이 정해져 있으므로, 회사가 이런 소득을 주면 꼭 원천징수해야 합니다.
 

@@ -30,9 +30,9 @@ thumb_text: "법인차량"
 
 운행기록부를 쓰지 않으면 차 한 대당 1년에 1,500만 원까지만 비용으로 인정됩니다. 운행기록부를 쓰면 1,500만 원을 넘는 비용도 **업무에 쓴 거리 비율만큼** 인정받을 수 있습니다. 차가 여러 대라면 차마다 따로 적어야 합니다. 양식은 국세청의 「업무용승용차 운행기록 방법에 관한 고시」에 있습니다.
 
-<img src="/assets/uploads/ebook/company-car-1.png" alt="회사 법인차량 관리와 회계처리 설명 그림 1" width="1056" height="615" loading="lazy">
+<img src="/assets/uploads/ebook/company-car-1.png" alt="업무용승용차 운행기록부 양식(기본정보, 업무 사용비율 계산 칸)" width="1056" height="615" loading="lazy">
 
-<img src="/assets/uploads/ebook/company-car-2.png" alt="회사 법인차량 관리와 회계처리 설명 그림 2" width="1476" height="755" loading="lazy">
+<img src="/assets/uploads/ebook/company-car-2.png" alt="업무용승용차 운행기록부 작성 방법 안내" width="1476" height="755" loading="lazy">
 
 위 화면에서 양식과 작성 방법을 확인할 수 있습니다. 출발·도착 계기판 거리와 업무 내용(거래처 방문, 출퇴근 등)을 날마다 적습니다. 출퇴근도 업무에 쓴 거리로 봅니다.
 

@@ -13,7 +13,7 @@ thumb_text: "세금계산서"
 
 ### 세금계산서 발행구조
 
-<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/tax-invoice-issue-1-m.png?v=1" width="1240" height="1400"><img src="/assets/uploads/ebook/tax-invoice-issue-1.png?v=2" alt="세금계산서의 개념과 발행 방법·발행 시기 설명 그림 1" width="2800" height="1626" loading="lazy"></picture>
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/tax-invoice-issue-1-m.png?v=1" width="1240" height="1400"><img src="/assets/uploads/ebook/tax-invoice-issue-1.png?v=2" alt="전자세금계산서 발행 구조 그림. 매출자가 홈택스에서 발급하면 매입자에게 메일이 가고 국세청 시스템에 전송된다" width="2800" height="1626" loading="lazy"></picture>
 
 ### 세금계산서 발행이유
 
@@ -27,19 +27,19 @@ thumb_text: "세금계산서"
 
 1. 홈택스 가입 및 로그인 하기 : [http://www.hometax.go.kr](https://www.hometax.go.kr) (상단 로그인 버튼)
 
-<img src="/assets/uploads/ebook/tax-invoice-issue-2.png" alt="세금계산서의 개념과 발행 방법·발행 시기 설명 그림 2" width="768" height="483" loading="lazy">
+<img src="/assets/uploads/ebook/tax-invoice-issue-2.png" alt="홈택스에 인증서로 로그인하는 화면" width="768" height="483" loading="lazy">
 
 2. 인증서 등록하기: 홈택스 &gt; 인증센터 &gt; 인증서 등록. 인증서가 없다면 먼저 발급받아 등록합니다. 세금계산서 발행에는 사업자용 인증서(전자세금계산서용 등)가 필요하고, 거래 은행 등에서 발급받을 수 있습니다(발급 수수료가 있을 수 있습니다).
 
-<img src="/assets/uploads/ebook/tax-invoice-issue-3.png" alt="세금계산서의 개념과 발행 방법·발행 시기 설명 그림 3" width="708" height="387" loading="lazy">
+<img src="/assets/uploads/ebook/tax-invoice-issue-3.png" alt="홈택스 인증센터에서 인증서를 등록하는 화면" width="708" height="387" loading="lazy">
 
 3. 조회/발급 처리 : 홈택스 &gt; 조회/발급 &gt; 전자세금계산서 발급 &gt; 건별발급
 
-<img src="/assets/uploads/ebook/tax-invoice-issue-4.png" alt="세금계산서의 개념과 발행 방법·발행 시기 설명 그림 4" width="764" height="454" loading="lazy">
+<img src="/assets/uploads/ebook/tax-invoice-issue-4.png" alt="홈택스 조회/발급 메뉴의 전자세금계산서 발급 아래 건별발급 메뉴" width="764" height="454" loading="lazy">
 
 4. 내용입력하기 : 공급자/공급받는자의 정보 ,거래금액을 입력합니다.
 
-<img src="/assets/uploads/ebook/tax-invoice-issue-5.png" alt="세금계산서의 개념과 발행 방법·발행 시기 설명 그림 5" width="759" height="665" loading="lazy">
+<img src="/assets/uploads/ebook/tax-invoice-issue-5.png" alt="홈택스 전자세금계산서 건별발급 입력 화면(공급자·공급받는자 정보, 품목과 금액)" width="759" height="665" loading="lazy">
 
 - 공급자 / 공급받는자 / 금액을 입력합니다
 - 영세율 세금계산서로 발급이 필요한 경우 좌측상단 종류에 영세율을 선택합니다

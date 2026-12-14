@@ -9,7 +9,7 @@ thumb_text: "부가세"
 
 부가가치세는 물건(재화)이나 서비스(용역)를 팔고 제공하는 과정에서 생기는 부가가치에 붙는 세금입니다. 일상에서 "부가세 포함 10,000원", "부가세 별도 10,000원" 같은 문구를 흔히 보듯, 부가가치세는 거래 금액의 10%입니다. 이 세금은 최종 소비자가 부담하므로, 소비자가 내는 판매 가격에는 부가가치세가 들어 있습니다.
 
-<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/vat-concept-1-m.png?v=1" width="1240" height="1412"><img src="/assets/uploads/ebook/vat-concept-1.png?v=2" alt="부가세의 개념과 매입세액 불공제 설명 그림 1" width="2800" height="1256" loading="lazy"></picture>
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/vat-concept-1-m.png?v=1" width="1240" height="1412"><img src="/assets/uploads/ebook/vat-concept-1.png?v=2" alt="100,000원 물품 거래 때의 부가가치세 그림. 매입회사는 부가세 10,000원을 더해 110,000원을 매출회사에 준다" width="2800" height="1256" loading="lazy"></picture>
 
 파는 회사는 100,000원어치를 팔면서 부가가치세 10,000원을 사는 회사에게서 받고, 이 금액을 부가세 신고 때 신고합니다. 여기서 이런 의문이 들 수 있습니다. 부가세는 사는 쪽이 부담하는 세금인데, 왜 파는 회사가 신고하고 낼까요?
 
@@ -19,7 +19,7 @@ thumb_text: "부가세"
 
 앞에서 부가세의 개념을 살펴봤습니다. 회사에는 매출만 있지 않고, 매출을 위한 매입도 함께 생깁니다. 매출 때는 부가세를 미리 받아 보관하는 것이고, 매입 때는 부가세를 미리 낸 것입니다.
 
-<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/vat-concept-2-m.png?v=1" width="1240" height="746"><img src="/assets/uploads/ebook/vat-concept-2.png?v=2" alt="부가세의 개념과 매입세액 불공제 설명 그림 2" width="2800" height="1046" loading="lazy"></picture>
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/vat-concept-2-m.png?v=1" width="1240" height="746"><img src="/assets/uploads/ebook/vat-concept-2.png?v=2" alt="매출·매입 때의 부가세 그림. 매출 때는 부가세예수금(부채), 매입 때는 부가세대급금(자산)이 늘어난다" width="2800" height="1046" loading="lazy"></picture>
 
 위 그림을 다시 설명하면, 매출과 매입은 다음과 같이 회계 처리합니다. 우리 회사가 휴대폰 케이스를 사서 다시 파는 회사라고 해 보겠습니다.
 

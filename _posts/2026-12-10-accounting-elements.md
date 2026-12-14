@@ -43,7 +43,7 @@ thumb_text: "회계 기초"
 
 <p class="qline"><strong>자산 = 부채 + 자본</strong></p>
 
-<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/accounting-elements-1-m.png?v=1" width="1240" height="1306"><img src="/assets/uploads/ebook/accounting-elements-1.png?v=2" alt="자산·부채·자본·수익·비용의 개념 설명 그림 1" width="2800" height="1298" loading="lazy"></picture>
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/accounting-elements-1-m.png?v=1" width="1240" height="1306"><img src="/assets/uploads/ebook/accounting-elements-1.png?v=2" alt="자산 = 부채 + 자본 공식 그림. 자산 1억 5천만 원 = 부채 5천만 원 + 자본 1억 원" width="2800" height="1298" loading="lazy"></picture>
 
 ## 수익
 

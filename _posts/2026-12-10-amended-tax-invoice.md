@@ -15,19 +15,19 @@ thumb_text: "수정 발행"
 
 1\. 홈택스 로그인 후 조회/발급 클릭
 
-<img src="/assets/uploads/ebook/amended-tax-invoice-1.png" alt="수정세금계산서 발행 방법과 사유 설명 그림 1" width="1250" height="683" loading="lazy">
+<img src="/assets/uploads/ebook/amended-tax-invoice-1.png" alt="홈택스 첫 화면에서 조회/발급 메뉴를 누르는 화면" width="1250" height="683" loading="lazy">
 
 2\. \[전자세금계산서-발급\] - 수정발급 클릭
 
-<img src="/assets/uploads/ebook/amended-tax-invoice-2.png" alt="수정세금계산서 발행 방법과 사유 설명 그림 2" width="1050" height="616" loading="lazy">
+<img src="/assets/uploads/ebook/amended-tax-invoice-2.png" alt="홈택스 조회/발급 메뉴의 전자세금계산서 발급 아래 수정발급 메뉴" width="1050" height="616" loading="lazy">
 
 3\. 발행한 세금계산서 확인 및 발급
 
-<img src="/assets/uploads/ebook/amended-tax-invoice-3.png" alt="수정세금계산서 발행 방법과 사유 설명 그림 3" width="1005" height="743" loading="lazy">
+<img src="/assets/uploads/ebook/amended-tax-invoice-3.png" alt="홈택스 수정발급 화면에서 승인번호를 모르는 경우 세금계산서 조회하기를 고르는 화면" width="1005" height="743" loading="lazy">
 
 세금계산서 조회하기를 클릭하면 이미 발행한 세금계산서 내역을 조회할 수 있습니다.
 
-<img src="/assets/uploads/ebook/amended-tax-invoice-4.png" alt="수정세금계산서 발행 방법과 사유 설명 그림 4" width="1004" height="916" loading="lazy">
+<img src="/assets/uploads/ebook/amended-tax-invoice-4.png" alt="홈택스에서 발급한 세금계산서를 기간으로 조회해 고른 뒤 수정세금계산서발급을 누르는 화면" width="1004" height="916" loading="lazy">
 
 발행한 월별을 선택 후 조회하기를 클릭해주세요.
 
@@ -35,13 +35,13 @@ thumb_text: "수정 발행"
 
 4. 수정세금계산서 사유 선택
 
-<img src="/assets/uploads/ebook/amended-tax-invoice-5.png" alt="수정세금계산서 발행 방법과 사유 설명 그림 5" width="1021" height="771" loading="lazy">
+<img src="/assets/uploads/ebook/amended-tax-invoice-5.png" alt="홈택스 수정세금계산서 발급 사유 선택 화면(기재사항 착오정정, 착오에 의한 이중발급, 공급가액 변동, 계약의 해제, 환입, 내국신용장 사후 개설)" width="1021" height="771" loading="lazy">
 
 수정세금계산서 사유에 대한 내용은 아래에 별도로 다루도록 하겠습니다.
 
 5\. 취소내역 확인 및 새롭게 내용 작성
 
-<img src="/assets/uploads/ebook/amended-tax-invoice-6.png" alt="수정세금계산서 발행 방법과 사유 설명 그림 6" width="833" height="945" loading="lazy">
+<img src="/assets/uploads/ebook/amended-tax-invoice-6.png" alt="홈택스 수정세금계산서 작성 화면. 처음 발급분의 취소 내역과 새로 작성하는 세금계산서" width="833" height="945" loading="lazy">
 
 이렇게 발행을 하면 기존에 발급되었던 금액의 마이너스 금액에 대한 세금계산서가 발행되고 새롭게 작성한 금액에 대한 세금계산서도 발행이 되는 것을 확인할 수 있습니다.
 

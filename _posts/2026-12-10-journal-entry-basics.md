@@ -19,7 +19,7 @@ thumb_text: "분개"
 
 어느 쪽에 적을지는 계정이 어느 묶음(자산·부채·자본·수익·비용)에 속하는지, 그리고 늘었는지 줄었는지로 정해집니다. <strong>아래 내용은 꼭 외워 두세요.</strong>
 
-<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/journal-entry-basics-1-m.png?v=1" width="1240" height="1690"><img src="/assets/uploads/ebook/journal-entry-basics-1.png?v=2" alt="분개의 개념: 차변과 대변 설명 그림 1" width="2800" height="1970" loading="lazy"></picture>
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/journal-entry-basics-1-m.png?v=1" width="1240" height="1690"><img src="/assets/uploads/ebook/journal-entry-basics-1.png?v=2" alt="분개의 원칙 그림. 차변(왼쪽)에 적는 거래와 대변(오른쪽)에 적는 거래" width="2800" height="1970" loading="lazy"></picture>
 
 외우기 쉬운 방법이 있습니다. **자산과 비용은 늘면 왼쪽**, **부채·자본·수익은 늘면 오른쪽**입니다. 줄어들 때는 그 반대쪽에 적습니다.
 

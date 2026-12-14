@@ -45,17 +45,17 @@ thumb_text: "퇴직금"
 
 </div>
 
-<img src="/assets/uploads/ebook/severance-pay-1.png" alt="퇴직금: 지급·세금·퇴직연금·회계처리 설명 그림 1" width="1916" height="458" loading="lazy">
+<img src="/assets/uploads/ebook/severance-pay-1.png" alt="인터넷 검색으로 고용노동부 퇴직금 계산기를 찾는 화면" width="1916" height="458" loading="lazy">
 
-<img src="/assets/uploads/ebook/severance-pay-2.png" alt="퇴직금: 지급·세금·퇴직연금·회계처리 설명 그림 2" width="1919" height="809" loading="lazy">
+<img src="/assets/uploads/ebook/severance-pay-2.png" alt="고용노동부 퇴직금 계산기 화면(입사일, 퇴직일, 임금 입력)" width="1919" height="809" loading="lazy">
 
 ## 퇴직금의 세금처리
 
 퇴직소득세 계산도 모두 외울 필요는 없습니다. 이런 구조로 계산된다는 것만 알아 두면 됩니다. 홈택스에서 퇴직소득세 계산 방법과 모의 계산 프로그램을 제공하니 참고하면 됩니다.
 
-<img src="/assets/uploads/ebook/severance-pay-3.png" alt="퇴직금: 지급·세금·퇴직연금·회계처리 설명 그림 3" width="1812" height="356" loading="lazy">
+<img src="/assets/uploads/ebook/severance-pay-3.png" alt="인터넷 검색으로 국세청 퇴직소득세 계산방법 안내를 찾는 화면" width="1812" height="356" loading="lazy">
 
-<img src="/assets/uploads/ebook/severance-pay-4.png" alt="퇴직금: 지급·세금·퇴직연금·회계처리 설명 그림 4" width="1915" height="823" loading="lazy">
+<img src="/assets/uploads/ebook/severance-pay-4.png" alt="국세청 퇴직소득세 계산방법 안내 화면과 퇴직소득 세액계산 프로그램 안내" width="1915" height="823" loading="lazy">
 
 ## 퇴직연금제도 살펴보기
 

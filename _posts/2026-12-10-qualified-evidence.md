@@ -32,7 +32,7 @@ thumb_text: "적격증빙"
 
 </div>
 
-<img src="/assets/uploads/ebook/qualified-evidence-1.png" alt="적격증빙의 개념과 종류 설명 그림 1" width="2260" height="1539" loading="lazy">
+<img src="/assets/uploads/ebook/qualified-evidence-1.png" alt="전자세금계산서 양식(공급자, 공급받는자, 작성일자, 공급가액, 세액, 품목 칸)" width="2260" height="1539" loading="lazy">
 
 ### 계산서
 

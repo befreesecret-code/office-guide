@@ -15,27 +15,27 @@ thumb_text: "4대보험"
 
 1\. 홈택스 로그인 하기
 
-<img src="/assets/uploads/ebook/insurance-withholding-report-1.png" alt="4대보험과 원천세 신고 설명 그림 1" width="1926" height="680" loading="lazy">
+<img src="/assets/uploads/ebook/insurance-withholding-report-1.png" alt="홈택스 첫 화면에서 로그인을 누르는 화면" width="1926" height="680" loading="lazy">
 
 참고: 홈택스 메뉴 이름이 바뀐 곳이 있지만, 경로와 절차는 같습니다.
 
 2\. 세금신고 > 원천세신고 > 일반신고 클릭
 
-<img src="/assets/uploads/ebook/insurance-withholding-report-2.png" alt="4대보험과 원천세 신고 설명 그림 2" width="1927" height="855" loading="lazy">
+<img src="/assets/uploads/ebook/insurance-withholding-report-2.png" alt="홈택스 세금신고 메뉴에서 원천세 신고 아래 일반신고를 누르는 화면" width="1927" height="855" loading="lazy">
 
 3\. 정기신고 클릭
 
-<img src="/assets/uploads/ebook/insurance-withholding-report-3.png" alt="4대보험과 원천세 신고 설명 그림 3" width="1916" height="775" loading="lazy">
+<img src="/assets/uploads/ebook/insurance-withholding-report-3.png" alt="홈택스 원천세 신고 화면에서 정기신고를 고르는 화면" width="1916" height="775" loading="lazy">
 
 신고기한 내에 신고하는 경우 정기 신고를 클릭하여 작성합니다. 기한 후 신고 또는 수정신고도 가능합니다.
 
 4\. 신고서 작성
 
-<img src="/assets/uploads/ebook/insurance-withholding-report-4.png" alt="4대보험과 원천세 신고 설명 그림 4" width="903" height="638" loading="lazy">
+<img src="/assets/uploads/ebook/insurance-withholding-report-4.png" alt="원천징수이행상황신고서 양식(소득 종류별 인원, 총지급액, 징수세액 칸)" width="903" height="638" loading="lazy">
 
 - 원천징수이행상황신고서 양식과 세부적인 작성방법은 홈택스에서 다운로드 가능합니다
 
-<img src="/assets/uploads/ebook/insurance-withholding-report-5.png" alt="4대보험과 원천세 신고 설명 그림 5" width="1368" height="690" loading="lazy">
+<img src="/assets/uploads/ebook/insurance-withholding-report-5.png" alt="국세청 원천징수이행상황신고서 작성요령 책자 표지" width="1368" height="690" loading="lazy">
 
 ## 연말정산
 
@@ -53,7 +53,7 @@ thumb_text: "4대보험"
 
 양식을 보고 싶다면 홈택스 검색창에 양식 이름을 넣으면 내려받을 수 있습니다.
 
-<img src="/assets/uploads/ebook/insurance-withholding-report-6.png" alt="4대보험과 원천세 신고 설명 그림 6" width="1914" height="813" loading="lazy">
+<img src="/assets/uploads/ebook/insurance-withholding-report-6.png" alt="홈택스에서 소득자별 근로소득 원천징수부 양식을 내려받는 화면" width="1914" height="813" loading="lazy">
 
 홈택스에서 연말정산을 직접 신고한다면 위 양식을 참고합니다. 연말정산 기간 전에 홈택스에서 신고 안내 자료를 내려받을 수 있으니, 그 내용을 보며 하나씩 처리하면 됩니다.
 
@@ -93,11 +93,11 @@ ERP 프로그램을 쓰는 회사라면 프로그램에서 급여 내역을 만�
 
 4대보험의 보험료에 대한 계산은 어떤 식으로 계산되는지 내용은 알고 있어야 하지만 업무 시 모든 내용을 꼭 암기할 필요는 없습니다. 다른 세금의 계산처럼 4대보험 모의계산기를 통해 4대보험 금액을 손쉽게 계산할 수 있습니다.
 
-<img src="/assets/uploads/ebook/insurance-withholding-report-7.png" alt="4대보험과 원천세 신고 설명 그림 7" width="1823" height="542" loading="lazy">
+<img src="/assets/uploads/ebook/insurance-withholding-report-7.png" alt="인터넷 검색으로 4대사회보험 정보연계센터의 4대보험료 모의계산을 찾는 화면" width="1823" height="542" loading="lazy">
 
 > **2026년 4대보험 요율**: 국민연금 9.5%(직원·회사 각 4.75%), 건강보험 7.19%(각 3.595%), 장기요양보험 건강보험료의 13.14%, 고용보험(실업급여) 1.8%(각 0.9%)에 회사만 내는 고용안정·직업능력개발 0.25%(150명 미만 회사, 규모가 크면 더 높음), 산재보험은 업종별 요율로 회사가 전액 부담합니다. 아래 화면은 2023년 기준이라 숫자가 다릅니다.
 
-<img src="/assets/uploads/ebook/insurance-withholding-report-8.png" alt="4대보험과 원천세 신고 설명 그림 8" width="1923" height="857" loading="lazy">
+<img src="/assets/uploads/ebook/insurance-withholding-report-8.png" alt="4대사회보험 정보연계센터의 4대보험료 모의계산 화면(국민연금 탭)" width="1923" height="857" loading="lazy">
 
 ## 직원 4대보험 가입절차
 
@@ -105,23 +105,23 @@ ERP 프로그램을 쓰는 회사라면 프로그램에서 급여 내역을 만�
 
 1\. 4대사회보험정보연계센터 홈페이지 방문 후 자격취득 클릭
 
-<img src="/assets/uploads/ebook/insurance-withholding-report-9.png" alt="4대보험과 원천세 신고 설명 그림 9" width="1917" height="1019" loading="lazy">
+<img src="/assets/uploads/ebook/insurance-withholding-report-9.png" alt="4대사회보험 정보연계센터 민원신고 메뉴에서 자격취득을 누르는 화면" width="1917" height="1019" loading="lazy">
 
 자격취득에 대한 안내영상과 작성방법(메뉴얼) 등을 확인할 수 있습니다.
 
-<img src="/assets/uploads/ebook/insurance-withholding-report-10.png" alt="4대보험과 원천세 신고 설명 그림 10" width="683" height="499" loading="lazy">
+<img src="/assets/uploads/ebook/insurance-withholding-report-10.png" alt="4대사회보험 정보연계센터 자격취득 신고 화면(안내 영상, 작성 방법)" width="683" height="499" loading="lazy">
 
 2\. 매뉴얼을 참고하여 4대보험에 대한 가입내역을 작성합니다.
 
-<img src="/assets/uploads/ebook/insurance-withholding-report-11.png" alt="4대보험과 원천세 신고 설명 그림 11" width="683" height="635" loading="lazy">
+<img src="/assets/uploads/ebook/insurance-withholding-report-11.png" alt="자격취득 신고서의 가입자 정보와 국민연금 입력 칸" width="683" height="635" loading="lazy">
 
 국민연금은 자격취득일에 입사일을, 월 소득액에 근로계약서상의 금액을 넣습니다.
 
-<img src="/assets/uploads/ebook/insurance-withholding-report-12.png" alt="4대보험과 원천세 신고 설명 그림 12" width="679" height="583" loading="lazy">
+<img src="/assets/uploads/ebook/insurance-withholding-report-12.png" alt="자격취득 신고서의 건강보험·고용보험 입력 칸" width="679" height="583" loading="lazy">
 
 건강보험·고용보험 칸은 대부분 어렵지 않은데, '자격취득부호'라는 낯선 말이 나옵니다. 직원의 상황에 맞는 코드를 골라 넣으면 되고, 코드 설명은 작성 방법 안내에 자세히 나와 있습니다.
 
-<img src="/assets/uploads/ebook/insurance-withholding-report-13.png" alt="4대보험과 원천세 신고 설명 그림 13" width="687" height="554" loading="lazy">
+<img src="/assets/uploads/ebook/insurance-withholding-report-13.png" alt="자격취득 신고서의 산재보험 입력 칸과 저장 버튼" width="687" height="554" loading="lazy">
 
 산재보험은 체크하면 고용보험에 입력된 정보가 그대로 입력됩니다.
 
