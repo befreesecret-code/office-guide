@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 11:06:00 +0900
 thumb_text: "수증이익"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/donated-assets-debt-forgiveness-1-m.png?v=1" width="1240" height="2132"><img src="/assets/uploads/ebook/donated-assets-debt-forgiveness-1.png?v=1" alt="자산수증이익과 채무면제이익" width="2800" height="1740" loading="lazy"></picture>
+
 ## 자산수증이익 {#gain-on-donated-assets}
 
 <p class="acc-kind">수익 계정</p>

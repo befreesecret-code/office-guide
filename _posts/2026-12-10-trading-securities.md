@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 11:30:00 +0900
 thumb_text: "증권"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/trading-securities-1-m.png?v=1" width="1240" height="2002"><img src="/assets/uploads/ebook/trading-securities-1.png?v=1" alt="단기매매증권의 평가손익과 처분손익" width="2800" height="1530" loading="lazy"></picture>
+
 ## 단기매매증권 {#trading-securities}
 
 <p class="acc-kind">자산 계정</p>

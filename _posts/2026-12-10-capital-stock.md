@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 11:12:00 +0900
 thumb_text: "자본금"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/capital-stock-1-m.png?v=1" width="1240" height="2028"><img src="/assets/uploads/ebook/capital-stock-1.png?v=1" alt="감자차익과 감자차손" width="2800" height="1582" loading="lazy"></picture>
+
 ## 감자차익 {#gain-on-capital-reduction}
 
 <p class="acc-kind">자본 계정</p>

@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 11:11:00 +0900
 thumb_text: "외환"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/foreign-exchange-1-m.png?v=1" width="1240" height="1740"><img src="/assets/uploads/ebook/foreign-exchange-1.png?v=1" alt="외환차익·차손과 외화환산이익·손실" width="2800" height="1270" loading="lazy"></picture>
+
 ## 외환차익 {#fx-gain}
 
 <p class="acc-kind">수익 계정</p>

@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 11:18:00 +0900
 thumb_text: "전도금"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/branch-advance-1-m.png?v=1" width="1240" height="2050"><img src="/assets/uploads/ebook/branch-advance-1.png?v=1" alt="전도금을 보내고 정산하는 순서" width="2800" height="1622" loading="lazy"></picture>
+
 ## 전도금 {#branch-advance}
 
 <p class="acc-kind">자산 계정</p>

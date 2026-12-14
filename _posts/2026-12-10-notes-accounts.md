@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 11:23:00 +0900
 thumb_text: "어음"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/notes-accounts-1-m.png?v=1" width="1240" height="1922"><img src="/assets/uploads/ebook/notes-accounts-1.png?v=1" alt="받을어음과 지급어음" width="2800" height="1582" loading="lazy"></picture>
+
 ## 받을어음 {#notes-receivable}
 
 <p class="acc-kind">자산 계정</p>

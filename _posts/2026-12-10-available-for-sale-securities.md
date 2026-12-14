@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 11:27:00 +0900
 thumb_text: "매도가능"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/available-for-sale-securities-1-m.png?v=1" width="1240" height="1996"><img src="/assets/uploads/ebook/available-for-sale-securities-1.png?v=1" alt="매도가능증권의 취득원가와 평가손익" width="2800" height="1530" loading="lazy"></picture>
+
 ## 매도가능증권 {#available-for-sale-securities}
 
 <p class="acc-kind">자산 계정</p>

@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 11:28:00 +0900
 thumb_text: "대손"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/bad-debt-accounts-1-m.png?v=1" width="1240" height="1702"><img src="/assets/uploads/ebook/bad-debt-accounts-1.png?v=1" alt="대손충당금 잔액에 따른 결산 처리" width="2800" height="1756" loading="lazy"></picture>
+
 ## 대손충당금 {#allowance-for-bad-debts}
 
 <p class="acc-kind">자산 차감 계정</p>

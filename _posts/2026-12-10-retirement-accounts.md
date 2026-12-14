@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 10:52:00 +0900
 thumb_text: "퇴직급여"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/retirement-accounts-1-m.png?v=1" width="1240" height="2008"><img src="/assets/uploads/ebook/retirement-accounts-1.png?v=1" alt="퇴직급여충당부채 설정과 지급" width="2800" height="1530" loading="lazy"></picture>
+
 ## 퇴직급여충당부채 {#retirement-allowance}
 
 <p class="acc-kind">부채 계정</p>

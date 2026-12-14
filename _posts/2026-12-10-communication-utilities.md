@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 11:01:00 +0900
 thumb_text: "통신비"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/communication-utilities-1-m.png?v=1" width="1240" height="1784"><img src="/assets/uploads/ebook/communication-utilities-1.png?v=1" alt="통신비·수도광열비와 요금별 부가가치세" width="2800" height="1766" loading="lazy"></picture>
+
 ## 통신비 {#communication}
 
 <p class="acc-kind">비용 계정</p>
