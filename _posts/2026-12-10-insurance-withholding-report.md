@@ -19,7 +19,7 @@ thumb_text: "4대보험"
 
 참고: 홈택스 메뉴 이름이 바뀐 곳이 있지만, 경로와 절차는 같습니다.
 
-2\. 세금신고 ­ 원천세신고 ­ 일반신고 클릭
+2\. 세금신고 > 원천세신고 > 일반신고 클릭
 
 <img src="/assets/uploads/ebook/insurance-withholding-report-2.png" alt="4대보험과 원천세 신고 설명 그림 2" width="1927" height="855" loading="lazy">
 
