@@ -24,6 +24,8 @@ thumb_text: "연말정산"
 
 </div>
 
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/year-end-tax-terms-1-m.png?v=1" width="1240" height="2578"><img src="/assets/uploads/ebook/year-end-tax-terms-1.png?v=1" alt="연말정산 계산 순서: 총급여액부터 차감징수세액까지 6단계" width="2800" height="1296" loading="lazy"></picture>
+
 ## 용어 풀이
 
 <div class="tbox" markdown="1">

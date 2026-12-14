@@ -9,6 +9,8 @@ thumb_text: "통장"
 
 회사 통장과 현금의 입출금 관리는 매우 중요한 경리업무입니다. 매일매일 일어나는 출금, 입금 내역을 정리하고 자금일보, 자금현황표, 현금출납부 등의 형태로 보고하게 됩니다. 회사의 통장과 현금 관리는 모든 경리업무의 기초자료가 되고 우리 회사의 재정상태를 파악해 미래의 의사결정을 하는데 중요한 자료로 활용이 됩니다.
 
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/company-bank-account-1-m.png?v=1" width="1240" height="1702"><img src="/assets/uploads/ebook/company-bank-account-1.png?v=1" alt="통장 거래별 차변·대변 계정: 현금 인출·입금, 이체, 대출, 마이너스통장" width="2800" height="2024" loading="lazy"></picture>
+
 ## 현금 입출금 회계처리 방법
 
 회사 통장에 현금을 직접 입금하거나 인출하는 경우도 자주 발생을 하는데 아래와 같이 회계 처리합니다.

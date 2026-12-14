@@ -23,6 +23,8 @@ thumb_text: "비영리"
 
 </div>
 
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/nonprofit-accounting-1-m.png?v=1" width="1240" height="1456"><img src="/assets/uploads/ebook/nonprofit-accounting-1.png?v=1" alt="영리 회사와 비영리단체의 기록 방식 비교와 주유비 50,000원 기록 예" width="2800" height="1574" loading="lazy"></picture>
+
 ## 단식부기와 복식부기
 
 **복식부기**는 거래를 차변과 대변 두 군데에 나누어 적는 방법입니다. 영리 회사는 이 방식을 씁니다. **단식부기**는 가계부처럼 들어온 돈과 나간 돈을 한 줄씩 적고 남은 돈을 계산하는 방법입니다.

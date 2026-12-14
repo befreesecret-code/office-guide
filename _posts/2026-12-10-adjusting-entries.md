@@ -162,6 +162,8 @@ thumb_text: "수정분개"
 
 결산정리분개를 해야 하는 미수수익의 종류는 위의 미수이자 외에도 미수임대료, 미수수수료 등이 있습니다.
 
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/adjusting-entries-1-m.png?v=1" width="1240" height="1778"><img src="/assets/uploads/ebook/adjusting-entries-1.png?v=1" alt="선급보험료와 선수이자를 기간에 맞게 나누는 그림" width="2800" height="1810" loading="lazy"></picture>
+
 ## 결산보고서의 작성
 
 ### 수정후 시산표

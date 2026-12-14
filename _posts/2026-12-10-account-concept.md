@@ -52,6 +52,8 @@ thumb_text: "계정"
 
 차량유지비라는 한 이름으로 모았기 때문에 "이번 달 차량에 150,000원을 썼다"는 것을 바로 알 수 있습니다. 이렇게 계정별로 모은 장부를 **총계정원장**이라고 부르고, 이 원장의 합계가 모여 손익계산서와 재무상태표가 만들어집니다.
 
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/account-concept-1-m.png?v=1" width="1240" height="2248"><img src="/assets/uploads/ebook/account-concept-1.png?v=1" alt="계정의 5가지 묶음(자산·부채·자본·수익·비용)과 계정 예, 차량유지비로 모으는 예" width="2800" height="1610" loading="lazy"></picture>
+
 ## 헷갈리기 쉬운 계정 고르기
 
 처음 경리 업무를 하면 "이건 무슨 계정이지?" 하는 순간이 자주 옵니다. 자주 묻는 예를 모았습니다.

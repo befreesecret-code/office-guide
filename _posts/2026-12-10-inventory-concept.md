@@ -74,6 +74,8 @@ thumb_text: "재고자산"
 
 기말재고를 실제보다 많게 잡으면 매출원가가 줄어 이익이 부풀려지고, 적게 잡으면 이익이 줄어듭니다. 그래서 결산 때 창고에 가서 직접 세어 보는 **재고 실사**가 꼭 필요합니다. 장부 수량과 실제 수량이 다르면 [재고자산감모손실](/accounting/accounts/inventory-losses/#inventory-shrinkage-loss)로 처리합니다.
 
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/inventory-concept-1-m.png?v=1" width="1240" height="2092"><img src="/assets/uploads/ebook/inventory-concept-1.png?v=1" alt="매출원가 = 기초재고 10,000,000 + 당기 매입 50,000,000 − 기말재고 12,000,000 = 48,000,000" width="2800" height="1372" loading="lazy"></picture>
+
 ## 재고를 기록하는 두 가지 방법
 
 - **계속기록법**: 물건이 들어오고 나갈 때마다 수량을 장부에 적어, 언제든 남은 수량을 알 수 있게 하는 방법입니다. ERP 프로그램이 이렇게 관리합니다.

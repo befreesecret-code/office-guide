@@ -163,6 +163,8 @@ thumb_text: "부가세"
 
 반대로 부가세대급금이 더 많으면(예: 설비를 많이 산 달) 차액은 돌려받을 돈이므로 미수금(자산)으로 적고, 환급금이 들어오면 "보통예금 / 미수금"으로 정리합니다. 신고서를 전자신고하면서 받는 전자신고세액공제처럼 실제 낸 금액과 장부 금액의 작은 차이는 잡이익으로 적습니다.
 
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/vat-accounts-1-m.png?v=1" width="1240" height="1590"><img src="/assets/uploads/ebook/vat-accounts-1.png?v=1" alt="부가세예수금 100,000 − 부가세대급금 10,000 = 낼 세금 90,000" width="2800" height="1270" loading="lazy"></picture>
+
 ## 관리할 때 확인할 것
 
 - 신고 전에 장부의 부가세대급금·부가세예수금 합계가 홈택스의 세금계산서·카드 합계와 맞는지 봅니다.

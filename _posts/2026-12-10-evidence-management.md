@@ -7,6 +7,8 @@ thumb_text: "증빙관리"
 ---
 ## 유형별 적격증빙 관리 방법
 
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/evidence-management-1-m.png?v=1" width="1240" height="1994"><img src="/assets/uploads/ebook/evidence-management-1.png?v=1" alt="비용 증빙 3만 원 기준: 3만 원 이하, 3만 원 초과, 못 받았을 때" width="2800" height="1474" loading="lazy"></picture>
+
 ### 직원출장으로 인한 여비증빙 관리
 
 직원 출장의 경우 교통비, 식대, 숙박비 등의 비용 지출이 발생하게 됩니다. 이러한 지출에 대한 증빙은 반드시 챙겨서 보관해야 합니다. 위에서 언급한 세금계산서, 신용카드전표, 현금영수증 등을 수취하여야 하는데 출장의 경우 회사 직원들은 이러한 경우에 대해 인지하지 못하고 증빙자료를 수취하지 않는 경우가 많은데 반드시 해당 내용에 대한 부분을 전달해야 합니다. 출장에서는 대부분 법인카드를 사용하기 때문에 신용카드 매출전표에 대한 부분을 잘 챙겨서 처리하시면 됩니다.

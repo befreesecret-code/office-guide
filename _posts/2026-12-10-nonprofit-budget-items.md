@@ -19,6 +19,8 @@ thumb_text: "관·항·목"
 
 </div>
 
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/nonprofit-budget-items-1-m.png?v=1" width="1240" height="1548"><img src="/assets/uploads/ebook/nonprofit-budget-items-1.png?v=1" alt="관·항·목 구조: 사무비 아래 인건비·업무추진비·운영비와 각 목" width="2800" height="1494" loading="lazy"></picture>
+
 ## 관
 
 관은 수입과 지출을 가장 크게 나눈 묶음입니다. 지출 쪽이라면 "사무비", "사업비"처럼 돈을 쓰는 큰 목적을 나타내고, 수입 쪽이라면 "보조금수입", "후원금수입"처럼 돈이 들어오는 큰 길을 나타냅니다.
