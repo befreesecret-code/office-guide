@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 11:05:00 +0900
 thumb_text: "국고보조금"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/government-grant-1-m.png?v=1" width="1240" height="1872"><img src="/assets/uploads/ebook/government-grant-1.png?v=1" alt="기계장치 20,000,000 − 국고보조금 10,000,000 = 회사 부담 10,000,000" width="2800" height="1428" loading="lazy"></picture>
+
 ## 국고보조금 {#government-grant}
 
 <p class="acc-kind">수익 계정</p>

@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 11:29:00 +0900
 thumb_text: "당좌예금"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/checking-account-1-m.png?v=1" width="1240" height="1794"><img src="/assets/uploads/ebook/checking-account-1.png?v=1" alt="당좌수표 1,300,000 = 당좌예금 잔액 1,000,000 + 당좌차월 300,000" width="2800" height="1428" loading="lazy"></picture>
+
 ## 당좌예금 {#checking-account}
 
 <p class="acc-kind">자산 계정</p>

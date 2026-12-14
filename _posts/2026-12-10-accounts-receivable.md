@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 11:33:00 +0900
 thumb_text: "외상매출금"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/accounts-receivable-1-m.png?v=1" width="1240" height="1280"><img src="/assets/uploads/ebook/accounts-receivable-1.png?v=1" alt="외상매출금(상품·제품 판매)과 미수금(그 밖의 것 판매) 비교" width="2800" height="1416" loading="lazy"></picture>
+
 ## 외상매출금 {#accounts-receivable}
 
 <p class="acc-kind">자산 계정</p>

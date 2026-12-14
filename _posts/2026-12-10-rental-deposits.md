@@ -18,6 +18,8 @@ thumb_text: "보증금"
 
 </div>
 
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/rental-deposits-1-m.png?v=1" width="1240" height="1670"><img src="/assets/uploads/ebook/rental-deposits-1.png?v=1" alt="빌리는 쪽은 임차보증금(자산), 빌려주는 쪽은 임대보증금(부채)" width="2800" height="1568" loading="lazy"></picture>
+
 ## 임대보증금 {#rental-deposit-received}
 
 <p class="acc-kind">부채 계정</p>

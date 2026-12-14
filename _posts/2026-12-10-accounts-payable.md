@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 11:13:00 +0900
 thumb_text: "외상매입금"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/accounts-payable-1-m.png?v=1" width="1240" height="1754"><img src="/assets/uploads/ebook/accounts-payable-1.png?v=1" alt="아직 안 준 돈 세 가지: 외상매입금, 미지급금, 미지급비용" width="2800" height="1380" loading="lazy"></picture>
+
 ## 외상매입금 {#accounts-payable}
 
 <p class="acc-kind">부채 계정</p>

@@ -5,6 +5,8 @@ categories: ["accounting", "accounts"]
 date: 2026-12-10 11:26:00 +0900
 thumb_text: "매출·매입"
 ---
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/sales-purchases-accounts-1-m.png?v=1" width="1240" height="1968"><img src="/assets/uploads/ebook/sales-purchases-accounts-1.png?v=1" alt="공급가액 100,000 + 부가가치세 10,000 = 받을 돈 110,000" width="2800" height="1530" loading="lazy"></picture>
+
 ## 매출(상품, 제품) {#sales}
 
 <p class="acc-kind">수익 계정</p>
