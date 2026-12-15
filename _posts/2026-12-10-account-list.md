@@ -3,7 +3,7 @@ title: "회계 계정과목 한눈에 보기 (계정 목록)"
 description: "계정과목 100여 개를 자산·부채·자본·수익·비용으로 나누어 한 표에 모았습니다. 계정 이름을 누르면 뜻과 분개 예시가 있는 글로 바로 이동합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:36:00 +0900
-last_modified_at: 2026-12-15 13:37:14 +0900
+last_modified_at: 2026-12-15 20:23:40 +0900
 thumb_text: "계정 목록"
 ---
 회계에서 쓰는 계정의 뜻을 한곳에 모았습니다. 매출·매입, 통장, 급여 같은 다른 글에서 이미 본 계정도 있으니, 익숙한 계정은 가볍게 넘기고 처음 보는 계정이나 다시 볼 계정만 골라 읽어도 됩니다.
@@ -65,11 +65,11 @@ thumb_text: "계정 목록"
 | 부채 | [선수금](/accounting/accounts/advances/#advance-received) | 상품, 제품 등의 매출이 발생할 때 미리 받은 금액 |
 | 부채 | [임대보증금](/accounting/accounts/rental-deposits/#rental-deposit-received) | 상대방의 자산을 월세 등의 조건으로 사용하기 위하여 계약에 따라 임차인이 임대인에게 지급하는 보증금 (임대인 기준) |
 | 부채 | [단기차입금](/accounting/accounts/short-term-loans/#short-term-borrowings) | 회사가 타인, 거래처에게 빌린 금전으로 1년 이내에 만기가 도래하는 것 |
-| 부채 | [미지급비용](/accounting/accounts/accruals-deferrals/#accrued-expense) | 아직 지급하지 않은 비용 (법인카드 사용시) |
+| 부채 | [미지급비용](/accounting/accounts/accruals-deferrals/#accrued-expense) | 이번 기간에 생겼지만 아직 지급일이 오지 않은 비용 (결산 때 잡는 미지급이자·미지급임차료 등) |
 | 부채 | [사채](/accounting/accounts/bonds/#bonds) | 장기자금을 목적으로 발행한 채권 |
 | 부채 | [선수수익](/accounting/accounts/accruals-deferrals/#unearned-revenue) | 수익이 실현되기 전에 현금을 받음으로 인해 생겨나는 부채로써 회사가 상품을 인도하거나 용역(서비스)를 제공하기 전에 그 대가를 미리 받은 것 |
 | 부채 | [외상매입금](/accounting/accounts/accounts-payable/#accounts-payable) | 회사 상품(제품)을 매입하고 대금을 지급하지 못했을 때 사용하는 계정 |
-| 부채 | [미지급금](/accounting/accounts/accounts-payable/#non-trade-payable) | 외상매입금은 우리 회사 상품(원재료)을 구매하고 지급하지 못한 대금을 말하고 미지급금은 상품(원재료) 이외의 것들을 구매하고 지급하지 못한 대금 |
+| 부채 | [미지급금](/accounting/accounts/accounts-payable/#non-trade-payable) | 외상매입금은 우리 회사 상품(원재료)을 구매하고 지급하지 못한 대금을 말하고 미지급금은 상품(원재료) 이외의 것들을 구매하고 지급하지 못한 대금 (법인카드 사용분 포함) |
 | 부채 | [퇴직급여충당부채](/accounting/accounts/retirement-accounts/#retirement-allowance) | 보고 기간 말 현재 기업의 임직원이 일시에 퇴직할 경우 지급하여야 할 퇴직급여에 상당하는 금액(퇴직급여 추계액) |
 | 부채 | [예수금](/accounting/accounts/prepaid-tax-withholdings/#withholdings) | 급여지급시 공제되는 금액 (소득세, 지방소득세, 국민연금, 건강보험료, 고용보험료, 장기요양보험료) |
 | 자본 | [매도가능증권평가손익](/accounting/accounts/available-for-sale-securities/#afs-valuation-gain-loss) | 매도가능증권의 기말평가로 인한 매도가능증권 평가액 |

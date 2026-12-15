@@ -3,10 +3,10 @@ title: "외상매입금·미지급금 계정의 뜻과 분개 예시"
 description: "외상매입금은 상품·원재료를 사고 아직 주지 않은 돈, 미지급금은 그 밖의 것을 사고 아직 주지 않은 돈입니다. 두 계정의 차이와 분개 예시, 미지급비용과의 구분, 거래처 잔액 맞추는 법을 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:13:00 +0900
-last_modified_at: 2026-12-15 17:46:20 +0900
+last_modified_at: 2026-12-15 20:23:40 +0900
 thumb_text: "외상매입금"
 ---
-<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/accounts-payable-1-m.png?v=1" width="1240" height="1754"><img src="/assets/uploads/ebook/accounts-payable-1.png?v=1" alt="아직 안 준 돈 세 가지: 외상매입금, 미지급금, 미지급비용" width="2800" height="1380" loading="lazy"></picture>
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/accounts-payable-1-m.png?v=2" width="1240" height="1754"><img src="/assets/uploads/ebook/accounts-payable-1.png?v=2" alt="아직 안 준 돈 세 가지: 외상매입금, 미지급금, 미지급비용" width="2800" height="1380" loading="lazy"></picture>
 
 ## 외상매입금 {#accounts-payable}
 
@@ -91,12 +91,12 @@ thumb_text: "외상매입금"
 | 계정 | 언제 쓰나 | 예 |
 |:--|:--|:--|
 | 외상매입금 | 상품·원재료를 사고 안 준 돈 | 재고로 쓸 상품 외상 매입 |
-| 미지급금 | 그 밖의 물건·서비스를 사고 안 준 돈 | 차량·비품 구입, 청구된 전기 요금 |
+| 미지급금 | 그 밖의 물건·서비스를 사고 안 준 돈 | 차량·비품 구입, 청구된 전기 요금, 법인카드 사용분 |
 | 미지급비용 | 기간이 지나며 생겼지만 아직 청구·지급 안 된 비용 | 결산 때 잡는 12월분 이자·급여 |
 
 </div>
 
-법인카드 사용액은 회사에 따라 미지급금 또는 미지급비용으로 적습니다. 이 사이트의 예시는 미지급비용으로 적었습니다. 어느 쪽을 쓰든 **회사 안에서 한 가지로 정해 계속 쓰는 것**이 중요합니다.
+법인카드 사용액은 **미지급금**으로 적습니다. 카드를 쓰는 순간 카드사에 갚을 금액이 정해지기 때문입니다. 실무에서 미지급비용으로 적는 회사도 있지만, 미지급비용은 결산 때 기간에 맞춰 잡는 비용(이자·임차료·급여 등)에 쓰는 계정이므로 법인카드에는 미지급금이 맞습니다. 자세한 예시는 [법인카드 업무와 회계처리](/accounting/bank/corporate-card/)에 있습니다.
 
 ## 거래처 잔액 맞추기
 

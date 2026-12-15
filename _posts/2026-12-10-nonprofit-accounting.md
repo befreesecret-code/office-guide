@@ -3,7 +3,7 @@ title: "비영리 회계의 개념"
 description: "비영리단체는 이익을 나누는 것이 아니라 목적 사업을 위해 돈을 씁니다. 영리 회사와 비영리단체의 회계가 어떻게 다른지, 단식부기와 복식부기, 관·항·목으로 적는 예시를 정리합니다."
 categories: ["accounting", "industry"]
 date: 2026-12-10 10:47:00 +0900
-last_modified_at: 2026-12-15 13:47:48 +0900
+last_modified_at: 2026-12-15 20:23:40 +0900
 thumb_text: "비영리"
 ---
 대부분의 경리 담당자는 영리 회사(주식회사 등)에서 일하지만, 복지관·재단·협회·학교 같은 **비영리단체**로 옮기면 처음 보는 말이 많아 당황하기 쉽습니다. 비영리단체는 돈을 벌어 주주에게 나누는 것이 목적이 아니라, 정해진 목적 사업(복지, 교육, 학술 등)에 돈을 쓰는 곳입니다. 그래서 회계도 "얼마를 벌었나"보다 **"받은 돈을 정해진 곳에 제대로 썼나"**를 보여 주는 데 초점이 있습니다.
@@ -24,7 +24,7 @@ thumb_text: "비영리"
 
 </div>
 
-<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/nonprofit-accounting-1-m.png?v=1" width="1240" height="1456"><img src="/assets/uploads/ebook/nonprofit-accounting-1.png?v=1" alt="영리 회사와 비영리단체의 기록 방식 비교와 주유비 50,000원 기록 예" width="2800" height="1574" loading="lazy"></picture>
+<picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/nonprofit-accounting-1-m.png?v=2" width="1240" height="1456"><img src="/assets/uploads/ebook/nonprofit-accounting-1.png?v=2" alt="영리 회사와 비영리단체의 기록 방식 비교와 주유비 50,000원 기록 예" width="2800" height="1574" loading="lazy"></picture>
 
 ## 단식부기와 복식부기
 
@@ -50,11 +50,11 @@ thumb_text: "비영리"
 | 계정 | 차변금액 | 대변금액 | 적요 |
 |:--|--:|--:|--:|
 | 차량유지비 | 50,000 |   | 주유비 |
-| 미지급비용 |   | 50,000 | 법인카드 |
+| 미지급금 |   | 50,000 | 법인카드 |
 | **합계** | **50,000** | **50,000** |   |
 
 - 차량유지비는 비용계정. 비용의 증가는 차변에 기록
-- 미지급비용은 부채계정. 부채의 증가는 대변에 기록
+- 미지급금은 부채계정. 부채의 증가는 대변에 기록
 
 </div>
 
