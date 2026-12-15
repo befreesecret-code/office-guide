@@ -67,7 +67,7 @@ thumb_text: "통장"
 
 </div>
 
-현금을 찾을 때 낸 수수료는 지급수수료 계정으로 적습니다.
+현금을 찾을 때 낸 수수료는 [지급수수료](/accounting/accounts/fees-freight-storage/) 계정으로 적습니다.
 
 ## 통장 간의 자금이동 처리
 

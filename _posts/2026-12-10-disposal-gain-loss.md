@@ -12,7 +12,7 @@ thumb_text: "처분손익"
 
 <p class="acc-kind">수익 계정</p>
 
-유형자산 처분이익은 우리 회사 유형자산(기계장치, 토지 등)을 장부금액(취득원가에서 감가상각누계액을 뺀 금액)보다 높은 금액에 처분할 때 생기는 이익을 말합니다.
+유형자산 처분이익은 우리 회사 유형자산(기계장치, 토지 등)을 장부금액(취득원가에서 [감가상각누계액](/accounting/accounts/depreciation/#accumulated-depreciation)을 뺀 금액)보다 높은 금액에 처분할 때 생기는 이익을 말합니다.
 
 <div class="je" markdown="1">
 

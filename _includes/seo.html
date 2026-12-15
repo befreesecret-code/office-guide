@@ -42,7 +42,7 @@
   {%- else %}
   <meta name="twitter:card" content="summary">
   {%- endif %}
-  {%- if s.noindex %}
+  {%- if s.noindex or page.noindex %}
   <meta name="robots" content="noindex, nofollow">
   {%- endif %}
   {%- if s.google_site_verification != "" %}
@@ -55,6 +55,13 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"description":{{ page_desc | jsonify }},"datePublished":"{{ page.date | date_to_xmlschema }}","dateModified":"{{ page.last_modified_at | default: page.date | date_to_xmlschema }}","mainEntityOfPage":"{{ page.url | absolute_url }}"{% if og_img and og_img != "" %},"image":{{ og_img | absolute_url | jsonify }}{% endif %},"publisher":{"@type":"Organization","name":{{ s.title | jsonify }}}}
   </script>
+  {%- assign bc_main = site.data.menu | where: "id", page.categories[0] | first -%}
+  {%- assign bc_cat = bc_main.categories | where: "id", page.categories[1] | first -%}
+  {%- if bc_main and bc_cat %}
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":{{ s.title | jsonify }},"item":"{{ '/' | absolute_url }}"},{"@type":"ListItem","position":2,"name":{{ bc_main.name | jsonify }},"item":"{{ '/' | append: bc_main.id | append: '/' | absolute_url }}"},{"@type":"ListItem","position":3,"name":{{ bc_cat.name | jsonify }},"item":"{{ '/' | append: bc_main.id | append: '/' | append: bc_cat.id | append: '/' | absolute_url }}"},{"@type":"ListItem","position":4,"name":{{ page.title | jsonify }}}]}
+  </script>
+  {%- endif %}
   {%- endif %}
   {%- if s.ga_id != "" %}
   <script async src="https://www.googletagmanager.com/gtag/js?id={{ s.ga_id }}"></script>

@@ -29,7 +29,7 @@ thumb_text: "외상 대금"
 
 </div>
 
-나중에 받기로 한 대금은 외상매출금으로 적습니다. 우리 회사는 상품을 파는 유통업이므로 매출은 상품매출 계정으로 적습니다.
+나중에 받기로 한 대금은 외상매출금으로 적습니다. 우리 회사는 상품을 파는 유통업이므로 매출은 [상품매출](/accounting/accounts/sales-purchases-accounts/) 계정으로 적습니다.
 
 <div class="je" markdown="1">
 
@@ -46,7 +46,7 @@ thumb_text: "외상 대금"
 
 </div>
 
-통장으로 받은 돈은 보통예금 계정으로 적습니다.
+통장으로 받은 돈은 [보통예금](/accounting/accounts/cash-ordinary-deposit/) 계정으로 적습니다.
 
 <div class="je" markdown="1">
 

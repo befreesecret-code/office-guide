@@ -28,6 +28,7 @@
   관리자 화면이 메뉴 저장 때 자동으로 만들고 지운다. 손으로 메뉴를 바꾸면 이 파일도 같이 맞춘다.
 - `_posts/YYYY-MM-DD-영문이름.md` — 글. front matter: title, description, `categories: ["main","cat"]`, date,
   선택: thumb_text, image, featured, published(false=비공개), last_modified_at. 주소는 `/main/cat/영문이름/`.
+  front matter `noindex: true` 면 그 페이지만 검색 노출을 막는다(검색 화면·404). 글에는 검색엔진용 이동 경로(BreadcrumbList)가 자동으로 붙는다(`seo.html`).
   글 내용을 고치면 `last_modified_at`(고친 날짜, 글 위 "수정" 표시)을 그날로 바꾼다(관리자 화면은 저장할 때 자동). `image` 가 없으면 `seo.html` 이 본문 첫 `/assets/uploads/` 그림을 공유용 대표 그림(og:image)으로 쓴다.
 - `pages/*.md` — 고정 페이지(소개·개인정보처리방침·문의). permalink, footer(바닥글 링크), order, show_contact.
 - `_layouts/` default, section(메뉴·카테고리 목록), post, page / `_includes/` boot, header, footer, sidebar, post-list, seo

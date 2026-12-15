@@ -8,7 +8,7 @@ thumb_text: "원가 평가"
 ---
 ## 재고자산과 원가 평가방법의 개념
 
-유통, 제조업에서 재고자산의 기말 금액을 산출하거나 또는 상품, 제품의 원가를 산출할 때 필수로 적용되는 개념이 평가 방법입니다. 혹시 평균법, 선입선출법 등의 단어를 들어본 적 있으신가요? 이런 평가 방법들로 우리 회사 기말재고자산의 금액과 원가를 산출하게 됩니다.
+유통, 제조업에서 재고자산의 기말 금액을 산출하거나 또는 상품, 제품의 원가를 산출할 때 필수로 적용되는 개념이 평가 방법입니다. 평균법, 선입선출법 같은 평가 방법으로 우리 회사 기말재고자산의 금액과 원가를 계산합니다.
 
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/inventory-valuation-1-m.png?v=1" width="1240" height="2016"><img src="/assets/uploads/ebook/inventory-valuation-1.png?v=2" alt="재고자산 평가 예시 그림. 1번은 한 번 사서 바로 판 경우, 2번은 값이 다른 상품을 여러 번 사서 판 경우" width="2800" height="1880" loading="lazy"></picture>
 
