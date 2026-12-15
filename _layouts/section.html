@@ -23,7 +23,7 @@ layout: default
     {%- if sec_cat %}{% assign sec_desc = sec_cat.desc %}{% endif %}
     <div class="lead-row">
       <p class="lead">{{ sec_desc }}</p>
-      <a class="admin-only admin-chip" href="{{ '/admin/' | relative_url }}#/posts/new?main={{ page.main }}{% if page.category %}&amp;cat={{ page.category }}{% endif %}">＋ 이곳에 글쓰기</a>
+      <a class="admin-only admin-chip" role="link" tabindex="0" data-admin="{{ '/admin/' | relative_url }}#/posts/new?main={{ page.main }}{% if page.category %}&amp;cat={{ page.category }}{% endif %}">＋ 이곳에 글쓰기</a>
     </div>
     {% include post-list.html posts=sec_posts limit=500 show_main=false level=2 %}
   </main>

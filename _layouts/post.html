@@ -27,7 +27,7 @@ layout: default
         <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y. %-m. %-d." }}</time>
         {%- if page.last_modified_at %}<span>수정 {{ page.last_modified_at | date: "%Y. %-m. %-d." }}</span>{% endif %}
         {%- endunless %}
-        <a class="admin-only admin-chip" href="{{ '/admin/' | relative_url }}#/posts/edit?path={{ page.path | uri_escape }}">✎ 이 글 수정</a>
+        <a class="admin-only admin-chip" role="link" tabindex="0" data-admin="{{ '/admin/' | relative_url }}#/posts/edit?path={{ page.path | uri_escape }}">✎ 이 글 수정</a>
       </div>
       {%- if page.image and page.image != "" %}
       <figure class="article-cover"><img src="{{ page.image | relative_url }}" alt=""></figure>

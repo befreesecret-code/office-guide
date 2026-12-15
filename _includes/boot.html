@@ -26,6 +26,19 @@
 
     try { if (localStorage.getItem('officeGuide.admin.token')) c.add('is-admin'); } catch (e) {}
 
+    /* 관리자 버튼(관리, 이 글 수정, 이 페이지 수정, 이곳에 글쓰기)은 방문자 화면과 페이지 주소에 남지 않게
+       href 대신 data-admin 에 주소를 담아 둬요. 관리자 로그인 상태일 때만 보이고(.is-admin), 누르면 여기서 열어요. */
+    function goAdmin(e) {
+      if (!c.contains('is-admin')) return;
+      if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+      var el = e.target && e.target.closest ? e.target.closest('[data-admin]') : null;
+      if (!el) return;
+      e.preventDefault();
+      w.location.assign(el.getAttribute('data-admin'));
+    }
+    d.addEventListener('click', goAdmin);
+    d.addEventListener('keydown', goAdmin);
+
     /* 스크롤을 움직임 없이 한 번에 옮기기.
        (사이트 기본값이 "부드럽게"라서, 그냥 scrollTo(0, 0) 을 부르면 미끄러지듯 올라가요) */
     OG.jump = function (y) {

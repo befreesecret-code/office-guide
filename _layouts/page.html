@@ -8,7 +8,7 @@ layout: default
     <p class="article-lead">{{ page.description }}</p>
     {%- endif %}
     <div class="article-meta">
-      <a class="admin-only admin-chip" href="{{ '/admin/' | relative_url }}#/pages/edit?path={{ page.path | uri_escape }}">✎ 이 페이지 수정</a>
+      <a class="admin-only admin-chip" role="link" tabindex="0" data-admin="{{ '/admin/' | relative_url }}#/pages/edit?path={{ page.path | uri_escape }}">✎ 이 페이지 수정</a>
     </div>
     {%- capture img_fix %}src="{{ site.baseurl }}/assets/{% endcapture -%}
 {%- capture set_fix %}srcset="{{ site.baseurl }}/assets/{% endcapture -%}
