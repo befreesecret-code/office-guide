@@ -3,7 +3,7 @@ title: "세금과공과 계정의 뜻과 분개 예시"
 description: "세금과공과는 회사가 낸 각종 세금과 공과금입니다. 자동차세·재산세·협회비·과태료 등이 해당합니다. 세금마다 쓰는 계정, 법인세에서 비용으로 인정되지 않는 것까지 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:04:00 +0900
-last_modified_at: 2026-12-14 22:28:00 +0900
+last_modified_at: 2026-12-15 13:47:48 +0900
 thumb_text: "세금과공과"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/taxes-and-dues-1-m.png?v=1" width="1240" height="1676"><img src="/assets/uploads/ebook/taxes-and-dues-1.png?v=1" alt="세금마다 쓰는 계정" width="2800" height="1740" loading="lazy"></picture>
@@ -106,3 +106,10 @@ thumb_text: "세금과공과"
 - 취득세를 비용으로 적지 않고 자산 원가에 더했나요?
 - 과태료·가산세는 적요에 내용을 적어 구분했나요?
 - 재산세(7월·9월), 자동차세(6월·12월)처럼 정해진 납부 달을 달력에 표시해 두었나요?
+
+## 참고한 기준
+
+*2026년 12월 기준 법령과 공식 안내로 정리했습니다.*
+
+- 법인세법 제21조(세금과공과금의 손금불산입)
+- 법인세법 시행령 제72조(자산의 취득가액 등)

@@ -3,7 +3,7 @@ title: "선납세금·예수금 계정의 뜻과 분개 예시"
 description: "선납세금은 이자 원천징수·중간예납처럼 미리 낸 법인세(자산), 예수금은 급여에서 떼어 잠시 맡아 둔 세금과 4대보험 직원 몫(부채)입니다. 결산 때 선납세금 정리, 급여 때 예수금 계산과 납부 분개를 2026년 요율로 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:20:00 +0900
-last_modified_at: 2026-12-14 22:18:00 +0900
+last_modified_at: 2026-12-15 13:47:48 +0900
 thumb_text: "선납·예수"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/prepaid-tax-withholdings-1-m.png?v=1" width="1240" height="2554"><img src="/assets/uploads/ebook/prepaid-tax-withholdings-1.png?v=1" alt="선납세금과 미지급세금, 예수금과 실지급액 계산" width="2800" height="1898" loading="lazy"></picture>
@@ -156,3 +156,10 @@ thumb_text: "선납·예수"
 - 퇴직금을 줄 때 떼는 퇴직소득세
 
 모두 떼어 낸 달의 다음 달 10일까지 신고·납부하는 것이 원칙입니다(반기별 납부 승인을 받은 작은 회사는 예외).
+
+## 참고한 기준
+
+*2026년 12월 기준 법령과 공식 안내로 정리했습니다.*
+
+- 법인세법 제63조(중간예납 의무), 제73조(내국법인의 이자소득 등에 대한 원천징수)
+- 소득세법 제127조(원천징수의무), 제128조(원천징수세액의 납부)

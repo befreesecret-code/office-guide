@@ -3,7 +3,7 @@ title: "자산수증이익·채무면제이익 계정의 뜻과 분개 예시"
 description: "자산수증이익은 돈이나 재산을 무상으로 받아 생긴 이익, 채무면제이익은 갚을 빚을 면제받아 생긴 이익입니다. 분개 예시와 매입할인·에누리와의 차이, 이월결손금 보전 등 법인세 처리를 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:06:00 +0900
-last_modified_at: 2026-12-14 22:33:00 +0900
+last_modified_at: 2026-12-15 13:47:48 +0900
 thumb_text: "수증이익"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/donated-assets-debt-forgiveness-1-m.png?v=1" width="1240" height="2132"><img src="/assets/uploads/ebook/donated-assets-debt-forgiveness-1.png?v=1" alt="자산수증이익과 채무면제이익" width="2800" height="1740" loading="lazy"></picture>
@@ -126,3 +126,9 @@ thumb_text: "수증이익"
 자산수증이익과 채무면제이익은 법인세를 계산할 때 수익(익금)에 들어갑니다. 다만 이 이익을 **지난해까지 쌓인 결손금(이월결손금)을 메우는 데 쓰면** 그 금액은 수익에서 빼 줍니다(법인세법 제18조). 적자가 쌓인 회사를 주주가 도와줄 때 세금 부담을 덜어 주는 규정입니다.
 
 주주나 대표이사처럼 회사와 특수한 관계에 있는 사람에게서 재산을 받거나 빚을 면제받으면, 회사뿐 아니라 다른 주주에게도 증여세 문제가 생길 수 있습니다. 금액이 크다면 처리하기 전에 세무사와 꼭 확인하세요.
+
+## 참고한 기준
+
+*2026년 12월 기준 법령과 공식 안내로 정리했습니다.*
+
+- 법인세법 제15조(익금의 범위), 제18조(평가이익 등의 익금불산입)

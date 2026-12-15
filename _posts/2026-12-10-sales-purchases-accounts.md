@@ -3,7 +3,7 @@ title: "매출·매입 계정의 뜻과 분개 예시"
 description: "매출은 물건이나 서비스를 팔고 받는 대가, 매입은 물건이나 서비스를 사고 내는 대가입니다. 공급가액과 부가가치세 계산법, 외상 매출·매입 분개, 매출 계정의 종류, 매입 원가에 넣는 비용을 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:26:00 +0900
-last_modified_at: 2026-12-14 23:13:00 +0900
+last_modified_at: 2026-12-15 13:47:48 +0900
 thumb_text: "매출·매입"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/sales-purchases-accounts-1-m.png?v=1" width="1240" height="1968"><img src="/assets/uploads/ebook/sales-purchases-accounts-1.png?v=1" alt="공급가액 100,000 + 부가가치세 10,000 = 받을 돈 110,000" width="2800" height="1530" loading="lazy"></picture>
@@ -111,3 +111,10 @@ thumb_text: "매출·매입"
 - [매출·매입 업무 정리와 거래명세서](/accounting/sales/sales-purchase-basics/)
 - [부가세대급금·부가세예수금 계정의 뜻과 분개 예시](/accounting/accounts/vat-accounts/)
 - [유통·제조업 재고자산의 개념과 종류](/accounting/industry/inventory-concept/)
+
+## 참고한 기준
+
+*2026년 12월 기준 법령과 공식 안내로 정리했습니다.*
+
+- 부가가치세법 제29조(과세표준), 제30조(세율)
+- 일반기업회계기준 제7장(재고자산)

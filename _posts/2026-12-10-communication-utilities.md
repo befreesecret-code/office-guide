@@ -3,7 +3,7 @@ title: "통신비·수도광열비 계정의 뜻과 분개 예시"
 description: "통신비는 전화·인터넷·우편 요금을, 수도광열비는 전기·수도·가스·난방 요금을 처리하는 계정입니다. 분개 예시, 결산 때 처리, 부가가치세 공제가 되는 요금과 안 되는 요금을 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:01:00 +0900
-last_modified_at: 2026-12-14 23:13:00 +0900
+last_modified_at: 2026-12-15 13:47:48 +0900
 thumb_text: "통신비"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/communication-utilities-1-m.png?v=1" width="1240" height="1784"><img src="/assets/uploads/ebook/communication-utilities-1.png?v=1" alt="통신비·수도광열비와 요금별 부가가치세" width="2800" height="1766" loading="lazy"></picture>
@@ -125,3 +125,10 @@ thumb_text: "통신비"
 - [유형별 적격증빙 관리 방법과 증빙불비가산세](/accounting/tax-invoice/evidence-management/)
 - [부가세대급금·부가세예수금 계정의 뜻과 분개 예시](/accounting/accounts/vat-accounts/)
 - [세금과공과 계정의 뜻과 분개 예시](/accounting/accounts/taxes-and-dues/)
+
+## 참고한 기준
+
+*2026년 12월 기준 법령과 공식 안내로 정리했습니다.*
+
+- 소득세법 제20조(근로소득)
+- 부가가치세법 제38조(공제하는 매입세액)

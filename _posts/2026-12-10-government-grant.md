@@ -3,7 +3,7 @@ title: "국고보조금 계정의 뜻과 분개 예시"
 description: "국고보조금은 정부나 지방자치단체가 용도를 정해 회사에 지원하는 돈입니다. 받을 때, 기계를 살 때, 감가상각할 때의 분개와 반환 의무·법인세 처리를 예시로 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:05:00 +0900
-last_modified_at: 2026-12-14 23:13:00 +0900
+last_modified_at: 2026-12-15 13:47:48 +0900
 thumb_text: "국고보조금"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/government-grant-1-m.png?v=1" width="1240" height="1872"><img src="/assets/uploads/ebook/government-grant-1.png?v=1" alt="기계장치 20,000,000 − 국고보조금 10,000,000 = 회사 부담 10,000,000" width="2800" height="1428" loading="lazy"></picture>
@@ -115,3 +115,10 @@ thumb_text: "국고보조금"
 - [감가상각비·감가상각누계액 계정의 뜻과 분개 예시](/accounting/accounts/depreciation/)
 - [경상연구개발비 계정의 뜻과 분개 예시](/accounting/accounts/rnd-expense/)
 - [잡이익·잡손실 계정의 뜻과 분개 예시](/accounting/accounts/misc-income-loss/)
+
+## 참고한 기준
+
+*2026년 12월 기준 법령과 공식 안내로 정리했습니다.*
+
+- 법인세법 제36조(국고보조금등으로 취득한 사업용자산가액의 손금산입)
+- 일반기업회계기준 제17장(정부보조금의 회계처리)

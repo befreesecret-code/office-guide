@@ -3,7 +3,7 @@ title: "교육훈련비·도서인쇄비 계정의 뜻과 분개 예시"
 description: "교육훈련비는 직원 직무 교육에, 도서인쇄비는 책·신문 구독과 명함·인쇄물에 쓰는 비용입니다. 외부 강사료 원천징수, 워크숍 계정 고르기, 부가가치세 처리까지 예시로 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 10:58:00 +0900
-last_modified_at: 2026-12-14 23:13:00 +0900
+last_modified_at: 2026-12-15 13:47:48 +0900
 thumb_text: "교육훈련비"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/training-books-1-m.png?v=1" width="1240" height="2386"><img src="/assets/uploads/ebook/training-books-1.png?v=1" alt="교육훈련비·도서인쇄비 구분과 개인 강사료 원천징수" width="2800" height="1848" loading="lazy"></picture>
@@ -131,3 +131,10 @@ thumb_text: "교육훈련비"
 - [복리후생비 계정의 뜻과 분개 예시](/accounting/accounts/employee-benefits/)
 - [유형별 적격증빙 관리 방법과 증빙불비가산세](/accounting/tax-invoice/evidence-management/)
 - [경상연구개발비 계정의 뜻과 분개 예시](/accounting/accounts/rnd-expense/)
+
+## 참고한 기준
+
+*2026년 12월 기준 법령과 공식 안내로 정리했습니다.*
+
+- 소득세법 제21조(기타소득), 소득세법 시행령 제87조(기타소득의 필요경비계산)
+- 소득세법 제127조(원천징수의무), 제129조(원천징수세율)

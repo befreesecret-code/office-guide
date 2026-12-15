@@ -3,7 +3,7 @@ title: "수입임대료·지급임차료 계정의 뜻과 분개 예시"
 description: "수입임대료는 부동산 등을 빌려주고 받는 임대료, 지급임차료는 사무실·창고·차량 등을 빌려 쓰고 내는 사용료입니다. 부가가치세를 포함한 분개 예시, 보증금과의 구분, 간주임대료, 결산 때 주의점을 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:07:00 +0900
-last_modified_at: 2026-12-14 22:28:00 +0900
+last_modified_at: 2026-12-15 13:47:48 +0900
 thumb_text: "임대료"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/rent-accounts-1-m.png?v=1" width="1240" height="1770"><img src="/assets/uploads/ebook/rent-accounts-1.png?v=1" alt="수입임대료와 지급임차료" width="2800" height="1582" loading="lazy"></picture>
@@ -98,3 +98,10 @@ thumb_text: "임대료"
 - **관리비는 따로 봅니다**: 월세와 함께 내는 관리비는 회사에 따라 지급수수료나 건물관리비 등 다른 계정으로 나누어 적습니다. 관리비 고지서의 전기·수도 요금은 [수도광열비](/accounting/accounts/communication-utilities/#utilities)로 처리하기도 합니다.
 - **몇 달치를 미리 냈다면**: 1년치 임차료를 한꺼번에 냈다면 결산 때 다음 해 몫을 [선급비용](/accounting/accounts/accruals-deferrals/#prepaid-expense)으로 옮겨 올해 비용에서 뺍니다.
 - **리스 회계**: 한국채택국제회계기준(K-IFRS)을 쓰는 회사는 오래 빌려 쓰는 자산을 사용권자산과 리스부채로 따로 적어야 하므로, 월세를 단순히 지급임차료로만 적지 않습니다.
+
+## 참고한 기준
+
+*2026년 12월 기준 법령과 공식 안내로 정리했습니다.*
+
+- 부가가치세법 시행령 제65조(임대보증금 등의 간주임대료 계산)
+- 부가가치세법 제38조(공제하는 매입세액), 제39조(공제하지 아니하는 매입세액)
