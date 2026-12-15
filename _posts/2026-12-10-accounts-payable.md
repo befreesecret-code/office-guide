@@ -3,7 +3,7 @@ title: "외상매입금·미지급금 계정의 뜻과 분개 예시"
 description: "외상매입금은 상품·원재료를 사고 아직 주지 않은 돈, 미지급금은 그 밖의 것을 사고 아직 주지 않은 돈입니다. 두 계정의 차이와 분개 예시, 미지급비용과의 구분, 거래처 잔액 맞추는 법을 정리합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:13:00 +0900
-last_modified_at: 2026-12-14 22:22:00 +0900
+last_modified_at: 2026-12-15 13:37:14 +0900
 thumb_text: "외상매입금"
 ---
 <picture><source media="(max-width: 640px)" srcset="/assets/uploads/ebook/accounts-payable-1-m.png?v=1" width="1240" height="1754"><img src="/assets/uploads/ebook/accounts-payable-1.png?v=1" alt="아직 안 준 돈 세 가지: 외상매입금, 미지급금, 미지급비용" width="2800" height="1380" loading="lazy"></picture>
@@ -31,7 +31,7 @@ thumb_text: "외상매입금"
 
 <div class="je" markdown="1">
 
-**Q.** 행복물산에 주기로 한 대금 10,000,000원을 오늘 국민은행 통장에서 이체하였다.
+**Q.** 행복물산에 주기로 한 대금 10,000,000원을 오늘 A은행 통장에서 이체하였다.
 
 | 계정 | 차변금액 | 대변금액 | 적요 |
 |:--|--:|--:|--:|

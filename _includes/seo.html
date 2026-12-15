@@ -42,7 +42,8 @@
   {%- else %}
   <meta name="twitter:card" content="summary">
   {%- endif %}
-  {%- if s.noindex or page.noindex %}
+  {%- include hidden.html p=page %}
+  {%- if s.noindex or page.noindex or hidden_page %}
   <meta name="robots" content="noindex, nofollow">
   {%- endif %}
   {%- if s.google_site_verification != "" %}

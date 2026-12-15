@@ -1,0 +1,16 @@
+{%- comment -%}
+  메뉴에서 숨긴(visible: false) 메뉴·카테고리의 화면인지 알아봐요. include.p = 페이지.
+  결과: hidden_page (true/false). seo.html(검색 노출 막기)과 sitemap.xml(사이트 지도에서 빼기)이 써요.
+{%- endcomment -%}
+{%- assign hidden_page = false -%}
+{%- assign hp_m = include.p.main -%}
+{%- assign hp_c = include.p.category -%}
+{%- if include.p.layout == "post" %}{% assign hp_m = include.p.categories[0] %}{% assign hp_c = include.p.categories[1] %}{% endif -%}
+{%- if hp_m and hp_m != "" -%}
+  {%- assign hp_menu = site.data.menu | where: "id", hp_m | first -%}
+  {%- if hp_menu == nil or hp_menu.visible == false %}{% assign hidden_page = true %}{% endif -%}
+  {%- if hp_menu and hp_c and hp_c != "" -%}
+    {%- assign hp_cat = hp_menu.categories | where: "id", hp_c | first -%}
+    {%- if hp_cat and hp_cat.visible == false %}{% assign hidden_page = true %}{% endif -%}
+  {%- endif -%}
+{%- endif -%}

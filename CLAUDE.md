@@ -21,6 +21,7 @@
 
 ## 구조
 - Jekyll (GitHub Pages 기본 빌드). 별도 Gemfile 없음. 플러그인: jekyll-sitemap.
+  사이트 지도는 루트의 `sitemap.xml`(플러그인 기본 모양 + 메뉴에서 숨긴 메뉴·카테고리 화면 빼기)이 만든다. 숨긴 곳의 화면은 `seo.html` 이 검색 노출도 막는다(`_includes/hidden.html`).
 - `_config.yml` — 주소(url, baseurl), `admin`(owner/repo/branch), `permalink: /:categories/:title/`, `future: true`
 - `_data/settings.json` — 사이트 이름·소개·문의 이메일·noindex·검색엔진 인증·GA·애드센스. **관리자 화면이 고친다.**
 - `_data/menu.json` — 위쪽 메인 메뉴 + 각 메뉴의 왼쪽 카테고리 `[{id,name,desc,visible,categories:[{id,name,desc,visible}]}]`. **관리자 화면이 고친다.**
@@ -86,6 +87,7 @@
 
 ## 글 작성 원칙
 - 정확성 최우선: 근거 법령·공식 기준 명시, 연도 기준 표시. 확실하지 않은 수치는 쓰지 않는다.
+- 실제 사람·회사 이름을 쓰지 않는다. 예시 은행·카드사는 "A은행", "B은행", "A카드사"처럼 적는다(국민연금 같은 공공기관 이름은 괜찮다).
 - 쉬운 말, 표·예시 활용, 독창적인 내용 (애드센스 승인 조건).
 - 본문에 `{{` `}}` `{%` 를 그대로 쓰지 않는다 (Liquid 오류).
 

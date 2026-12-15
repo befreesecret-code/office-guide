@@ -3,7 +3,7 @@ title: "회계 계정과목 한눈에 보기 (계정 목록)"
 description: "계정과목 100여 개를 자산·부채·자본·수익·비용으로 나누어 한 표에 모았습니다. 계정 이름을 누르면 뜻과 분개 예시가 있는 글로 바로 이동합니다."
 categories: ["accounting", "accounts"]
 date: 2026-12-10 11:36:00 +0900
-last_modified_at: 2026-12-14 22:46:00 +0900
+last_modified_at: 2026-12-15 13:37:14 +0900
 thumb_text: "계정 목록"
 ---
 회계에서 쓰는 계정의 뜻을 한곳에 모았습니다. 매출·매입, 통장, 급여 같은 다른 글에서 이미 본 계정도 있으니, 익숙한 계정은 가볍게 넘기고 처음 보는 계정이나 다시 볼 계정만 골라 읽어도 됩니다.
@@ -79,7 +79,7 @@ thumb_text: "계정 목록"
 | 자본 | [우선주자본금](/accounting/accounts/capital-stock/#preferred-stock) | 회사에서 주식을 발행할 때 즉 유상증자를 할 때 |
 | 수익 | [단기매매증권평가이익](/accounting/accounts/trading-securities/#trading-securities-valuation-gain) | 단기매매증권이 기말 시점에서 평가할 때 매입한 가격보다 오른 경우 사용하는 수익 계정 |
 | 수익 | [매도가능증권처분이익](/accounting/accounts/available-for-sale-securities/#afs-disposal-gain) | 매도가능증권을 처분할 때 발생하는 이익분 |
-| 수익 | [매출(상품, 제품)](/accounting/accounts/sales-purchases-accounts/#sales) | 매출은 재화 나 용역(서비스)를 제공하고 받는 대가 |
+| 수익 | [매출(상품, 제품)](/accounting/accounts/sales-purchases-accounts/#sales) | 매출은 재화나 용역(서비스)을 제공하고 받는 대가 |
 | 매출(차감) | [매출할인](/accounting/accounts/discounts-returns/#sales-discount) | 외상매출금을 약정기일 전에 회수함으로써 일정한 금액을 할인하는 것 |
 | 매출(차감) | [매출환입및에누리](/accounting/accounts/discounts-returns/#sales-returns-allowances) | 회사 상품 또는 제품을 판매함에 있어서 하자 또는 흠집, 결함 등의 사유로 매출가액에서 일정 금액을 직접 공제하는 것 |
 | 수익 | [외환차익](/accounting/accounts/foreign-exchange/#fx-gain) | 매출, 매입거래의 환율 변동으로 인하여 외화자산을 회수하거나 부채를 변제할 때 발생하는 이익 |
