@@ -153,8 +153,8 @@
     if (meta.title) pdf.setTitle(meta.title, { showInWindowTitleBar: true });
     if (meta.author) pdf.setAuthor(meta.author);
     if (meta.subject) pdf.setSubject(meta.subject);
-    pdf.setCreator('직장인 생활백서');
-    pdf.setProducer('직장인 생활백서');
+    pdf.setCreator('직장인 실무백과');
+    pdf.setProducer('직장인 실무백과');
     pdf.setLanguage('ko-KR');
     var now = new Date();
     pdf.setCreationDate(now); pdf.setModificationDate(now);

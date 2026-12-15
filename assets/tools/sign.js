@@ -1114,7 +1114,7 @@ OGT.def('sign', function (el, T) {
     return T.pdflib(el).then(function (L) {
       return L.PDFDocument.create().then(function (out) {
         return addPhotoPage(out, file, 'a4').then(function () {
-          out.setTitle(T.stem(file.name)); out.setCreator('직장인 생활백서'); out.setProducer('직장인 생활백서');
+          out.setTitle(T.stem(file.name)); out.setCreator('직장인 실무백과'); out.setProducer('직장인 실무백과');
           return out.save({ useObjectStreams: false });
         });
       });
@@ -1215,7 +1215,7 @@ OGT.def('sign', function (el, T) {
           });
         });
         return chain.then(function () {
-          out.setTitle(T.stem(name)); out.setCreator('직장인 생활백서'); out.setProducer('직장인 생활백서');
+          out.setTitle(T.stem(name)); out.setCreator('직장인 실무백과'); out.setProducer('직장인 실무백과');
           return out.save({ useObjectStreams: false }).then(function (bytes) { return { bytes: bytes, n: out.getPageCount() }; });
         });
       });

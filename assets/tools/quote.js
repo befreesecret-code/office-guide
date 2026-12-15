@@ -1759,7 +1759,7 @@ OGT.def('quote', function (el, T) {
     var nf = dec ? '#,##0.00' : '#,##0';
     return T.exceljs(el).then(function (X) {
       var wb = new X.Workbook();
-      wb.creator = '직장인 생활백서'; wb.created = new Date();
+      wb.creator = '직장인 실무백과'; wb.created = new Date();
       var ws = wb.addWorksheet(en ? 'Quotation' : KIND[d.kind], {
         pageSetup: { paperSize: 9, orientation: m === 'build' ? 'landscape' : 'portrait', fitToPage: true, fitToWidth: 1, fitToHeight: 0, horizontalCentered: true,
           margins: { left: 0.4, right: 0.4, top: 0.5, bottom: 0.5, header: 0.2, footer: 0.2 } },
